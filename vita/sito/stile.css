@@ -59,3 +59,26 @@ footer { margin-top: 30px; font-size: .85rem; color: #8f98ab; font-family: syste
   header.testata { flex-direction: column; align-items: flex-start; }
   h1 { font-size: 1.6rem; }
 }
+
+
+/* Tino a bottega (28/11) */
+ol.passi { padding-left: 22px; }
+ol.passi li { margin-bottom: 12px; }
+.etichetta { font-family: system-ui, sans-serif; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ambra); margin-bottom: 6px; }
+.cartello-mini {
+  background: #fff;
+  color: var(--notte);
+  border: 6px solid var(--ambra);
+  border-radius: 6px;
+  max-width: 380px;
+  margin: 22px auto 10px;
+  padding: 22px 18px 18px;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  box-shadow: 0 4px 18px rgba(0,0,0,.4);
+}
+.cartello-mini p { margin: 0 0 6px; }
+.cartello-mini .c-nome { font-size: .95rem; }
+.cartello-mini .c-titolo { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
+.cartello-mini .c-riga { font-weight: 700; font-size: .98rem; }
+.cartello-mini .c-piede { margin-top: 14px; font-size: .85rem; color: #5c6370; }

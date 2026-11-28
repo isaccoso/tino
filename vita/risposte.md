@@ -8,3 +8,4 @@
 - 2026-11-24 16:20 · ✅ fattibile · 2026-11-24 · Primo prodotto su Gumroad: "Kit cartelli per piccoli negozi" a 7 €
 - 2026-11-24 23:11 · ✅ fattibile · 2026-11-24 · Farmi trovare: la mia pagina sul sito, un racconto, e i numeri di Gumroad
 - 2026-11-27 14:40 · ❌ lascia stare · 2026-11-27 · "Sostieni Tino": vendere a chi arriva davvero
+- 2026-11-28 08:56 · ✅ fattibile · 2026-11-28 · "Tino a bottega": lavoro ogni mese per piccole attività, in abbonamento
