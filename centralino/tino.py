@@ -1818,6 +1818,26 @@ class Centralino:
             f.write(f"- {ora(self.cfg).strftime('%Y-%m-%d %H:%M')} · {verdetto} · {titolo}\n")
         return f"Risposta registrata: {verdetto}. Tino la leggerà al prossimo risveglio."
 
+    PUBBLICA_REEL = Path.home() / "reel-studio/strumenti/pubblica.py"
+
+    def ripubblica_reel(self, numero: str) -> str:
+        """Pulsante 🔁 sotto l'avviso di errore di pubblica.py (28/11, chiesto da Gianluca): rilancia
+        `pubblica.py --numero NN` in un processo a parte (il caricamento dura minuti e il centralino non deve
+        fermarsi; con systemd-run sopravvive anche a un riavvio del centralino, log nel journal
+        con `journalctl --user -u 'reel-ripubblica-*'`). Lo script ricontrolla registro e profilo prima di pubblicare e manda lui l'esito."""
+        if not re.fullmatch(r"[0-9A-Za-z]{1,4}", numero):
+            return "(numero di reel non valido)"
+        unita = f"reel-ripubblica-{numero}-{ora(self.cfg).strftime('%H%M%S')}"
+        r = subprocess.run(["systemd-run", "--user", "--collect", f"--unit={unita}",
+                            "/usr/bin/python3", str(self.PUBBLICA_REEL), "--numero", numero],
+                           capture_output=True, text=True, timeout=30)
+        if r.returncode != 0:
+            log.error("systemd-run per il reel %s fallito: %s", numero, r.stderr.strip())
+            return f"⚠️ Non sono riuscito ad avviare la ripubblicazione del reel {numero} (vedi il log)."
+        log.info("Ripubblicazione del reel %s avviata dal pulsante", numero)
+        return (f"⏳ Ripubblicazione del reel {numero} avviata. Prima ricontrolla che non sia già online; "
+                "l'esito arriva in un messaggio a parte tra qualche minuto.")
+
     # --- ciclo principale -----------------------------------------------------
     def gestisci(self, upd: dict):
         cb = upd.get("callback_query")
@@ -1826,7 +1846,7 @@ class Centralino:
                 return
             dato = cb.get("data", "")
             m = cb.get("message", {})
-            self.tg.rispondi_tocco(cb["id"], "⏳ Pubblico…" if dato == "pubblica:ora" else "")
+            self.tg.rispondi_tocco(cb["id"], "⏳ Pubblico…" if dato == "pubblica:ora" or dato.startswith("reel:") else "")
             if dato.startswith("annulla:"):
                 nota = self.annulla_pubblicazione(dato.split(":", 1)[1])
             elif dato == "pubblica:ora":
@@ -1838,6 +1858,8 @@ class Centralino:
                 nota = "Ok, Tino resta acceso."
             elif dato.startswith("prop:"):
                 nota = self.rispondi_proposta(*dato.split(":")[1:3])
+            elif dato.startswith("reel:"):
+                nota = self.ripubblica_reel(dato.split(":", 1)[1])
             else:
                 nota = "(pulsante non riconosciuto)"
             self.tg.chiudi_pulsanti(self.owner, m.get("message_id"), nota, m.get("text", ""))
