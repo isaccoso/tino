@@ -33,8 +33,15 @@ FONTI = [  # (percorso, nome nell'archivio)
     (CASA / ".config" / "systemd" / "user" / "tino-backup.service", "systemd/tino-backup.service"),
     (CASA / ".config" / "systemd" / "user" / "tino-backup.timer", "systemd/tino-backup.timer"),
     (CASA / ".config" / "tino" / "parole_vietate.txt", "config-tino/parole_vietate.txt"),
+    # dal 28/11: gli strumenti dei reel (con git e il registro pubblicati.jsonl) e il timer delle 19:30
+    (CASA / "reel-studio" / "strumenti", "reel-strumenti"),
+    (CASA / ".config" / "systemd" / "user" / "reel-pubblica.service", "systemd/reel-pubblica.service"),
+    (CASA / ".config" / "systemd" / "user" / "reel-pubblica.timer", "systemd/reel-pubblica.timer"),
 ]
-ESCLUSI = {"centralino/.venv", "__pycache__"}   # si ricreano; i segreti non sono tra le fonti
+ESCLUSI = {"centralino/.venv", "__pycache__", ".pubblica.lock"}   # si ricreano; i segreti non sono tra le fonti
+# L'audio generato dei reel (voce/*.mp3, *.wav) raddoppierebbe ogni archivio: si rigenera dai copioni,
+# e i reel finiti stanno già in ~/condivisa/gianlucaiunco_reel.
+ESTENSIONI_ESCLUSE = {"reel-strumenti": {".mp3", ".wav"}}
 GIORNI_DA_TENERE = 14
 MESI_DA_TENERE = 12
 
@@ -53,6 +60,9 @@ Dentro c'è `MANIFESTO.json` con data, commit di git e numero di file.
 6. I segreti NON sono nel backup: ricrea `~/.config/tino/secrets.env` (chiave API Anthropic, token del bot
    Telegram, chat id di Gianluca) e le deploy key SSH del repository (nuova chiave + GitHub).
 7. Prima il commit, poi `systemctl --user restart tino`.
+8. `reel-strumenti/` va in `~/reel-studio/strumenti/` (cronologia git e registro `pubblicati.jsonl` compresi;
+   l'audio di `voce/` non c'è, si rigenera con `voce.py`). Il token Instagram non è nel backup: ricrea
+   `~/.config/tino/instagram.env`. Poi `systemctl --user enable --now reel-pubblica.timer`.
 """
 
 
@@ -81,7 +91,8 @@ def crea_archivio(adesso: dt.datetime) -> tuple[Path, int]:
                 continue
             for p in sorted(fonte.rglob("*")):
                 rel = p.relative_to(fonte).as_posix()
-                if escluso(rel) or not (p.is_file() or p.is_symlink()):
+                if escluso(rel) or not (p.is_file() or p.is_symlink()) \
+                        or p.suffix.lower() in ESTENSIONI_ESCLUSE.get(nome, ()):
                     continue
                 if p.name == "clipboard.txt":   # mai, in nessun modo
                     continue
@@ -101,7 +112,8 @@ def crea_archivio(adesso: dt.datetime) -> tuple[Path, int]:
     # Verifica: l'archivio si rilegge per intero e contiene i file attesi.
     with tarfile.open(tmp, "r:gz") as tar:
         nomi = tar.getnames()
-    for atteso in ("MANIFESTO.json", "agente/vita/diario.md", "agente/.git/HEAD"):
+    for atteso in ("MANIFESTO.json", "agente/vita/diario.md", "agente/.git/HEAD",
+                   "reel-strumenti/pubblica.py", "reel-strumenti/.git/HEAD"):
         if atteso not in nomi:
             tmp.unlink(missing_ok=True)
             raise RuntimeError(f"verifica fallita: manca {atteso}")
