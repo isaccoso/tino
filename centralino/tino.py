@@ -107,6 +107,21 @@ def ora_locale(cfg, quando) -> str:
         return str(quando)[:16].replace("T", " ")
 
 
+def eta_post(quando: str, letti: dt.datetime) -> str:
+    """Da quanto era online un post quando i numeri sono stati letti: senza, Tino confrontava un reel di 3 ore
+    con uno di 2 giorni (28/11). `quando` è 'AAAA-MM-GG HH:MM' nel fuso di `letti`."""
+    try:
+        t = dt.datetime.strptime(quando, "%Y-%m-%d %H:%M").replace(tzinfo=letti.tzinfo)
+    except ValueError:
+        return "età sconosciuta"
+    minuti = max(0, int((letti - t).total_seconds() // 60))
+    if minuti < 60:
+        return f"online da {minuti} min"
+    if minuti < 48 * 60:
+        return f"online da {minuti // 60} h {minuti % 60} min"
+    return f"online da {minuti // 1440} giorni e {minuti % 1440 // 60} h"
+
+
 def leggi_json(p: Path, default):
     try:
         return json.loads(p.read_text())
@@ -983,8 +998,10 @@ class Centralino:
                      f"{s.get('reach')} account raggiunti, {s.get('profile_views')} visite al profilo, "
                      f"{s.get('website_clicks')} tocchi sui link del profilo (Instagram non dice quale dei link), "
                      f"{s.get('accounts_engaged')} account che hanno interagito."]
+            letti = dt.datetime.fromisoformat(ig["aggiornato"])
             for p in ig["post"]:
-                righe.append(f"  - {p['quando']} · {p['tipo']} · «{p['inizio']}» · {p.get('views', '?')} visualizzazioni, "
+                righe.append(f"  - {p['quando']} ({eta_post(p['quando'], letti)}) · {p['tipo']} · «{p['inizio']}» · "
+                             f"{p.get('views', '?')} visualizzazioni, "
                              f"{p.get('reach', '?')} raggiunti, {p['mi_piace']} mi piace, {p['commenti']} commenti, "
                              f"{p.get('saved', '?')} salvataggi, {p.get('shares', '?')} condivisioni")
             parti.append("\n".join(righe))
