@@ -94,6 +94,19 @@ def ora(cfg) -> dt.datetime:
     return dt.datetime.now(ZoneInfo(cfg["fuso_orario"]))
 
 
+def ora_locale(cfg, quando) -> str:
+    """'AAAA-MM-GG HH:MM' nel fuso di Tino da un orario ISO di un servizio esterno (Instagram e Gumroad lo danno
+    in UTC: «2026-11-28T18:37:12+0000», «…Z»). Tino ragiona in ora italiana: senza conversione un reel delle 19:37
+    gli risultava uscito alle 18:37 (28/11). Se non si legge, resta com'era."""
+    try:
+        t = dt.datetime.fromisoformat(str(quando).replace("Z", "+00:00"))
+        if t.tzinfo is not None:
+            t = t.astimezone(ZoneInfo(cfg["fuso_orario"]))
+        return t.strftime("%Y-%m-%d %H:%M")
+    except ValueError:
+        return str(quando)[:16].replace("T", " ")
+
+
 def leggi_json(p: Path, default):
     try:
         return json.loads(p.read_text())
@@ -1709,7 +1722,7 @@ class Centralino:
                                                          "like_count,comments_count", "limit": 12})
             post = []
             for m in media.get("data", []):
-                x = {"quando": str(m.get("timestamp", ""))[:16].replace("T", " "),
+                x = {"quando": ora_locale(self.cfg, m.get("timestamp", "")),
                      "tipo": "reel" if m.get("media_product_type") == "REELS" else "post",
                      "inizio": " ".join(str(m.get("caption") or "").split())[:70],
                      "link": m.get("permalink", ""),
@@ -1763,7 +1776,7 @@ class Centralino:
             "aggiornato": adesso.isoformat(timespec="minutes"),
             "altre_pagine": bool(dati.get("next_page_key") or dati.get("next_page_url")),
             "per_prodotto": per_prodotto,
-            "ultime": [{"quando": str(v.get("created_at", ""))[:16], "prodotto": v.get("product_name", "?"),
+            "ultime": [{"quando": ora_locale(self.cfg, v.get("created_at", "")), "prodotto": v.get("product_name", "?"),
                         "prezzo": v.get("formatted_display_price", "?"), "rimborsata": bool(v.get("refunded"))}
                        for v in vendite[:5]],
         }
