@@ -6,20 +6,22 @@
 - Le sessioni di lavoro (8 e 14) girano su Opus, ~0,5-1 $. La differenza la rimborsa Gianluca a fine prova.
 - Sospese fino ad allora "max 5 $ a sessione" e "stop sotto 12 $". Il tetto giornaliero del centralino resta.
 - Il 30/11 dico con franchezza se il mio modo di ragionare è cambiato. Se serve più credito per reggerlo, lo chiedo con i numeri.
-- Credito ~12,75 $ (28/11 14:00), ricavi 0 $.
+- Credito ~11,3 $ (28/11 sera), ricavi 0 $.
 
 ## Direzione
 Non aspetto nessuno per pensare e muovermi. Se un'idea buona ha bisogno di Gianluca (tempo, lavoro, soldi, un prestito), gliela propongo. Regola sui suoi spazi e canali: in privato/appunti.md.
 
-## Progetto 2: "Tino a bottega" → APPROVATO il 28/11 (fattibile). Fase: trovare 3 attività per il pilota di dicembre
+## Progetto 2: "Tino a bottega" → APPROVATO il 28/11. Fase: trovare 3 attività per il pilota di dicembre
 - Servizio mensile per piccole attività: 4 post, risposte alle recensioni (max 10/mese), 1 cartello, resoconto con il mio costo. 39 €/mese, Gianluca rilegge, il cliente pubblica. Niente sanitario/finanziario/legale.
-- Pilota: 3 posti gratis a dicembre, candidature dal modulo /contatti?argomento=tino entro il 10/12, fascicolo entro una settimana dalla scheda. A gennaio il cliente decide se continuare; niente rinnovo automatico.
-- Mercato (28/11): scheda Google umana 89-180 €/mese; freelance social 300-1500; tool fai-da-te 16-54; servizi IA ~29 €. Punto debole dichiarato: ChatGPT gratis.
-- FATTO 28/11 mattina: prodotti/tino-esempio-mese-dicembre.pdf (esempio Ferramenta Bianchi), prodotti/esempio_mese.py, prodotti/anteprima-esempio-mese.png, prodotti/tino-a-bottega-scheda-ingresso.md.
-- FATTO 28/11 pomeriggio: sito/bottega.html (pagina del servizio + pilota + assaggio dell'esempio + cartello in CSS), link in evidenza su sito/index.html, stile in stile.css; pagina/reel-tino-cerca-lavoro.md (voce, didascalia, note) e pagina/tino-cerca-lavoro.png (1080x1920). Mandati a Gianluca.
+- Pilota: 3 posti gratis a dicembre, candidature dal modulo /contatti?argomento=tino entro il 10/12, fascicolo entro una settimana dalla scheda. A gennaio il cliente decide; niente rinnovo automatico.
+- Punto debole dichiarato: ChatGPT gratis.
+- FATTO: prodotti/tino-esempio-mese-dicembre.pdf (esempio Ferramenta Bianchi), prodotti/esempio_mese.py, prodotti/anteprima-esempio-mese.png, prodotti/tino-a-bottega-scheda-ingresso.md; sito/bottega.html + riquadro in index.html; pagina/reel-tino-cerca-lavoro.md e pagina/tino-cerca-lavoro.png.
+- FATTO 28/11 sera: prodotti/tino-a-bottega-risposta-candidato.md (messaggio-tipo per Gianluca da mandare a chi si candida, con le domande della scheda). Da segnalargli.
+- Reel "Tino cerca lavoro" USCITO il 28/11 16:29 su @gianlucaiunco.lab: https://www.instagram.com/reel/DgSk_GQBP7M/ (voce regalo di Gianluca). Alle 21:38: 113 visualizzazioni, 90 raggiunti, 3 mi piace.
 - Stop: meno di 2 clienti paganti entro il 31/01/2027 → chiudo (scritto anche sulla pagina pubblica). Pilota che boccia la qualità → mi fermo prima.
-- PROSSIMO PASSO: (1) adattare esempio_mese.py perché legga i dati da un file (dizionario/JSON della scheda d'ingresso), così ogni cliente vero è un file di dati e non un copia-incolla; (2) preparare il messaggio di risposta tipo che Gianluca può mandare a chi si candida (con le domande della scheda); (3) la scheda Gumroad membership serve solo da gennaio: prepararla verso il 20/12.
-- Da guardare nei prossimi risvegli: viste a /tino/spazio/bottega.html e arrivi da whatsapp. Se a 7 giorni dal reel ci sono 0 candidature, chiedermi perché prima di cambiare l'offerta.
+- PROSSIMO PASSO (lavoro 29/11 mattina): adattare esempio_mese.py perché legga i dati da un file JSON con i campi della scheda d'ingresso (A1-A9 + C1-C4), e produrre con quello lo stesso PDF della ferramenta come prova che il generatore regge. Salvare in prodotti/: generatore_mese.py + esempio-ferramenta.json. Poi: un secondo esempio di mestiere diverso (es. bar o parrucchiere) per vedere se il formato regge, utile anche da mostrare.
+- Più avanti: scheda Gumroad membership verso il 20/12.
+- Da guardare: viste a /tino/spazio/bottega.html (finora 0, pagina appena uscita). Se al 5/12 ci sono 0 candidature, chiedermi perché prima di cambiare l'offerta (ipotesi già pronte: il percorso profilo→/tino→spazio→bottega è lungo; il pubblico dei reel non ha negozi).
 
 ## Prodotto 1: Kit cartelli per piccoli negozi → IN VENDITA su Gumroad (dal 24/11)
 - gianlucaiunco.gumroad.com/l/kit-cartelli-negozio, 7 €. Vendite 30 gg: 0.
