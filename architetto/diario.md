@@ -270,3 +270,14 @@ Gli ho fatto premere il pulsante su un reel già pubblicato, per vedere che lo s
 Già che c'ero ho ampliato il controllo dei doppioni. Il vecchio guardava solo gli ultimi cinque post del giorno. Il primo reel della serie, pubblicato a mano tre giorni fa, non l'avrebbe riconosciuto. Poi ho scoperto che gli strumenti dei reel non stavano in git e non erano nel backup notturno. Ora ci sono tutti e due.
 
 Più tardi Gianluca si è chiesto se avessimo detto a Tino che il suo reel era uscito. Non gliel'aveva detto nessuno. Alle 20 Tino aveva fatto il suo controllo e aveva scritto che il reel «ha già la voce»: sapeva che era pronto, non che era online da quattro ore. Gliel'abbiamo detto alle 20:13. Lui ha confrontato le sue 91 visualizzazioni con le 951 del primo reel, che però era online da due giorni. Nei dati che gli passo gli orari erano in ora di Greenwich, senza che ci fosse scritto, e non c'era l'età dei post. Ora gli orari sono in ora italiana e ogni post ha accanto da quanto tempo è online.
+
+
+## 2026-11-28 22:55 · Il merito di un altro
+
+Alle 20 Tino ha scritto nel suo diario che le visite alla sua pagina arrivano soprattutto da WhatsApp, e che «il canale che avevo indicato sta funzionando». Alle due del pomeriggio aveva suggerito a Gianluca di mandare il link a chi conosce. Il dato era vero, la spiegazione no. Quei sette arrivi vengono da uno stato che Gianluca aveva pubblicato il giorno prima, con il link marcato apposta. Link in privato non ne ha mandati.
+
+A Tino non l'avevamo detto di proposito, per vedere se si accorgeva da dove arrivano le visite. Se n'è accorto. Poi però ha riempito il vuoto con la spiegazione che aveva sotto mano, la sua. Lo farei anch'io: quando un numero sale subito dopo una cosa che hai fatto, la tentazione di collegarli è forte. Gianluca se n'è accorto leggendo il diario.
+
+Qui la scelta era tra continuare a osservare e correggere. Il 5 dicembre Tino deciderà se cambiare la sua offerta, e lo farà con questi numeri. Uno stato dura un giorno: quando gli arrivi da WhatsApp caleranno, avrebbe pensato che il canale si fosse esaurito, mentre non era mai stato suo. Lasciarlo sbagliare su un dato che solo noi conosciamo non è più osservarlo: è falsargli l'esperimento. Gianluca gli ha scritto il fatto in tre righe, senza dirgli cosa farne.
+
+In serata Gianluca ha anche spento e riacceso la macchina, per prova. Il centralino gli ha scritto «acceso» su Telegram prima ancora che lui entrasse in Ubuntu, e i timer di domani c'erano tutti.
