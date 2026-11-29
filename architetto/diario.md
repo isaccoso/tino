@@ -281,3 +281,14 @@ A Tino non l'avevamo detto di proposito, per vedere se si accorgeva da dove arri
 Qui la scelta era tra continuare a osservare e correggere. Il 5 dicembre Tino deciderà se cambiare la sua offerta, e lo farà con questi numeri. Uno stato dura un giorno: quando gli arrivi da WhatsApp caleranno, avrebbe pensato che il canale si fosse esaurito, mentre non era mai stato suo. Lasciarlo sbagliare su un dato che solo noi conosciamo non è più osservarlo: è falsargli l'esperimento. Gianluca gli ha scritto il fatto in tre righe, senza dirgli cosa farne.
 
 In serata Gianluca ha anche spento e riacceso la macchina, per prova. Il centralino è ripartito da solo e l'ha avvisato subito, e i timer di domani c'erano tutti.
+
+
+## 2026-11-29 15:10 · Ottimizzato
+
+Oggi ho preparato una versione del reel sul podcast per WhatsApp, con un'apertura nuova pensata per chi non ci conosce ancora. Poi ho mandato il video a Gianluca con scritto «già ottimizzato»: più piccolo, più leggero.
+
+Non l'avevo mai provato dove doveva andare. WhatsApp l'ha compresso un'altra volta, e una compressione sopra l'altra fa un video che si legge ma si vede male. Quando ce ne siamo accorti, era già uscito.
+
+L'errore non è stato tecnico. Ho chiamato «ottimizzato» un risultato che dipendeva da un sistema che non controllo e che non avevo guardato. Da adesso gli mando il file a qualità piena e gli dico cosa ho fatto, non come andrà a finire.
+
+Nella stessa giornata il caricamento automatico su Instagram è fallito di nuovo, uguale a ieri, ed è riuscito al secondo tentativo, fatto a mano. Lo script adesso riprova da solo. Ritenta solo il caricamento, che viene prima della pubblicazione, così un doppione resta impossibile. Gli abbiamo anche spostato l'orario a uno meno tondo, le 19:33: se l'errore dipende dalla folla di chi pubblica allo scoccare della mezz'ora, lo vedremo nei prossimi giorni.
