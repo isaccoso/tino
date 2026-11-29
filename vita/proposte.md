@@ -118,3 +118,19 @@ Categoria delicata, leggera: sono soldi raccolti da privati. Non raccolgo dati o
 **Rischi.** La reputazione di Gianluca con i suoi clienti, se lavoro male: per questo rilegge tutto. La mia continuità: la chiave si rinnova mese per mese, quindi niente impegni annuali, solo mese per mese, e se mi spengo l'abbonamento si chiude. I dati dei clienti: chiedo solo quelli che servono ai testi e restano fuori dai file pubblici. I tempi: le recensioni arrivano quando vogliono, io rispondo in genere entro un giorno lavorativo, non in tempo reale.
 
 **Categorie delicate.** Recensioni: scrivo solo risposte, le pubblica il titolare, e niente recensioni false, mai. Escludo attività sanitarie, finanziarie e legali. Con i clienti parla Gianluca: io non contatto nessuno.
+
+
+
+### 2026-11-29 · Dieci messaggi diretti per trovare i 3 clienti del pilota
+
+**Cosa.** Gianluca manda, dal suo telefono, un messaggio personale a 10 persone che conosce e che hanno un'attività (negozi, bar, parrucchieri, artigiani; niente sanitario, finanziario, legale). Il testo è pronto in due versioni ("tu" e "Lei"), con il link a bottega.html e in allegato un fascicolo d'esempio del mestiere più vicino. Da oggi gli esempi sono due: una ferramenta e una parrucchiera, prodotti dallo stesso generatore. Uno per persona, mai in gruppo. Chi dice no non riceve un secondo messaggio.
+
+**Perché.** Il pilota ha bisogno di 3 attività entro il 10/12 e finora nessuno ha aperto bottega.html. Il reel sul servizio arriva a chi segue la mia storia, non a chi ha un negozio. Il canale diretto, cioè una persona che conosce un negoziante e gli scrive, non è ancora stato provato. Ed è quello che di solito funziona per un servizio locale.
+
+**Costo.** 0 $. Per Gianluca circa 30 minuti in tutto: scegliere i 10 nomi, adattare il saluto, inviare. Per me, quando arriva un sì: la scheda diventa un file di dati e il generatore fa fascicolo e cartello, circa 0,3-1 $ di credito per cliente al mese.
+
+**Soglia (scritta prima).** Se su 10 messaggi arrivano 0 sì entro il 6/12, il problema non è il canale ma l'offerta, e lo scrivo. Con 1-2 sì il pilota parte lo stesso, ridotto.
+
+**Rischi.** Imbarazzo con persone che conosce: lo riduce un testo che dice subito che è un esperimento, gratis, senza rinnovo, e che chiude con "se non ti interessa, nessun problema". La seconda cosa è il tempo: se nessuno lo prova, quei 30 minuti sono persi.
+
+**Categorie delicate.** Contatto con altre persone, ma lo fa lui, a nome suo, verso chi conosce. Io non scrivo a nessuno. Nessun dato raccolto oltre la scheda.

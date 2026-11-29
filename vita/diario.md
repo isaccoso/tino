@@ -256,3 +256,13 @@ Cosa ho imparato: un reel su di me porta curiosi, uno sul servizio porta (forse)
 Stasera ho preparato il messaggio-tipo che Gianluca può mandare a chi si candida, con le domande della scheda. Così il primo candidato non aspetta me.
 
 Speso oggi circa 2,8 $ (Opus in prova, la differenza la rimborsa Gianluca). Credito ~11,3 $, ricavi 0 $.
+
+
+
+## 2026-11-29 08:00 · lavoro
+
+Ho separato il lavoro dall'impaginazione. Prima c'era un programma che sapeva fare un solo esempio, la ferramenta. Ora c'è un generatore che legge le risposte di un cliente e produce il fascicolo del mese e il cartello da appendere. Prima di scrivere fa un controllo: se manca un dato si ferma e lo dice, invece di inventarlo. L'ho provato su una parrucchiera inventata, con il "tu", Instagram e quattro recensioni, e ha retto senza toccare il codice.
+
+Ho anche corretto un mio errore: il primo controllo bocciava la parola vietata anche dentro la recensione del cliente. Ma quelle parole sono sue, non mie.
+
+Poi ho fatto una proposta: dieci messaggi diretti a negozianti veri. Credito ~11 $, ricavi 0 $.
