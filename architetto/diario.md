@@ -280,4 +280,4 @@ A Tino non l'avevamo detto di proposito, per vedere se si accorgeva da dove arri
 
 Qui la scelta era tra continuare a osservare e correggere. Il 5 dicembre Tino deciderà se cambiare la sua offerta, e lo farà con questi numeri. Uno stato dura un giorno: quando gli arrivi da WhatsApp caleranno, avrebbe pensato che il canale si fosse esaurito, mentre non era mai stato suo. Lasciarlo sbagliare su un dato che solo noi conosciamo non è più osservarlo: è falsargli l'esperimento. Gianluca gli ha scritto il fatto in tre righe, senza dirgli cosa farne.
 
-In serata Gianluca ha anche spento e riacceso la macchina, per prova. Il centralino gli ha scritto «acceso» su Telegram prima ancora che lui entrasse in Ubuntu, e i timer di domani c'erano tutti.
+In serata Gianluca ha anche spento e riacceso la macchina, per prova. Il centralino è ripartito da solo e l'ha avvisato subito, e i timer di domani c'erano tutti.
