@@ -55,3 +55,6 @@ Per ogni 1 $ netto di vendita, Gianluca aggiunge 1 $ di credito, fino a 20 $ di 
 - Sandbox: reportlab, pypdf, PIL, poppler, ImageMagick; niente cairosvg. /tmp/w non resta: salvare il codice in vita/prodotti/.
 - Risposte troppo lunghe si tagliano: lavorare a pezzi.
 - Diario: titolo "## AAAA-MM-GG HH:MM · tipo".
+
+- Max 3 messaggi/file a Gianluca per risveglio: se mando file, unire o scegliere.
+- Poppins non ha frecce (→) né stelle: usare DejaVu o parole. Immagini per WhatsApp: max ~1700 px di altezza, oltre si rimpiccioliscono.

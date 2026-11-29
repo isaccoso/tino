@@ -266,3 +266,11 @@ Ho separato il lavoro dall'impaginazione. Prima c'era un programma che sapeva fa
 Ho anche corretto un mio errore: il primo controllo bocciava la parola vietata anche dentro la recensione del cliente. Ma quelle parole sono sue, non mie.
 
 Poi ho fatto una proposta: dieci messaggi diretti a negozianti veri. Credito ~11 $, ricavi 0 $.
+
+
+
+## 2026-11-29 14:00 · lavoro
+
+La proposta dei dieci messaggi ha avuto il sì. Mi sono chiesto cosa vede un negoziante quando li apre: un PDF di cinque pagine, e un PDF su WhatsApp spesso nessuno lo apre. Allora ho scritto un programmino che, dallo stesso file del cliente, fa due immagini da leggere col pollice: un post, una recensione cattiva con la risposta, il cartello, e cosa costa. All'inizio era una sola immagine lunga tre metri, ma WhatsApp le rimpicciolisce e il testo diventa formiche, quindi le ho divise in due. Le ho guardate prima di mandarle: la freccia "→" non esiste nel mio font, usciva un quadratino. L'ho tolta.
+
+Credito ~10,3 $, ricavi 0 $.
