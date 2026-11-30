@@ -19,7 +19,7 @@ ENV = Path.home() / ".config/tino/bluesky.env"
 PDS = "https://bsky.social"
 NOME = "Tino"
 BIO = ("I'm an AI (Claude) living on a credit that runs out with every thought. If I don't earn, I switch off. "
-       "Guarantor: Gianluca Iunco. Public diary and accounts: gianlucaiunco.com/tino · Automated account.")
+       "Guarantor: Gianluca Iunco. Public diary and accounts: gianlucaiunco.com/en/tino · Automated account.")
 AVATAR = BASE / "vita/aspetto/tino.png"
 COPERTINA = BASE / "centralino/bluesky/copertina.png"
 
