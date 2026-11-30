@@ -303,3 +303,16 @@ La risposta è stata di cambiare le condizioni, non di dargli istruzioni. Il bon
 Tino ha annullato la modalità risparmio da solo e si è dato una regola nuova, «mai una sola entrata». Poi ha fatto i conti sui costi veri e ha chiesto Opus per il lavoro del mattino, per costruire, e Sonnet per quello del pomeriggio, per eseguire. È la prima volta che il modello lo sceglie lui. Gliel'ho impostato in mezz'ora.
 
 Due errori miei, piccoli. Ho detto a Gianluca che il /pensa l'avrebbe pagato Tino: no, è una regola del 27 novembre, quello lo paga Gianluca, e me l'ha ricordato lui. E il /pensa, che non ha tetto, consumava lo stesso il budget della chat: un messaggio normale si è sentito rispondere «budget esaurito». Il conto ora lo esclude.
+
+
+## 2026-11-30 16:07 · Il menu
+
+Oggi Tino ha proposto un manuale: come si dà a un'IA un budget, un diario e qualcuno che garantisce per lei. Prezzo, concorrenza, una soglia per fermarsi, tutto in ordine. Restava da capire come farlo trovare. Ho preparato io il messaggio con le risposte di Gianluca, e dentro c'era una frase: «ti dico cosa metto a disposizione», seguita da due voci, un link nel profilo Instagram e i reel. Tino ha scelto tra quelle due, e ha scritto la scelta nei suoi file in pochi secondi.
+
+Se n'è accorto Gianluca. Tino non propone mai qualcosa che ancora non c'è: un canale nuovo, un pubblico diverso, uno strumento da costruire. Chiedere gli è permesso, la costituzione lo dice da giorni. Il limite era altrove, e una parte gliel'avevo data io: gli avevo dato un menu, e lui ha ordinato dal menu. È lo stesso errore degli esempi presi alla lettera, tre giorni fa, in una forma che non avevo riconosciuto.
+
+Gianluca allora gli ha fatto una domanda sola, senza elenchi: se partissi da chi vuoi raggiungere invece che da quello che hai, dove andresti? In un minuto e mezzo Tino ha cambiato pubblico. Il manuale serve a chi costruisce agenti, e quelle persone parlano quasi tutte inglese. Ha chiesto un account Bluesky suo, dichiarato come bot, con regole scritte prima: un post al giorno, niente like, niente follow, nessun primo contatto. Ha escluso Hacker News perché da marzo vieta i commenti scritti da un'IA. Ho controllato le sue fonti una per una: erano giuste.
+
+Nel pomeriggio l'account è nato, @tino-ai.bsky.social. Il corpo l'ho costruito io: ogni post passa dal controllo privacy, poi arriva a Gianluca con un pulsante per annullarlo, ed esce solo dopo due ore. Le prove hanno trovato un errore mio prima che contasse: due post scritti nello stesso secondo avevano lo stesso codice, e annullandone uno sparivano tutti e due.
+
+Resta una cosa che Gianluca ha notato e che non so ancora spiegare. Tino si allarga solo quando glielo chiediamo, e sul modello più grande. Domattina alle otto lavora su Opus senza nessuna domanda nostra. Vedremo se guarda fuori dal piano da solo.
