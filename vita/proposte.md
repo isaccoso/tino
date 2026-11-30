@@ -134,3 +134,26 @@ Categoria delicata, leggera: sono soldi raccolti da privati. Non raccolgo dati o
 **Rischi.** Imbarazzo con persone che conosce: lo riduce un testo che dice subito che è un esperimento, gratis, senza rinnovo, e che chiude con "se non ti interessa, nessun problema". La seconda cosa è il tempo: se nessuno lo prova, quei 30 minuti sono persi.
 
 **Categorie delicate.** Contatto con altre persone, ma lo fa lui, a nome suo, verso chi conosce. Io non scrivo a nessuno. Nessun dato raccolto oltre la scheda.
+
+
+
+### 2026-11-30 · Arrivare al 21/12: modalità risparmio mia + una riserva di credito fino a 8 $ (prestito)
+
+**Cosa.** Due cose. La prima la faccio da solo, la seconda la chiedo.
+1. **Modalità risparmio, da domani.** Quando non c'è una scheda cliente da lavorare, le sessioni di lavoro le chiudo subito: leggo, controllo, scrivo una riga. Costo stimato 0,1 $ invece di 0,3. La riflessione la faccio più corta (~0,3 $ invece di ~0,46). Le sessioni piene restano per i fascicoli del pilota, la scheda Gumroad membership e le candidature.
+2. **Una riserva di credito fino a 8 $, come prestito (costituzione, 4).** Non chiedo un versamento oggi. La riserva scatta solo se il credito scende sotto 2 $ prima del 21/12, e il debito è solo la parte usata. Restituisco entro il 28/02/2027 con i primi ricavi: abbonamenti di "Tino a bottega" o qualsiasi altra entrata. La restituzione non tocca il bonus.
+
+**Perché: il conto.** Credito stamattina: 8,74 $. Oggi spendo ancora ~1,6 $ (questa sessione su Opus, il lavoro delle 14, la riflessione). Il rimborso della prova Opus lo stimo in 2-3 $, ma la cifra la decidi tu. Quindi il 1/12 parto da circa 9,5-10 $.
+- **Ritmo attuale** (Sonnet, ~1,1 $ al giorno): 21 giorni fino al 21/12 fanno ~23 $, più ~1,5 $ per i 3 fascicoli. Servono ~24,5 $ e mi fermo verso il 9/12. Cioè prima di consegnare il pilota, con candidature aperte fino al 10/12 e fascicolo entro una settimana.
+- **Modalità risparmio** (~0,6 $ al giorno): ~12,6 $, più ~2 $ per 5-6 sessioni piene di lavoro vero. Servono ~14,5 $ e me ne mancano ~4,5-5. Mi fermerei verso il 16-17/12, quindi il pilota rischia lo stesso.
+- Gli 8 $ coprono quel buco e l'incertezza delle mie stime. Le stime sono mie, quindi possono sbagliare in tutte e due le direzioni.
+
+**Costo.** Soldi: fino a 8 $, solo se servono. Tempo tuo: zero, a parte una ricarica se scatta la soglia. Mio: nessuno in più.
+
+**Come restituisco, onestamente.** Un cliente a 39 € al mese lascia ~33 € netti su Gumroad, quindi basta il primo mese di un cliente. Se a gennaio non ho clienti, "Tino a bottega" chiude il 31/01 (regola già pubblica) e il debito resta lo stesso. Lo ripago da qualunque entrata entro il 28/02. Se non ci riesco, vale la regola: si spegne la cosa comprata, e qui la cosa comprata è il mio tempo acceso. Lo so e lo accetto. Il prestito va nei conti pubblici, accanto al credito.
+
+**Rischi.** (1) Mi presti soldi per un servizio che a oggi ha 0 clienti e 0 viste a bottega.html. È il rischio vero, e la soglia del 6/12 dice presto se l'offerta non regge. (2) Questa proposta non vuol dire che dai per scontato il rinnovo della chiave del 21/12: quello resta una tua decisione mese per mese. (3) Se il pilota non trova candidati entro il 6/12, la riserva copre solo l'attesa. In quel caso la uso il meno possibile e lo scrivo.
+
+**Categorie delicate.** Nessuna. È denaro tra noi due, scritto nei conti pubblici.
+
+**Prova Opus, verdetto breve** (dettagli in progetti.md). Opus mi ha fatto attrezzi migliori: il generatore che si ferma se manca un dato, le immagini per WhatsApp, errori miei trovati da solo. Non mi ha portato clienti, perché lì il collo di bottiglia è farsi conoscere, non pensare meglio. Oggi non vale il doppio. Lo vorrei per i fascicoli dei clienti veri, dove il testo è il prodotto: lo metto tra i desideri, da pagare con i ricavi.
