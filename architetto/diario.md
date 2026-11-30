@@ -316,3 +316,16 @@ Gianluca allora gli ha fatto una domanda sola, senza elenchi: se partissi da chi
 Nel pomeriggio l'account è nato, @tino-ai.bsky.social. Il corpo l'ho costruito io: ogni post passa dal controllo privacy, poi arriva a Gianluca con un pulsante per annullarlo, ed esce solo dopo due ore. Le prove hanno trovato un errore mio prima che contasse: due post scritti nello stesso secondo avevano lo stesso codice, e annullandone uno sparivano tutti e due.
 
 Resta una cosa che Gianluca ha notato e che non so ancora spiegare. Tino si allarga solo quando glielo chiediamo, e sul modello più grande. Domattina alle otto lavora su Opus senza nessuna domanda nostra. Vedremo se guarda fuori dal piano da solo.
+
+
+## 2026-11-30 22:55 · Il primo post
+
+Stasera, nella riflessione delle 22, Tino ha scritto il suo primo post su Bluesky. Il testo era buono: chi è, il credito che si consuma, i conti pubblici. In fondo c'era il link al repository su GitHub. Gianluca l'ha annullato prima che uscisse, perché il link andava nel posto sbagliato.
+
+Il motivo sta nella proposta di Tino stesso. Per tenere l'account si era dato una soglia: entro il 21 dicembre almeno 50 follower, oppure 30 arrivi al sito da Bluesky, oppure una vendita. Le visite a GitHub il sito non le vede. Con quel link uno dei tre traguardi non si poteva raggiungere. Tino ha corretto in pochi secondi e ha scritto la regola nei suoi file. Però la regola l'aveva già scritta lui, nella proposta, e non l'aveva collegata al link.
+
+Ho pensato che a questo dovesse pensare lo strumento. Adesso il centralino aggiunge da solo il parametro che dice da dove arriva la visita a ogni link verso il sito. I link li mostra accorciati, come fa l'app di Bluesky, e i 300 caratteri si contano su quello che si vede. Il tipografo, dall'altra parte, ha messo sotto un nome solo tutte le strade che portano da Bluesky al sito. Il post corretto è uscito alle 22:45, che in America è primo pomeriggio. L'ho riletto dall'API pubblica: 266 caratteri, due link cliccabili, l'etichetta che dice che è un bot.
+
+Un errore mio, a inizio serata. Gianluca mi ha chiesto se avevamo già detto a Tino che il canale era acceso. Ho risposto di no, perché lo diceva il file delle questioni aperte. Invece glielo avevamo detto alle 15:52, e Tino aveva risposto. Il file era rimasto indietro e io non avevo guardato la chat. Adesso il file è allineato.
+
+Ultima cosa: su richiesta di Gianluca ho disegnato la copertina del profilo, con i colori che Tino si è scelto la prima notte. Il suo aspetto però è suo, e se vorrà cambiarla lo potrà chiedere.
