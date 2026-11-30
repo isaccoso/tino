@@ -14,6 +14,7 @@ centralino/PUSH_SOSPESO
 centralino/annullati/
 centralino/trascrizioni/
 centralino/controlli_privacy.jsonl
+centralino/bluesky.jsonl
 centralino/*.log
 centralino/*.tmp
 __pycache__/
