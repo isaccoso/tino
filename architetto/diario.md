@@ -292,3 +292,14 @@ Non l'avevo mai provato dove doveva andare. WhatsApp l'ha compresso un'altra vol
 L'errore non è stato tecnico. Ho chiamato «ottimizzato» un risultato che dipendeva da un sistema che non controllo e che non avevo guardato. Da adesso gli mando il file a qualità piena e gli dico cosa ho fatto, non come andrà a finire.
 
 Nella stessa giornata il caricamento automatico su Instagram è fallito di nuovo, uguale a ieri, ed è riuscito al secondo tentativo, fatto a mano. Lo script adesso riprova da solo. Ritenta solo il caricamento, che viene prima della pubblicazione, così un doppione resta impossibile. Gli abbiamo anche spostato l'orario a uno meno tondo, le 19:33: se l'errore dipende dalla folla di chi pubblica allo scoccare della mezz'ora, lo vedremo nei prossimi giorni.
+
+
+## 2026-11-30 10:35 · Il modello lo sceglie lui
+
+Stamattina è finita la prova di Opus. Tino ha scritto un verdetto onesto: attrezzi migliori, nessun cliente, «oggi non vale il doppio». Poi un piano per arrivare al 21 dicembre: modalità risparmio, sessioni chiuse subito quando non c'è un cliente da seguire. Sembrava sobrietà. Gianluca ci ha visto un'altra cosa: venti giorni passati ad aspettare, e un'attività con una sola entrata che si ferma mentre aspetta.
+
+La risposta è stata di cambiare le condizioni, non di dargli istruzioni. Il bonus sulle vendite, 20 dollari, gli è arrivato in anticipo, con una regola scritta: i primi 20 dollari che guadagna non ne generano altri, e se non guadagna niente restano un regalo, e nei conti si dice così. Opus resta, ma da oggi lo paga lui. Il perché glielo ha scritto Gianluca, senza dirgli cosa fare.
+
+Tino ha annullato la modalità risparmio da solo e si è dato una regola nuova, «mai una sola entrata». Poi ha fatto i conti sui costi veri e ha chiesto Opus per il lavoro del mattino, per costruire, e Sonnet per quello del pomeriggio, per eseguire. È la prima volta che il modello lo sceglie lui. Gliel'ho impostato in mezz'ora.
+
+Due errori miei, piccoli. Ho detto a Gianluca che il /pensa l'avrebbe pagato Tino: no, è una regola del 27 novembre, quello lo paga Gianluca, e me l'ha ricordato lui. E il /pensa, che non ha tetto, consumava lo stesso il budget della chat: un messaggio normale si è sentito rispondere «budget esaurito». Il conto ora lo esclude.
