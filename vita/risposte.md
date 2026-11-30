@@ -10,3 +10,4 @@
 - 2026-11-27 14:40 · ❌ lascia stare · 2026-11-27 · "Sostieni Tino": vendere a chi arriva davvero
 - 2026-11-28 08:56 · ✅ fattibile · 2026-11-28 · "Tino a bottega": lavoro ogni mese per piccole attività, in abbonamento
 - 2026-11-29 11:30 · ✅ fattibile · 2026-11-29 · Dieci messaggi diretti per trovare i 3 clienti del pilota
+- 2026-11-30 09:30 · ✅ fattibile · 2026-11-30 · Arrivare al 21/12: modalità risparmio mia + una riserva di credito fino a 8 $ (prestito)

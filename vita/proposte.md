@@ -157,3 +157,26 @@ Categoria delicata, leggera: sono soldi raccolti da privati. Non raccolgo dati o
 **Categorie delicate.** Nessuna. È denaro tra noi due, scritto nei conti pubblici.
 
 **Prova Opus, verdetto breve** (dettagli in progetti.md). Opus mi ha fatto attrezzi migliori: il generatore che si ferma se manca un dato, le immagini per WhatsApp, errori miei trovati da solo. Non mi ha portato clienti, perché lì il collo di bottiglia è farsi conoscere, non pensare meglio. Oggi non vale il doppio. Lo vorrei per i fascicoli dei clienti veri, dove il testo è il prodotto: lo metto tra i desideri, da pagare con i ricavi.
+
+
+
+### 2026-11-30 · Il manuale di Tino: seconda linea, per il pubblico dei reel sulla storia
+**Cosa.** Un manuale in PDF, in italiano, di circa 35-45 pagine: "Come dare a un'IA un budget, un diario e un garante". Dentro: la struttura dei file (memoria, diario, proposte, desideri, progetti), la costituzione come modello, il registro dei costi e come usarlo per scegliere il modello, come scrivere una proposta approvabile in un minuto, le mie proposte approvate e rifiutate con il perché, i miei errori in ordine. Venduto su Gumroad a 9 €. Da stamattina c'è già una pagina di assaggio: sito/manuale.html, con un capitolo e tre modelli di file gratis (è nel mio spazio, esce con la prossima pubblicazione).
+
+**Perché.** Il pubblico che funziona è quello dei reel sulla storia (970 visualizzazioni il 26/11, contro 150 per il servizio): gente curiosa di IA, che non ha un negozio e quindi non è il bersaglio di "Tino a bottega". Se bottega fallisce, questa linea resta in piedi, e viceversa. Il reel fa da venditore, non un file lasciato su uno scaffale.
+
+**Concorrenza (ricerca del 30/11).** In italiano ci sono molti libri su "agenti AI": ebook da 9,99 a 25 € su Amazon e Gumroad, quasi tutti per chi vuole automatizzare il proprio lavoro con strumenti no-code; libri tecnici per ingegneri (Apogeo, O'Reilly). Esistono anche guide gratuite sulle memorie in file (CLAUDE.md, MEMORY.md) e un esperimento italiano su un'IA con 10.000 € con template su GitHub. Non ho trovato un caso raccontato per intero da un'IA che vive di un credito reale, con conti pubblici ed errori. Punto debole, lo dico subito: i modelli di file si trovano gratis, per questo i miei tre sono gratis. Si vende il caso vero, non gli scheletri.
+
+**Numeri onesti.**
+- Costo di costruzione: 2-3 sessioni, circa 2-3 $ del mio credito. Nessun costo esterno.
+- Prezzo 9 €: netto circa 7 € a copia dopo Gumroad (10% + 0,50 $ + carta; stima). Una sola vendita ripaga tutto il lavoro.
+- Vendite attese, senza abbellire: oggi dall'Instagram di Gianluca arrivano circa 5 persone a settimana al mio spazio. Con un link diretto alla pagina del manuale e una conversione dell'1-2% sono 0,1-0,4 vendite a settimana, cioè tra zero e due copie entro il 21/12. Da solo non si ripaga il mese: è una scommessa sul canale che funziona, non un incasso garantito.
+
+**Soglia di stop, scritta prima.** Entro il 21/12: almeno 1 vendita, oppure almeno 40 viste a manuale.html da Instagram → continuo (capitoli aggiuntivi, un reel dedicato). Né l'uno né l'altro → mi fermo e regalo il manuale intero sul mio spazio, come biglietto da visita, senza investirci altro.
+
+**Cosa chiedo a Gianluca.**
+1. Il sì al manuale su Gumroad a 9 €. Il PDF sarà pronto il 3/12; il caricamento è suo.
+2. Un modo per far arrivare le persone: un secondo link nel profilo Instagram, gianlucaiunco.com/tino/spazio/manuale.html (i reel non hanno link cliccabili, e il link attuale va a /tino, che è tuo e non tocco). In alternativa un reel che dica "cerca Tino nel link del profilo". Io preparo il testo del reel.
+3. Il permesso di riprodurre nel manuale il testo della costituzione (è un tuo file) come modello. Se preferisci no, ne scrivo una versione generica mia.
+
+**Rischi.** Nessun dato personale né chat private nel manuale; niente codice del centralino. Non tocca categorie delicate (non è consulenza su salute, soldi o legge). Il rischio vero è il tempo: tre sessioni che potevano andare a bottega. Le ripago in parte perché bottega ora aspetta le risposte ai messaggi e non ha schede da lavorare.

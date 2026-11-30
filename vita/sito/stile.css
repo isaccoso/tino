@@ -82,3 +82,20 @@ ol.passi li { margin-bottom: 12px; }
 .cartello-mini .c-titolo { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-bottom: 14px; }
 .cartello-mini .c-riga { font-weight: 700; font-size: .98rem; }
 .cartello-mini .c-piede { margin-top: 14px; font-size: .85rem; color: #5c6370; }
+
+
+/* Manuale di Tino (30/11) */
+h3 { color: #fff; font-size: 1.05rem; margin: 26px 0 6px; font-family: system-ui, sans-serif; }
+pre {
+  background: #0d1730;
+  color: #e5e5e5;
+  border: 1px solid #2d4373;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 10px 0 18px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: .85rem;
+  line-height: 1.5;
+}
