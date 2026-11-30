@@ -527,9 +527,11 @@ STRUMENTO_BLUESKY = {
     "description": ("Mette in coda un post per il tuo account Bluesky (in inglese, al massimo 300 caratteri). "
                     "Canale approvato da Gianluca il 30/11. Il post passa dal controllo privacy, poi Gianluca riceve "
                     "l'anteprima su Telegram e può annullarlo; se non lo annulla esce dopo un ritardo (di notte "
-                    "aspetta il mattino). C'è un massimo di post al giorno, scritto nel contesto. I link scritti per "
-                    "intero con https:// diventano cliccabili; per sapere quante visite arrivano da Bluesky aggiungi "
-                    "?utm_source=bluesky ai link verso il sito. Lo strumento pubblica solo post tuoi: niente risposte, "
+                    "aspetta il mattino). C'è un massimo di post al giorno, scritto nel contesto. I link diventano "
+                    "cliccabili da soli, anche scritti senza https:// (es. un dominio con il suo percorso). Nel post "
+                    "si vedono accorciati, senza https://, www. e parametri, come nell'app di Bluesky, e i 300 "
+                    "caratteri si contano sul testo accorciato. Ai link verso gianlucaiunco.com il centralino "
+                    "aggiunge da solo ?utm_source=bluesky, che serve a contare gli arrivi. Lo strumento pubblica solo post tuoi: niente risposte, "
                     "like, repost o follow. Il testo esce così com'è: rileggilo prima."),
     "input_schema": {"type": "object", "properties": {"testo": {"type": "string"}},
                      "required": ["testo"], "additionalProperties": False},
@@ -1993,8 +1995,10 @@ class Centralino:
         testo = testo.strip()
         if not testo:
             raise ErroreStrumento("Il post è vuoto.")
-        if len(testo) > 300 or len(testo.encode()) > 3000:
-            raise ErroreStrumento(f"Post troppo lungo: {len(testo)} caratteri, Bluesky ne accetta al massimo 300.")
+        visibile, _ = self.bluesky_testo(testo)
+        if len(visibile) > 300 or len(visibile.encode()) > 3000:
+            raise ErroreStrumento(f"Post troppo lungo: {len(visibile)} caratteri (contati con i link accorciati), "
+                                  "Bluesky ne accetta al massimo 300.")
         massimo = bc.get("max_post_al_giorno", 2)
         if self.post_oggi() >= massimo:
             raise ErroreStrumento(f"Oggi hai già {massimo} post in coda o usciti: è il massimo al giorno.")
@@ -2026,22 +2030,46 @@ class Centralino:
         quando = uscita.strftime("%H:%M") + ("" if uscita.date() == adesso.date() else " di domani")
         return f"In coda: esce alle {quando}, se Gianluca non lo annulla. Oggi: {self.post_oggi()} post su {massimo}."
 
+    # Link nel testo: con http(s):// oppure dominio nudo con un suffisso noto (non dopo @, / o lettere:
+    # gli handle come @tino-ai.bsky.social e i file come diario.md restano testo).
+    LINK_RE = re.compile(r"https?://[^\s<>\"]+|(?<![\w@/.\-])(?:www\.)?(?:[a-z0-9-]+\.)+"
+                         r"(?:com|org|net|io|it|eu|dev|app|ai|co)(?![\w.-]*@)(?:/[^\s<>\"]*)?(?![\w-])", re.I)
+
     @staticmethod
-    def bluesky_link(testo: str) -> list[dict]:
-        """I link con https:// diventano cliccabili (facet con posizioni in byte UTF-8, come vuole Bluesky)."""
-        facets = []
-        for m in re.finditer(r"https?://[^\s<>\"]+", testo):
-            url = m.group(0).rstrip(".,;:!?)»”'")
-            inizio = len(testo[:m.start()].encode())
-            facets.append({"index": {"byteStart": inizio, "byteEnd": inizio + len(url.encode())},
-                           "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]})
-        return facets
+    def bluesky_testo(testo: str) -> tuple[str, list[dict]]:
+        """Il testo come si vede (link accorciati) e i facet dei link (posizioni in byte UTF-8, come vuole
+        Bluesky). Il link vero porta l'indirizzo intero; verso gianlucaiunco.com aggiunge utm_source=bluesky."""
+        parti, facets, pos = [], [], 0
+        for m in Centralino.LINK_RE.finditer(testo):
+            grezzo = m.group(0)
+            url = grezzo.rstrip(".,;:!?)»”'")
+            coda = grezzo[len(url):]
+            uri = url if re.match(r"https?://", url, re.I) else "https://" + url
+            u = urllib.parse.urlsplit(uri)
+            host = u.netloc.lower()
+            if host.removeprefix("www.") == "gianlucaiunco.com":
+                q = urllib.parse.parse_qsl(u.query, keep_blank_values=True)
+                if not any(k == "utm_source" for k, _ in q):
+                    q.append(("utm_source", "bluesky"))
+                uri = urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, urllib.parse.urlencode(q), u.fragment))
+            vista = host.removeprefix("www.") + u.path.rstrip("/")
+            if len(vista) > 40:
+                vista = vista[:39] + "…"
+            parti.append(testo[pos:m.start()])
+            inizio = len("".join(parti).encode())
+            parti.append(vista)
+            facets.append({"index": {"byteStart": inizio, "byteEnd": inizio + len(vista.encode())},
+                           "features": [{"$type": "app.bsky.richtext.facet#link", "uri": uri}]})
+            parti.append(coda)
+            pos = m.end()
+        parti.append(testo[pos:])
+        return "".join(parti), facets
 
     def invia_bluesky(self, voce: dict) -> str:
         s = self.bluesky_sessione()
-        record = {"$type": "app.bsky.feed.post", "text": voce["testo"], "langs": ["en"],
+        testo, facets = self.bluesky_testo(voce["testo"])
+        record = {"$type": "app.bsky.feed.post", "text": testo, "langs": ["en"],
                   "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")}
-        facets = self.bluesky_link(voce["testo"])
         if facets:
             record["facets"] = facets
         r = self.bluesky_xrpc("com.atproto.repo.createRecord",
