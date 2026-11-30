@@ -225,6 +225,17 @@ def limite(cfg, tipo: str, chiave: str):
     return cfg.get("limiti_per_tipo", {}).get(tipo, {}).get(chiave, cfg[chiave])
 
 
+def modello_risveglio(cfg, tipo: str, id_risveglio: str) -> str:
+    """Modello di un risveglio. `modelli_per_ora` (facoltativo) sceglie un modello diverso per l'ora
+    programmata del risveglio, letta dall'id (AAAAMMGG-HHMMSS-tipo): dal 30/11 Tino ha scelto il lavoro
+    delle 8 su Opus e quello delle 14 su Sonnet (ok di Gianluca)."""
+    ora_id = id_risveglio[9:11]
+    per_ora = cfg.get("modelli_per_ora", {}).get(tipo, {})
+    if ora_id.isdigit() and str(int(ora_id)) in per_ora:
+        return per_ora[str(int(ora_id))]
+    return cfg["modelli"][tipo]
+
+
 def sandbox_attiva(cfg, tipo: str, modello: str) -> bool:
     return tipo in cfg.get("sandbox_tipi", []) and modello in MODELLI_WEB
 
@@ -685,7 +696,7 @@ class Risveglio:
 
     def esegui_ciclo(self) -> str:
         cfg = self.cfg
-        modello = cfg["modelli"][self.tipo]
+        modello = modello_risveglio(cfg, self.tipo, self.id)
         effort = cfg["effort"][self.tipo]
         stabile, variabile = self.c.contesto(self)
         messages = [{"role": "user", "content": [
@@ -940,6 +951,7 @@ class Centralino:
             "# Contesto del risveglio (scritto dal centralino)",
             f"- Ora: {GIORNI[adesso.weekday()]} {adesso.strftime('%Y-%m-%d %H:%M')} ({cfg['fuso_orario']})",
             f"- Tipo di risveglio: {r.tipo}",
+            f"- Modello di questo risveglio: {modello_risveglio(cfg, r.tipo, r.id)}",
             f"- Budget di oggi, separato per categoria: "
             f"autonomia (battiti e riflessione) spesi {spesa(cfg, giorno=oggi, categoria='autonomia'):.4f} $ "
             f"su {cfg['budget_giornaliero_usd']['autonomia']:.2f} $; "

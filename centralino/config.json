@@ -7,6 +7,9 @@
     "pensa": "claude-opus-5-5",
     "lavoro": "claude-opus-5-5"
   },
+  "modelli_per_ora": {
+    "lavoro": {"14": "claude-sonnet-5-5"}
+  },
   "effort": {
     "battito": "low",
     "riflessione": "medium",
