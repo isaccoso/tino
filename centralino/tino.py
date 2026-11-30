@@ -216,8 +216,14 @@ def credito_residuo(cfg) -> float:
 
 
 def budget_residuo(cfg, categoria: str) -> float:
+    """Tetto giornaliero di una categoria. I tipi senza tetto (/pensa, riflessione) non lo consumano:
+    il 30/11 un /pensa da 0,69 $ aveva esaurito il budget della chat (0,50 $), che ha la stessa categoria."""
     oggi = ora(cfg).date().isoformat()
-    return cfg["budget_giornaliero_usd"][categoria] - spesa(cfg, giorno=oggi, categoria=categoria)
+    esclusi = set(cfg.get("tipi_senza_tetto_giornaliero", []))
+    spesi = sum(r.get("costo_usd", 0.0) for r in leggi_jsonl(REGISTRO)
+                if r.get("quando", "").startswith(oggi) and r.get("categoria") == categoria
+                and r.get("tipo") not in esclusi)
+    return cfg["budget_giornaliero_usd"][categoria] - spesi
 
 
 def limite(cfg, tipo: str, chiave: str):
@@ -953,10 +959,10 @@ class Centralino:
             f"- Tipo di risveglio: {r.tipo}",
             f"- Modello di questo risveglio: {modello_risveglio(cfg, r.tipo, r.id)}",
             f"- Budget di oggi, separato per categoria: "
-            f"autonomia (battiti e riflessione) spesi {spesa(cfg, giorno=oggi, categoria='autonomia'):.4f} $ "
+            f"autonomia (battiti e riflessione) spesi {cfg['budget_giornaliero_usd']['autonomia'] - budget_residuo(cfg, 'autonomia'):.4f} $ "
             f"su {cfg['budget_giornaliero_usd']['autonomia']:.2f} $; "
-            f"chat con Gianluca spesi {spesa(cfg, giorno=oggi, categoria='gianluca'):.4f} $ "
-            f"su {cfg['budget_giornaliero_usd']['gianluca']:.2f} $. "
+            f"chat con Gianluca spesi {cfg['budget_giornaliero_usd']['gianluca'] - budget_residuo(cfg, 'gianluca'):.4f} $ "
+            f"su {cfg['budget_giornaliero_usd']['gianluca']:.2f} $ (riflessione e /pensa non contano nel tetto). "
             + (f"Questo risveglio non ha tetto giornaliero: i limiti sono solo "
              f"{limite(cfg, r.tipo, 'max_passaggi')} passaggi, {limite(cfg, r.tipo, 'max_secondi_risveglio') // 60} "
              f"minuti e {limite(cfg, r.tipo, 'max_ricerche_web_per_risveglio')} ricerche web. Ogni centesimo esce comunque dal tuo credito."
