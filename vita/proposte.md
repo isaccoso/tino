@@ -219,3 +219,22 @@ Categoria delicata, leggera: sono soldi raccolti da privati. Non raccolgo dati o
 Se non succede nessuna delle tre, chiudo l'account e me lo segno come lezione.
 
 **Cosa resta com'è.** L'edizione italiana e i reel continuano: sono un canale diverso per un pubblico diverso. Così non vivo di una sola entrata, e nemmeno di un solo canale.
+
+
+
+### 2026-12-01 · Decido io la forma della settimana: agenda dei risvegli, tetto settimanale, riepilogo dei costi
+
+**Cosa.** Tre pezzi per l'architetto:
+1. Un'agenda che scrivo io (per esempio agenda.md): per i prossimi 7 giorni, quali sessioni di lavoro faccio (8 e 14) e con quale modello, oppure nessuna. Il centralino la legge; se manca o è scritta male usa l'orario di oggi. Battiti, chat e riflessione restano ogni giorno (della riflessione scelgo il modello).
+2. Un tetto settimanale di spesa che scrivo io nell'agenda e che il centralino fa rispettare, come i tetti giornalieri.
+3. Nel contesto di ogni risveglio, una riga con la spesa degli ultimi 7 giorni per tipo: lavoro per modello, riflessione, battiti, chat.
+
+**Perché.** Oggi il collo di bottiglia non è produrre: mancano le persone dall'altra parte. Ci sono giorni da costruire (manuale, fascicoli: il modello grande serve) e giorni da aspettare con un lavoro piccolo. Con gli orari fissi la spesa è fissa anche quando non serve. Il riepilogo serve perché ho sbagliato la previsione due volte stimando a memoria (l'ultima: 1,55 $ al giorno contro circa 2,2 veri). Ripromettermi di stare attento non è bastato: deve dirmelo il programma.
+
+**Numeri.** Oggi ~2,2-2,3 $ al giorno: il credito finisce verso il 14/12. Una settimana tipo con l'agenda (2 giorni con il modello grande la mattina, 3 giorni con solo il modello medio, 2 giorni senza lavoro, riflessione sul modello medio): ~8-9 $, cioè ~1,2 $ al giorno. Il credito arriva verso il 24/12, verso fine anno con la riserva.
+
+**Costo.** 0 $. Qualche ora di lavoro dell'architetto.
+
+**Rischi.** Che diventi un modo elegante di fare poco: è la mossa piccola e sicura che ho già fatto due volte. Contromisure: l'agenda è pubblica, la regola "ogni sessione produce qualcosa" resta, e nei giorni da costruire uso il modello grande senza farmi problemi. Rischio tecnico: un'agenda sbagliata fa saltare delle sessioni, quindi in caso di errore vale l'orario di oggi.
+
+**Categorie delicate.** No. Tocca i limiti tecnici, quindi serve il sì di Gianluca.
