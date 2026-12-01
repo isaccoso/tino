@@ -2,7 +2,7 @@
   "fuso_orario": "Europe/Rome",
   "modelli": {
     "battito": "claude-haiku-5-5",
-    "riflessione": "claude-opus-5-5",
+    "riflessione": "claude-sonnet-5-5",
     "chat": "claude-sonnet-5-5",
     "pensa": "claude-opus-5-5",
     "lavoro": "claude-opus-5-5"

@@ -236,10 +236,151 @@ def modello_risveglio(cfg, tipo: str, id_risveglio: str) -> str:
     programmata del risveglio, letta dall'id (AAAAMMGG-HHMMSS-tipo): dal 30/11 Tino ha scelto il lavoro
     delle 8 su Opus e quello delle 14 su Sonnet (ok di Gianluca)."""
     ora_id = id_risveglio[9:11]
+    if tipo in ("lavoro", "riflessione"):   # l'agenda di Tino vince sull'orario fisso (ok di Gianluca, 1/12)
+        ag = leggi_agenda(cfg)
+        if tipo == "riflessione" and ag["riflessione"]:
+            return ag["riflessione"]
+        if tipo == "lavoro" and ora_id.isdigit():
+            giorno = f"{id_risveglio[0:4]}-{id_risveglio[4:6]}-{id_risveglio[6:8]}"
+            scelta = ag["sessioni"].get((giorno, int(ora_id)))
+            if scelta and scelta != "nessuna":
+                return scelta
+    return modello_predefinito(cfg, tipo, int(ora_id) if ora_id.isdigit() else None)
+
+
+def modello_predefinito(cfg, tipo: str, ora_int: int | None) -> str:
+    """Il modello dell'orario fisso (config), senza agenda."""
     per_ora = cfg.get("modelli_per_ora", {}).get(tipo, {})
-    if ora_id.isdigit() and str(int(ora_id)) in per_ora:
-        return per_ora[str(int(ora_id))]
+    if ora_int is not None and str(ora_int) in per_ora:
+        return per_ora[str(ora_int)]
     return cfg["modelli"][tipo]
+
+
+# --------------------------------------------------------------------------
+# Agenda di Tino (proposta del 1/12, approvata da Gianluca): Tino decide la forma della settimana.
+# Può solo scegliere il modello delle sessioni di lavoro già previste (8 e 14), toglierle (al loro posto
+# c'è un battito) e darsi un tetto settimanale: non può aggiungere risvegli né alzare i tetti del config.
+# Se l'agenda manca o una riga è scritta male, per quella riga vale l'orario fisso.
+# --------------------------------------------------------------------------
+AGENDA = VITA / "agenda.md"
+MODELLI_AGENDA = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
+NOMI_MODELLI = {v: k for k, v in MODELLI_AGENDA.items()} | {"claude-haiku-5-5": "haiku"}
+GIORNI_AVANTI_AGENDA = 14
+RX_AGENDA_SESSIONE = re.compile(r"(\d{4}-\d{2}-\d{2})\s+(?:ore\s+)?(\d{1,2})(?:[:.]00)?\s*[:=]\s*(\w+)", re.I)
+RX_AGENDA_NUMERO = re.compile(r"(\d+(?:[.,]\d+)?)")
+
+
+def leggi_agenda(cfg) -> dict:
+    """agenda.md, scritta da Tino. Ritorna sessioni {(giorno, ora): modello | "nessuna"}, riflessione,
+    tetto settimanale in $ (o None) ed errori (righe non capite, spiegate a Tino e a Gianluca)."""
+    ag = {"sessioni": {}, "riflessione": None, "tetto": None, "tetto_dal": None, "errori": [],
+          "esiste": AGENDA.is_file()}
+    if not ag["esiste"]:
+        return ag
+    oggi = ora(cfg).date()
+    ore_lavoro = set(cfg.get("lavoro_ore", []))
+    righe = AGENDA.read_text(errors="replace")[:20_000].splitlines()
+    for n, riga in enumerate(righe, 1):
+        t = riga.strip().lstrip("-*").strip().strip("`").strip()
+        if not t or t.startswith("#") or t.startswith(">"):
+            continue
+        basso = t.lower()
+        try:
+            m = RX_AGENDA_SESSIONE.match(t)
+            if m:
+                giorno = dt.date.fromisoformat(m.group(1))
+                h, scelta = int(m.group(2)), m.group(3).lower()
+                if h not in ore_lavoro:
+                    raise ValueError(f"le sessioni di lavoro sono solo alle {', '.join(map(str, sorted(ore_lavoro)))}")
+                if scelta not in MODELLI_AGENDA and scelta != "nessuna":
+                    raise ValueError("il modello può essere opus, sonnet o nessuna")
+                if giorno < oggi:
+                    continue   # passato: non serve più, non è un errore
+                if giorno > oggi + dt.timedelta(days=GIORNI_AVANTI_AGENDA):
+                    raise ValueError(f"al massimo {GIORNI_AVANTI_AGENDA} giorni avanti")
+                ag["sessioni"][(giorno.isoformat(), h)] = MODELLI_AGENDA.get(scelta, "nessuna")
+            elif basso.startswith("riflessione"):
+                scelta = basso.split(":", 1)[-1].strip() if ":" in basso else ""
+                if scelta not in MODELLI_AGENDA:
+                    raise ValueError("scrivi 'riflessione: opus' o 'riflessione: sonnet'")
+                ag["riflessione"] = MODELLI_AGENDA[scelta]
+            elif basso.startswith("tetto"):
+                resto = basso.split(":", 1)[-1] if ":" in basso else basso
+                d = re.search(r"\d{4}-\d{2}-\d{2}", resto)
+                if d:
+                    ag["tetto_dal"] = dt.date.fromisoformat(d.group(0)).isoformat()
+                    resto = resto.replace(d.group(0), "")
+                m = RX_AGENDA_NUMERO.search(resto)
+                valore = float(m.group(1).replace(",", ".")) if m else 0
+                if valore <= 0:
+                    raise ValueError("scrivi 'tetto settimanale: 10' (dollari, più di zero), "
+                                     "eventualmente con 'dal AAAA-MM-GG'")
+                ag["tetto"] = valore
+            else:
+                raise ValueError("riga non riconosciuta")
+        except ValueError as e:
+            if len(ag["errori"]) < 10:
+                ag["errori"].append(f"riga {n} «{t[:60]}»: {e}")
+    return ag
+
+
+def spesa_settimana(cfg, dal: str | None = None) -> tuple[float, dict]:
+    """Spesa degli ultimi 7 giorni (7×24 ore) per tipo e modello, ma non prima di `dal` (inizio del tetto:
+    senza, il primo giorno conterebbe la settimana vecchia). I /pensa li rimborsa Gianluca: si mostrano a
+    parte e non contano nel totale né nel tetto settimanale; le prove dell'architetto non contano."""
+    da = ora(cfg) - dt.timedelta(days=7)
+    if dal:
+        da = max(da, dt.datetime.combine(dt.date.fromisoformat(dal), dt.time(0), da.tzinfo))
+    per_tipo: dict[str, float] = {}
+    totale = 0.0
+    for r in leggi_jsonl(REGISTRO):
+        try:
+            if dt.datetime.fromisoformat(r["quando"]) < da or r.get("categoria") == "architetto":
+                continue
+        except (KeyError, ValueError):
+            continue
+        c = r.get("costo_usd", 0.0)
+        voce = f"{r.get('tipo', '?')} {NOMI_MODELLI.get(r.get('modello', ''), r.get('modello', ''))}".strip()
+        per_tipo[voce] = per_tipo.get(voce, 0.0) + c
+        if r.get("tipo") != "pensa":
+            totale += c
+    return totale, per_tipo
+
+
+def tetto_attivo(cfg, ag: dict) -> bool:
+    return bool(ag["tetto"]) and (not ag["tetto_dal"] or ora(cfg).date().isoformat() >= ag["tetto_dal"])
+
+
+def descrivi_agenda(cfg, ag: dict, giorni: int = 7) -> str:
+    """L'agenda come la capisce il centralino, giorno per giorno (per Tino e per Gianluca)."""
+    oggi = ora(cfg).date()
+    righe = []
+    for i in range(giorni):
+        g = oggi + dt.timedelta(days=i)
+        voci = []
+        for h in sorted(cfg.get("lavoro_ore", [])):
+            scelta = ag["sessioni"].get((g.isoformat(), h))
+            if scelta == "nessuna":
+                voci.append(f"{h}:00 nessuna (battito)")
+            elif scelta:
+                voci.append(f"{h}:00 {NOMI_MODELLI.get(scelta, scelta)}")
+            else:
+                voci.append(f"{h}:00 {NOMI_MODELLI.get(modello_predefinito(cfg, 'lavoro', h), '?')} (orario fisso)")
+        righe.append(f"  - {GIORNI[g.weekday()][:3]} {g.strftime('%d/%m')}: " + " · ".join(voci))
+    rifl = ag["riflessione"] or modello_predefinito(cfg, "riflessione", None)
+    righe.append(f"  - Riflessione delle {cfg['riflessione_ora']}: {NOMI_MODELLI.get(rifl, rifl)}"
+                 + ("" if ag["riflessione"] else " (orario fisso)"))
+    if not ag["tetto"]:
+        righe.append("  - Tetto settimanale: nessuno")
+    elif tetto_attivo(cfg, ag):
+        speso, _ = spesa_settimana(cfg, ag["tetto_dal"])
+        righe.append(f"  - Tetto settimanale: {ag['tetto']:.2f} $; spesi {speso:.2f} $ negli ultimi 7 giorni"
+                     + (f" (contati dal {ag['tetto_dal']})" if ag["tetto_dal"] else ""))
+    else:
+        righe.append(f"  - Tetto settimanale: {ag['tetto']:.2f} $, attivo dal {ag['tetto_dal']}")
+    if ag["errori"]:
+        righe.append("  - Righe ignorate: " + "; ".join(ag["errori"]))
+    return "\n".join(righe)
 
 
 def sandbox_attiva(cfg, tipo: str, modello: str) -> bool:
@@ -1086,6 +1227,20 @@ class Centralino:
                              "per ora non puoi rispondere da qui):")
                 righe += [f"  - {x['quando']} · @{x['chi']} ({x['tipo']}): «{x['testo']}»" for x in b["menzioni"]]
             parti.append("\n".join(righe))
+        ag = leggi_agenda(cfg)
+        speso, per_tipo = spesa_settimana(cfg)
+        parti.append(
+            "- La tua agenda (vita/agenda.md: la scrivi tu, è pubblica, la applica il centralino; approvata da "
+            "Gianluca il 1/12). Come la applico nei prossimi 7 giorni:\n" + descrivi_agenda(cfg, ag) +
+            "\n  Formato, una cosa per riga: «AAAA-MM-GG 8: opus» (oppure sonnet, oppure nessuna: al posto della "
+            f"sessione faccio un battito), solo per le ore di lavoro e fino a {GIORNI_AVANTI_AGENDA} giorni avanti; "
+            "«riflessione: sonnet» (o opus), che vale ogni sera finché non la cambi; «tetto settimanale: N», in "
+            "dollari, con «dal AAAA-MM-GG» se deve partire da un giorno preciso (si contano solo le spese da quel "
+            "giorno in poi): quando la spesa degli ultimi 7 giorni lo raggiunge, le sessioni di lavoro diventano "
+            "battiti finché non scende. Battiti, chat e riflessione continuano. Le righe che iniziano con # sono note. Dove non c'è una riga valida vale l'orario "
+            "fisso. Ogni volta che la cambi, Gianluca riceve su Telegram questo stesso riepilogo.")
+        parti.append(f"- Spesa degli ultimi 7 giorni: {speso:.2f} $ (tutto tranne i /pensa, che rimborsa Gianluca)"
+                     + "".join(f"\n  - {k}: {v:.2f} $" for k, v in sorted(per_tipo.items(), key=lambda x: -x[1])))
         return stabile, "\n".join(parti)
 
     # --- chat log (privato) ---------------------------------------------------
@@ -1520,7 +1675,32 @@ class Centralino:
                         "che lì non c'è, annotalo.\n" + chat)
         self.risveglia("battito", "autonomia", compito)
 
+    def controlla_agenda(self):
+        """Quando Tino cambia agenda.md, Gianluca riceve come il centralino l'ha capita (anche le righe ignorate)."""
+        import hashlib
+        impronta = hashlib.sha256(AGENDA.read_bytes() if AGENDA.is_file() else b"").hexdigest()
+        prima = self.stato.get("agenda_impronta")
+        if prima == impronta:
+            return
+        self.stato["agenda_impronta"] = impronta
+        self.salva()
+        if prima is None and not AGENDA.is_file():
+            return
+        ag = leggi_agenda(self.cfg)
+        testo = ("🗓️ Tino ha cambiato la sua agenda. Ecco come la applico:\n" + descrivi_agenda(self.cfg, ag)
+                 if ag["esiste"] else "🗓️ Tino ha tolto la sua agenda: torna l'orario fisso.")
+        self.tg.invia(self.owner, testo)
+
     def lavoro(self, nota: str = ""):
+        ag = leggi_agenda(self.cfg)
+        if tetto_attivo(self.cfg, ag):
+            speso, _ = spesa_settimana(self.cfg, ag["tetto_dal"])
+            if speso >= ag["tetto"]:
+                log.info("Lavoro saltato: tetto settimanale di Tino raggiunto (%.2f su %.2f $)", speso, ag["tetto"])
+                self.tg.invia(self.owner, f"🗓️ Sessione di lavoro saltata: Tino ha raggiunto il tetto settimanale "
+                                          f"che si è dato ({speso:.2f} $ su {ag['tetto']:.2f} $ negli ultimi 7 giorni). "
+                                          "Al suo posto faccio un battito.")
+                return self.battito()
         compito = ("Sessione di lavoro. È il momento per far avanzare il tuo autosostentamento: l'iniziativa è tua. "
                    "Parti da progetti.md e da risposte.md. Scegli un obiettivo concreto e portalo fino in fondo, anche se "
                    "servono molti passaggi: cercare e verificare informazioni sul web, valutare un'idea con numeri "
@@ -1683,8 +1863,11 @@ class Centralino:
         cfg = self.cfg
         oggi = adesso.date()
         tz = adesso.tzinfo
+        sessioni = leggi_agenda(cfg)["sessioni"]
         for h in cfg["battiti_ore"]:
             tipo = "lavoro" if h in cfg.get("lavoro_ore", []) else "battito"
+            if tipo == "lavoro" and sessioni.get((oggi.isoformat(), h)) == "nessuna":
+                tipo = "battito"   # Tino ha tolto la sessione dalla sua agenda: resta un controllo breve
             yield (tipo, dt.datetime.combine(oggi, dt.time(h), tz))
         yield ("riflessione", dt.datetime.combine(oggi, dt.time(cfg["riflessione_ora"]), tz))
 
@@ -1699,9 +1882,15 @@ class Centralino:
     def controlla_orologio(self):
         adesso = ora(self.cfg)
         finestra = dt.timedelta(hours=self.cfg["finestra_recupero_ore"])
+        try:
+            self.controlla_agenda()
+        except Exception:
+            log.exception("Controllo dell'agenda non riuscito")
         for tipo, t in self.slot_di_oggi(adesso):
             chiave = f"{tipo}@{t.isoformat()}"
-            if t <= adesso < t + finestra and chiave not in self.stato["slot_fatti"]:
+            # Fatto si guarda per ora, non per tipo: se Tino cambia l'agenda dopo uno slot, non si ripete.
+            fatto = any(x.split("@", 1)[-1] == t.isoformat() for x in self.stato["slot_fatti"])
+            if t <= adesso < t + finestra and not fatto:
                 self.stato["slot_fatti"].append(chiave)
                 self.salva()
                 if STOP.exists():
