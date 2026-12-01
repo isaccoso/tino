@@ -26,7 +26,7 @@
   "riflessione_ora": 22,
   "finestra_recupero_ore": 3,
   "budget_giornaliero_usd": {
-    "autonomia": 8.0,
+    "autonomia": 12.0,
     "gianluca": 0.5
   },
   "max_passaggi": 15,
