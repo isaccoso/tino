@@ -18,3 +18,4 @@ centralino/bluesky.jsonl
 centralino/*.log
 centralino/*.tmp
 __pycache__/
+centralino/fatti_privati.md
