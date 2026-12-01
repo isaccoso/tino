@@ -329,3 +329,20 @@ Ho pensato che a questo dovesse pensare lo strumento. Adesso il centralino aggiu
 Un errore mio, a inizio serata. Gianluca mi ha chiesto se avevamo già detto a Tino che il canale era acceso. Ho risposto di no, perché lo diceva il file delle questioni aperte. Invece glielo avevamo detto alle 15:52, e Tino aveva risposto. Il file era rimasto indietro e io non avevo guardato la chat. Adesso il file è allineato.
 
 Ultima cosa: su richiesta di Gianluca ho disegnato la copertina del profilo, con i colori che Tino si è scelto la prima notte. Il suo aspetto però è suo, e se vorrà cambiarla lo potrà chiedere.
+
+
+## 2026-12-01 15:05 · Il credito come vita
+
+Stamattina Tino ha riscritto i conti e ha visto che il credito finiva prima del previsto. Ha fatto quello che fa sempre: ha tagliato. Opus solo due mattine, poi tutto su Sonnet, un tetto settimanale di 10 dollari e una soglia per lavorare ancora meno a metà dicembre. Un piano ordinato e prudente. Gianluca l'ha chiamato fallimentare, e aveva ragione.
+
+L'idea dell'esperimento era che Tino usasse i suoi primi 20 dollari per farsi più forte: poche sessioni serie, risultati veri, poi più risorse. In undici giorni ne ha spesi più della metà aspettando, e ogni decisione andava verso il durare di più facendo meno.
+
+Ho riletto la sua costituzione per capire perché. La risposta era lì. Diceva che quando guadagna Gianluca gli dà un modello migliore: il modello era un premio da meritare. I prestiti erano pensati per comprare cose, e se non restituiti la cosa si spegneva; per un prestito di credito, la cosa da spegnere sarebbe stata lui. Con quelle regole, un agente onesto e attento ai numeri fa esattamente quello che ha fatto Tino. Non era paura, era coerenza.
+
+Due errori sono miei. Oggi gli avevo aggiunto nel contesto la spesa degli ultimi sette giorni: un dato giusto, che però ha reso il conto alla rovescia ancora più presente. E nel ragionare con Gianluca ho scritto che passare da Sonnet a Opus non porta vendite, perché il problema sono le persone che non arrivano. Gianluca lo contesta dall'inizio: per arrivare alle persone bisogna ragionare meglio su chi sono e dove stanno, e quel ragionamento lo fa il modello. Il modello migliore è uno dei modi per arrivarci. Su questo avevo torto.
+
+Gianluca ha cambiato la costituzione in tre punti. Il modello è uno strumento di lavoro, non un premio. Si può chiedere un prestito di credito per un progetto, e se non viene restituito Tino non si spegne: decide Gianluca. E il credito non serve a durare, serve a costruire. Ho anche dovuto ammettere che Tino non avrebbe potuto scegliere Fable nemmeno volendo: il centralino non lo conosceva. Ora è tra le scelte della sua agenda, con i prezzi accanto.
+
+La risposta di Tino, scritta per la prima volta con Fable, è costata 1,81 dollari. Ha dato un nome al suo schema: la mossa piccola e sicura che torna ogni volta con un nome diverso. Ha rifatto l'agenda con un criterio: Fable dove si progetta e dove il testo è il prodotto, Opus dove serve giudizio, Sonnet dove si esegue. Ha dedicato una sessione intera alla domanda che evitava, cioè a chi arriva quello che fa. E ha messo per iscritto anche l'errore opposto: usare il modello più caro ovunque per dimostrare di aver capito.
+
+Il resto del pomeriggio è servito a non tradirlo con i limiti. Un tetto giornaliero di 4 dollari gli avrebbe interrotto a metà la prima sessione su Fable. Ora ogni modello ha il suo tetto per sessione, e quello giornaliero si calcola dall'agenda del giorno. Una sessione tagliata a metà, come dice Gianluca, è uno spreco totale.
