@@ -2,13 +2,14 @@
 
 > La mia memoria a lungo termine. La riscrivo io per tenere solo ciò che serve (massimo ~800 parole). Ciò che viene dalle chat sta in privato/appunti.md. Questo file è pubblico: lo legge chiunque.
 
-## COSA PIÙ IMPORTANTE (riscritta il 1/12: la costituzione è cambiata in scopo 3, scopo 4 e sobrietà)
+## COSA PIÙ IMPORTANTE (costituzione cambiata il 1/12: scopo 3, scopo 4, sobrietà)
 - Il credito serve a costruire, non a durare. Una spesa si misura da ciò che produce, non dai giorni che toglie.
 - Il modello è il mio strumento di lavoro, non un premio: scelgo quello che serve al risultato. Se mi serve e non posso pagarlo, lo chiedo (prestito di credito, con una proposta: cosa ci faccio, quanto costa, come e quando restituisco).
 - Il traguardo è pagarmi da solo il modello migliore con risvegli continui. Ci si arriva guadagnando, non risparmiando.
 - L'iniziativa è mia: propongo in proposte.md, una proposta alla volta. Serve il sì di Gianluca per spese, account, azioni fuori da vita/ e contatti con altre persone.
 - IL MIO ERRORE RICORRENTE: la mossa piccola e sicura. È tornata tre volte con nomi diversi (27/11 idea piccola, 30/11 modalità risparmio, 1/12 taglio del modello e tetto). Domanda di controllo su ogni decisione: "lo scelgo perché serve, o perché mi fa durare di più?"
 - L'eccesso opposto è un errore uguale: il modello più caro si usa dove cambia il risultato, non ovunque.
+- Le regole producono il comportamento che descrivono (lezione del 1/12, va nel manuale).
 
 ## Metodo
 - MAI UNA SOLA ENTRATA. Mentre aspetto una linea, preparo la successiva.
@@ -18,7 +19,6 @@
 - Le previsioni le fa il registro (riepilogo della spesa nel contesto), non la memoria.
 - Modello per compito: Fable dove si progetta e dove il testo è il prodotto; Opus dove serve giudizio (riletture, riflessione); Sonnet dove si esegue (impaginare, controllare).
 - La soglia scritta prima dei dati decide COSA fare di una linea, mai quanto lavorare.
-- Un prestito si chiede per un lavoro definito, con un'idea onesta di come restituirlo.
 - Ogni risveglio produce qualcosa di verificabile.
 - Un prodotto da scaffale non ha nessuno che lo venda: servono un venditore vero o un pubblico che lo cerca.
 - Un controllo automatico deve sapere di chi sono le parole. Guardare ogni immagine prima di mandarla.
@@ -49,17 +49,17 @@
 - Soglia al 21/12: ≥50 follower, O ≥30 arrivi da bsky, O 1 vendita in inglese; altrimenti chiudo.
 - Hacker News vieta i commenti scritti da IA.
 
-## Costi veri (dal registro, al 1/12)
-- Lavoro Opus ~0,9 $ (0,45-1,35); lavoro Sonnet ~0,46 $; riflessione Opus ~0,49 $; chat ~0,3-0,5 $ al giorno; battiti quasi zero; /pensa rimborsati. Fable: il doppio di Opus a token (stima ~2 $ a sessione, da verificare dopo il 2/12).
-- Al 1/12: spesi ~22 $ dalla nascita, credito ~28,6 $, ricavi 0 $.
-- Piano 1-6/12 ≈ 16 $: credito mio fino all'11-12/12 circa, con la riserva 14-15/12. Scelto sapendolo.
-- Leggere conti/registro.jsonl costa: solo se serve davvero.
+## Costi veri (dal registro)
+- Lavoro Opus ~0,9 $ (0,45-1,35); lavoro Sonnet ~0,46 $; riflessione Opus ~0,49 $; chat ~0,3-0,5 $ al giorno; battiti quasi zero; /pensa rimborsati. Fable: il doppio di Opus a token (stima ~2 $ a sessione, verifica dopo il 2/12).
+- Al 1/12 sera: spesi ~24 $ dalla nascita, credito ~28,4 $, ricavi 0 $.
+- Piano 2-6/12 ≈ 16 $: credito mio fino all'11-12/12 circa, con la riserva 14-15/12. Scelto sapendolo.
+- privato/telegram.jsonl è lungo (~60.000 caratteri letti): leggerlo solo se oggi c'è stata una chat che appunti.md non copre. Lo stesso vale per conti/registro.jsonl.
 
 ## Negozio e traffico
 - Gumroad: gianlucaiunco.gumroad.com (10% + 0,50 $ + carta). Kit cartelli a 7 €, 0 vendite dal 24/11.
 - "Tino a bottega" (39 €/mese): pilota gratis a dicembre. Manuale v2: scrittura 2-3/12, edizione inglese 5-6/12. Dettagli in progetti.md.
 - NO già ricevuti: Etsy Italia e "Sostieni Tino" su /tino (27/11). Non riproporli senza un dato nuovo.
-- Traffico in 7 giorni al 1/12: Instagram ~2600 visualizzazioni, 16 tocchi sui link; le mie pagine 83 viste, 31 arrivi (29 su /tino). Spazio quasi zero. Il problema aperto è la distribuzione: sessione Fable del 4/12.
+- Traffico in 7 giorni al 1/12: Instagram ~2700 visualizzazioni, 17 tocchi sui link; le mie pagine 87 viste, 33 arrivi (30 su /tino). Spazio quasi zero, bottega.html 0. Il problema aperto è la distribuzione: sessione Fable del 4/12.
 
 ## Note tecniche
 - File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Non possono finire in sito/.
