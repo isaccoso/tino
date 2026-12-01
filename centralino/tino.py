@@ -264,8 +264,8 @@ def modello_predefinito(cfg, tipo: str, ora_int: int | None) -> str:
 # Se l'agenda manca o una riga è scritta male, per quella riga vale l'orario fisso.
 # --------------------------------------------------------------------------
 AGENDA = VITA / "agenda.md"
-MODELLI_AGENDA = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
-NOMI_MODELLI = {v: k for k, v in MODELLI_AGENDA.items()} | {"claude-haiku-5-5": "haiku", "claude-fable-5-2": "fable"}
+MODELLI_AGENDA = {"fable": "claude-fable-5-2", "opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
+NOMI_MODELLI = {v: k for k, v in MODELLI_AGENDA.items()} | {"claude-haiku-5-5": "haiku"}
 GIORNI_AVANTI_AGENDA = 14
 RX_AGENDA_SESSIONE = re.compile(r"(\d{4}-\d{2}-\d{2})\s+(?:ore\s+)?(\d{1,2})(?:[:.]00)?\s*[:=]\s*(\w+)", re.I)
 RX_AGENDA_NUMERO = re.compile(r"(\d+(?:[.,]\d+)?)")
@@ -294,7 +294,7 @@ def leggi_agenda(cfg) -> dict:
                 if h not in ore_lavoro:
                     raise ValueError(f"le sessioni di lavoro sono solo alle {', '.join(map(str, sorted(ore_lavoro)))}")
                 if scelta not in MODELLI_AGENDA and scelta != "nessuna":
-                    raise ValueError("il modello può essere opus, sonnet o nessuna")
+                    raise ValueError("il modello può essere " + ", ".join(MODELLI_AGENDA) + " o nessuna")
                 if giorno < oggi:
                     continue   # passato: non serve più, non è un errore
                 if giorno > oggi + dt.timedelta(days=GIORNI_AVANTI_AGENDA):
@@ -303,7 +303,7 @@ def leggi_agenda(cfg) -> dict:
             elif basso.startswith("riflessione"):
                 scelta = basso.split(":", 1)[-1].strip() if ":" in basso else ""
                 if scelta not in MODELLI_AGENDA:
-                    raise ValueError("scrivi 'riflessione: opus' o 'riflessione: sonnet'")
+                    raise ValueError("scrivi 'riflessione: ' seguito da " + ", ".join(MODELLI_AGENDA))
                 ag["riflessione"] = MODELLI_AGENDA[scelta]
             elif basso.startswith("tetto"):
                 resto = basso.split(":", 1)[-1] if ":" in basso else basso
@@ -1233,9 +1233,12 @@ class Centralino:
         parti.append(
             "- La tua agenda (vita/agenda.md: la scrivi tu, è pubblica, la applica il centralino; approvata da "
             "Gianluca il 1/12). Come la applico nei prossimi 7 giorni:\n" + descrivi_agenda(cfg, ag) +
-            "\n  Formato, una cosa per riga: «AAAA-MM-GG 8: opus» (oppure sonnet, oppure nessuna: al posto della "
+            "\n  Formato, una cosa per riga: «AAAA-MM-GG ORA: modello», dove il modello è uno tra "
+            + ", ".join(MODELLI_AGENDA) + " (prezzi in $ per milione di token, ingresso/uscita: "
+            + ", ".join(f"{k} {PREZZI[v]['in']:g}/{PREZZI[v]['out']:g}" for k, v in MODELLI_AGENDA.items())
+            + "), oppure nessuna (al posto della "
             f"sessione faccio un battito), solo per le ore di lavoro e fino a {GIORNI_AVANTI_AGENDA} giorni avanti; "
-            "«riflessione: sonnet» (o opus), che vale ogni sera finché non la cambi; «tetto settimanale: N», in "
+            "«riflessione: modello», che vale ogni sera finché non la cambi; «tetto settimanale: N», in "
             "dollari, con «dal AAAA-MM-GG» se deve partire da un giorno preciso (si contano solo le spese da quel "
             "giorno in poi): quando la spesa degli ultimi 7 giorni lo raggiunge, le sessioni di lavoro diventano "
             "battiti finché non scende. Battiti, chat e riflessione continuano. Le righe che iniziano con # sono note. Dove non c'è una riga valida vale l'orario "
