@@ -26,11 +26,15 @@
   "riflessione_ora": 22,
   "finestra_recupero_ore": 3,
   "budget_giornaliero_usd": {
-    "autonomia": 4.0,
+    "autonomia": 8.0,
     "gianluca": 0.5
   },
   "max_passaggi": 15,
   "max_secondi_risveglio": 300,
+  "max_usd_risveglio": 4.0,
+  "limiti_per_modello": {
+    "claude-fable-5-2": {"max_usd_risveglio": 8.0, "max_secondi_risveglio": 1800}
+  },
   "max_messaggi_a_gianluca_per_risveglio": 3,
   "max_ricerche_web_per_risveglio": 3,
   "credito_iniziale_usd": 20.0,

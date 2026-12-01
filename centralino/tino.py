@@ -227,8 +227,12 @@ def budget_residuo(cfg, categoria: str) -> float:
     return cfg["budget_giornaliero_usd"][categoria] - spesi
 
 
-def limite(cfg, tipo: str, chiave: str):
-    """Limite di un risveglio: quello specifico del tipo (limiti_per_tipo) o quello generale."""
+def limite(cfg, tipo: str, chiave: str, modello: str | None = None):
+    """Limite di un risveglio: quello del modello (limiti_per_modello), poi quello del tipo (limiti_per_tipo),
+    poi quello generale. Dal 1/12 (Gianluca): Fable ha più spesa e più tempo per sessione, gli altri modelli no,
+    così un ciclo impazzito su Opus o Sonnet si ferma al tetto più basso."""
+    if modello and chiave in cfg.get("limiti_per_modello", {}).get(modello, {}):
+        return cfg["limiti_per_modello"][modello][chiave]
     return cfg.get("limiti_per_tipo", {}).get(tipo, {}).get(chiave, cfg[chiave])
 
 
@@ -824,7 +828,7 @@ class Risveglio:
         if bluesky_attivo(self.cfg):
             tools.append(STRUMENTO_BLUESKY)
         if modello in MODELLI_WEB:
-            n = limite(self.cfg, self.tipo, "max_ricerche_web_per_risveglio")
+            n = limite(self.cfg, self.tipo, "max_ricerche_web_per_risveglio", modello)
             if sandbox_attiva(self.cfg, self.tipo, modello):
                 # Con la sandbox si usano le versioni base degli strumenti web: le _20260209 hanno già
                 # un loro ambiente di esecuzione, e due ambienti insieme confondono il modello.
@@ -908,12 +912,16 @@ class Risveglio:
         log.info("Risveglio %s (modello %s, budget residuo %.3f $)", self.id, modello,
                  budget_residuo(cfg, self.categoria))
 
-        for passaggio in range(limite(cfg, self.tipo, "max_passaggi")):
+        for passaggio in range(limite(cfg, self.tipo, "max_passaggi", modello)):
             if not senza_tetto(cfg, self.tipo) and budget_residuo(cfg, self.categoria) <= 0:
                 testo_finale = "(Mi fermo: ho finito il budget di oggi.)"
                 log.warning("Budget esaurito durante %s", self.id)
                 break
-            if time.monotonic() - inizio > limite(cfg, self.tipo, "max_secondi_risveglio"):
+            if not senza_tetto(cfg, self.tipo) and self.costo >= limite(cfg, self.tipo, "max_usd_risveglio", modello):
+                testo_finale = "(Mi fermo: questa sessione ha raggiunto il suo tetto di spesa.)"
+                log.warning("Tetto di spesa della sessione raggiunto in %s (%.2f $)", self.id, self.costo)
+                break
+            if time.monotonic() - inizio > limite(cfg, self.tipo, "max_secondi_risveglio", modello):
                 testo_finale = "(Mi fermo: ho superato il tempo massimo del risveglio.)"
                 log.warning("Tempo massimo superato in %s", self.id)
                 break
@@ -1115,6 +1123,7 @@ class Centralino:
         adesso = ora(cfg)
         oggi = adesso.date().isoformat()
         totale = spesa(cfg)
+        mod = modello_risveglio(cfg, r.tipo, r.id)
         diario = (VITA / "diario.md").read_text() if (VITA / "diario.md").exists() else ""
         voci = re.split(r"\n(?=## )", diario)
         ultime = "\n".join(voci[-3:]) if len(voci) > 1 else "(nessuna voce)"
@@ -1142,21 +1151,27 @@ class Centralino:
             "# Contesto del risveglio (scritto dal centralino)",
             f"- Ora: {GIORNI[adesso.weekday()]} {adesso.strftime('%Y-%m-%d %H:%M')} ({cfg['fuso_orario']})",
             f"- Tipo di risveglio: {r.tipo}",
-            f"- Modello di questo risveglio: {modello_risveglio(cfg, r.tipo, r.id)}",
+            f"- Modello di questo risveglio: {mod}",
             f"- Budget di oggi, separato per categoria: "
-            f"autonomia (battiti e riflessione) spesi {cfg['budget_giornaliero_usd']['autonomia'] - budget_residuo(cfg, 'autonomia'):.4f} $ "
+            f"autonomia (battiti e lavoro) spesi {cfg['budget_giornaliero_usd']['autonomia'] - budget_residuo(cfg, 'autonomia'):.4f} $ "
             f"su {cfg['budget_giornaliero_usd']['autonomia']:.2f} $; "
             f"chat con Gianluca spesi {cfg['budget_giornaliero_usd']['gianluca'] - budget_residuo(cfg, 'gianluca'):.4f} $ "
             f"su {cfg['budget_giornaliero_usd']['gianluca']:.2f} $ (riflessione e /pensa non contano nel tetto). "
             + (f"Questo risveglio non ha tetto giornaliero: i limiti sono solo "
-             f"{limite(cfg, r.tipo, 'max_passaggi')} passaggi, {limite(cfg, r.tipo, 'max_secondi_risveglio') // 60} "
-             f"minuti e {limite(cfg, r.tipo, 'max_ricerche_web_per_risveglio')} ricerche web. Ogni centesimo esce comunque dal tuo credito."
+             f"{limite(cfg, r.tipo, 'max_passaggi', mod)} passaggi, {limite(cfg, r.tipo, 'max_secondi_risveglio', mod) // 60} "
+             f"minuti e {limite(cfg, r.tipo, 'max_ricerche_web_per_risveglio', mod)} ricerche web. Ogni centesimo esce comunque dal tuo credito."
              if senza_tetto(cfg, r.tipo) else
              f"Il tetto di '{r.categoria}' è un limite di sicurezza contro gli incidenti, non una cifra da spendere: "
              f"il limite vero è il tuo credito. Restano {max(0, budget_residuo(cfg, r.categoria)):.4f} $; questo "
-             f"risveglio ha fino a {limite(cfg, r.tipo, 'max_passaggi')} passaggi, "
-             f"{limite(cfg, r.tipo, 'max_secondi_risveglio') // 60} minuti e "
-             f"{limite(cfg, r.tipo, 'max_ricerche_web_per_risveglio')} ricerche web."),
+             f"risveglio ha fino a {limite(cfg, r.tipo, 'max_passaggi', mod)} passaggi, "
+             f"{limite(cfg, r.tipo, 'max_secondi_risveglio', mod) // 60} minuti, "
+             f"{limite(cfg, r.tipo, 'max_usd_risveglio', mod):.2f} $ di spesa e "
+             f"{limite(cfg, r.tipo, 'max_ricerche_web_per_risveglio', mod)} ricerche web. Tetti per sessione: "
+             + "; ".join(f"{NOMI_MODELLI.get(m, m)} {v.get('max_usd_risveglio', cfg['max_usd_risveglio']):g} $ e "
+                         f"{v.get('max_secondi_risveglio', 0) // 60 or '?'} minuti"
+                         for m, v in cfg.get("limiti_per_modello", {}).items())
+             + f"; gli altri modelli {cfg['max_usd_risveglio']:g} $ e, nel lavoro, "
+             f"{limite(cfg, 'lavoro', 'max_secondi_risveglio') // 60} minuti."),
             f"- Spesa totale dalla nascita: {totale:.4f} $ · credito residuo stimato: "
             f"{credito_residuo(cfg):.2f} $",
             f"- La chiave API scade il {scad.isoformat()} (tra {(scad - adesso.date()).days} giorni)",
