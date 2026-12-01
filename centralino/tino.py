@@ -224,7 +224,35 @@ def budget_residuo(cfg, categoria: str) -> float:
     spesi = sum(r.get("costo_usd", 0.0) for r in leggi_jsonl(REGISTRO)
                 if r.get("quando", "").startswith(oggi) and r.get("categoria") == categoria
                 and r.get("tipo") not in esclusi)
-    return cfg["budget_giornaliero_usd"][categoria] - spesi
+    return tetto_giornaliero(cfg, categoria)[0] - spesi
+
+
+MARGINE_BATTITI_USD = 0.5
+
+
+def tetto_giornaliero(cfg, categoria: str) -> tuple[float, str]:
+    """Tetto di oggi di una categoria, con la spiegazione. Per l'autonomia (ok di Gianluca, 1/12) è la somma
+    dei tetti per sessione delle sessioni di lavoro di oggi (secondo l'agenda) più un margine per i battiti,
+    mai sotto il valore del config: così il tetto giornaliero non taglia mai una sessione a metà, e un ciclo
+    impazzito lo ferma il tetto della sessione."""
+    base = cfg["budget_giornaliero_usd"][categoria]
+    if categoria != "autonomia":
+        return base, f"{base:.2f} $"
+    oggi = ora(cfg).date()
+    sessioni = leggi_agenda(cfg)["sessioni"]
+    parti, somma = [], 0.0
+    for h in sorted(cfg.get("lavoro_ore", [])):
+        if sessioni.get((oggi.isoformat(), h)) == "nessuna":
+            continue
+        mod = modello_risveglio(cfg, "lavoro", f"{oggi:%Y%m%d}-{h:02d}0000-lavoro")
+        tetto = limite(cfg, "lavoro", "max_usd_risveglio", mod)
+        somma += tetto
+        parti.append(f"{h}:00 {NOMI_MODELLI.get(mod, mod)} {tetto:g} $")
+    calcolato = somma + MARGINE_BATTITI_USD
+    spieg = " + ".join(parti + [f"battiti {MARGINE_BATTITI_USD:g} $"]) if parti else f"battiti {MARGINE_BATTITI_USD:g} $"
+    if calcolato <= base:
+        return base, f"{base:.2f} $ (minimo fisso; dall'agenda di oggi: {spieg} = {calcolato:.2f} $)"
+    return calcolato, f"{calcolato:.2f} $ (dall'agenda di oggi: {spieg})"
 
 
 def limite(cfg, tipo: str, chiave: str, modello: str | None = None):
@@ -1153,8 +1181,8 @@ class Centralino:
             f"- Tipo di risveglio: {r.tipo}",
             f"- Modello di questo risveglio: {mod}",
             f"- Budget di oggi, separato per categoria: "
-            f"autonomia (battiti e lavoro) spesi {cfg['budget_giornaliero_usd']['autonomia'] - budget_residuo(cfg, 'autonomia'):.4f} $ "
-            f"su {cfg['budget_giornaliero_usd']['autonomia']:.2f} $; "
+            f"autonomia (battiti e lavoro) spesi {tetto_giornaliero(cfg, 'autonomia')[0] - budget_residuo(cfg, 'autonomia'):.4f} $ "
+            f"su {tetto_giornaliero(cfg, 'autonomia')[1]}; "
             f"chat con Gianluca spesi {cfg['budget_giornaliero_usd']['gianluca'] - budget_residuo(cfg, 'gianluca'):.4f} $ "
             f"su {cfg['budget_giornaliero_usd']['gianluca']:.2f} $ (riflessione e /pensa non contano nel tetto). "
             + (f"Questo risveglio non ha tetto giornaliero: i limiti sono solo "
@@ -1642,7 +1670,7 @@ class Centralino:
             self.salva()
             self.tg.invia(self.owner, f"💸 Oggi Tino ha già speso {speso:.2f} $ in autonomia (soglia di avviso "
                                       f"{soglia:.2f} $, tetto di sicurezza "
-                                      f"{self.cfg['budget_giornaliero_usd']['autonomia']:.2f} $). "
+                                      f"{tetto_giornaliero(self.cfg, 'autonomia')[0]:.2f} $). "
                                       f"Credito residuo: {credito_residuo(self.cfg):.2f} $")
 
     def chiudi_sera(self, r: Risveglio):
