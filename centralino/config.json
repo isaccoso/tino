@@ -4,7 +4,7 @@
     "battito": "claude-haiku-5-5",
     "riflessione": "claude-sonnet-5-5",
     "chat": "claude-sonnet-5-5",
-    "pensa": "claude-opus-5-5",
+    "pensa": "claude-fable-5-2",
     "lavoro": "claude-sonnet-5-5"
   },
   "modelli_per_ora": {

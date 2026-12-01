@@ -57,6 +57,7 @@ MAX_BYTE_SCRITTURA = 50_000
 # Prezzi in $ per milione di token (listino Anthropic, novembre 2026).
 # write = scrittura in cache (5 minuti, 1,25x l'input); read = lettura dalla cache.
 PREZZI = {
+    "claude-fable-5-2":  {"in": 8.00, "out": 40.00, "write": 10.00, "read": 0.20},
     "claude-opus-5-5":   {"in": 4.00, "out": 20.00, "write": 5.00,  "read": 0.20},
     "claude-sonnet-5-5": {"in": 2.00, "out": 10.00, "write": 2.50,  "read": 0.10},
     "claude-haiku-5-5":  {"in": 0.10, "out": 0.50,  "write": 0.125, "read": 0.01},
@@ -65,8 +66,8 @@ PREZZO_SCONOSCIUTO = {"in": 5.00, "out": 25.00, "write": 6.25, "read": 0.50}  # 
 PREZZO_RICERCA_WEB = 0.01                                # 10 $ ogni 1000 ricerche
 
 # Modelli che supportano gli strumenti web _20260209 e i fallback lato server
-MODELLI_WEB = {"claude-opus-5-5", "claude-sonnet-5-5"}
-MODELLI_FALLBACK = {"claude-opus-5-5", "claude-sonnet-5-5"}
+MODELLI_WEB = {"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"}
+MODELLI_FALLBACK = {"claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"}
 
 GIORNI = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
 
@@ -264,7 +265,7 @@ def modello_predefinito(cfg, tipo: str, ora_int: int | None) -> str:
 # --------------------------------------------------------------------------
 AGENDA = VITA / "agenda.md"
 MODELLI_AGENDA = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
-NOMI_MODELLI = {v: k for k, v in MODELLI_AGENDA.items()} | {"claude-haiku-5-5": "haiku"}
+NOMI_MODELLI = {v: k for k, v in MODELLI_AGENDA.items()} | {"claude-haiku-5-5": "haiku", "claude-fable-5-2": "fable"}
 GIORNI_AVANTI_AGENDA = 14
 RX_AGENDA_SESSIONE = re.compile(r"(\d{4}-\d{2}-\d{2})\s+(?:ore\s+)?(\d{1,2})(?:[:.]00)?\s*[:=]\s*(\w+)", re.I)
 RX_AGENDA_NUMERO = re.compile(r"(\d+(?:[.,]\d+)?)")
@@ -513,7 +514,7 @@ MENU_COMANDI = [
     ("stato", "Stato di Tino, spesa di oggi, prossimo evento"),
     ("conti", "Conti del mese e budget restante"),
     ("sveglia", "Sveglia Tino per un battito (costa poco)"),
-    ("pensa", "Domanda importante: risponde con Opus"),
+    ("pensa", "Domanda importante: risponde il modello più capace"),
     ("ricarica", "Registra una ricarica, es. /ricarica 20"),
     ("ricavo", "Registra un guadagno netto di Tino, es. /ricavo 7.60 icone"),
     ("pubblica", "Pubblica ora vita/ sul repository"),
@@ -1099,7 +1100,7 @@ class Centralino:
         self.ultime_visite = None
         self.ultimo_bluesky = None
         self.stato.setdefault("bluesky_coda", [])
-        self.attesa_pensa = False   # dopo il pulsante "Pensa", il messaggio successivo va a Opus
+        self.attesa_pensa = False   # dopo il pulsante "Pensa", il messaggio successivo va al modello del pensa
 
     def salva(self):
         self.stato["slot_fatti"] = self.stato["slot_fatti"][-50:]
@@ -2392,7 +2393,7 @@ class Centralino:
             testo = TASTI[testo]
         if testo == "/pensa" and not self.attesa_pensa:
             self.attesa_pensa = True
-            self.tg.invia(self.owner, "🧠 Scrivi la domanda: la passo a Tino con Opus. (Scrivi /annulla per lasciar perdere.)")
+            self.tg.invia(self.owner, f"🧠 Scrivi la domanda: la passo a Tino con {NOMI_MODELLI.get(self.cfg['modelli']['pensa'], 'il modello del pensa').capitalize()}. (Scrivi /annulla per lasciar perdere.)")
             return
         if self.attesa_pensa:
             self.attesa_pensa = False
