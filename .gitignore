@@ -19,3 +19,6 @@ centralino/*.log
 centralino/*.tmp
 __pycache__/
 centralino/fatti_privati.md
+# Diario dell'architetto: bozza in attesa del sì di Gianluca e sue note (1/12)
+architetto/bozza.md
+architetto/nota-gianluca.md

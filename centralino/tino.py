@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import logging
 import os
@@ -45,6 +46,12 @@ PUSH_SOSPESO = CENTRALINO / "PUSH_SOSPESO"              # se esiste, niente esce
 CONFIG = CENTRALINO / "config.json"
 SECRETS = Path.home() / ".config" / "tino" / "secrets.env"
 PAROLE_VIETATE = Path.home() / ".config" / "tino" / "parole_vietate.txt"   # una per riga, fuori dal repository
+# Diario dell'architetto approvato da Gianluca su Telegram (1/12): bozza e note stanno fuori da git.
+DIARIO_ARCHITETTO = BASE / "architetto" / "diario.md"
+BOZZA_ARCHITETTO = BASE / "architetto" / "bozza.md"
+NOTA_PER_ARCHITETTO = BASE / "architetto" / "nota-gianluca.md"
+IDENTITA_ARCHITETTO = ("Architetto di Tino", "architetto@gianlucaiunco.com")
+TITOLO_DIARIO_ARCHITETTO = re.compile(r"## \d{4}-\d{2}-\d{2} \d{2}:\d{2} · \S.*")
 
 # File di vita/ che Tino può leggere ma NON modificare
 SOLO_LETTURA = {"costituzione.md", "risposte.md", "regole-sito.md"}   # risposte.md: centralino; regole-sito.md: architetto
@@ -1245,6 +1252,7 @@ class Centralino:
         self.ultimo_bluesky = None
         self.stato.setdefault("bluesky_coda", [])
         self.attesa_pensa = False   # dopo il pulsante "Pensa", il messaggio successivo va al modello del pensa
+        self.attesa_nota_diario = None   # dopo «✏️ Da cambiare»: impronta della bozza a cui va la nota di Gianluca
 
     def salva(self):
         self.stato["slot_fatti"] = self.stato["slot_fatti"][-50:]
@@ -1411,9 +1419,10 @@ class Centralino:
                          f"{'Gianluca' if x['chi'] == 'gianluca' else 'Tino'}: {x['testo']}" for x in righe)
 
     # --- pubblicazione --------------------------------------------------------
-    def git(self, *args) -> subprocess.CompletedProcess:
-        env = dict(os.environ, GIT_AUTHOR_NAME=self.cfg["git_autore"], GIT_AUTHOR_EMAIL=self.cfg["git_email"],
-                   GIT_COMMITTER_NAME=self.cfg["git_autore"], GIT_COMMITTER_EMAIL=self.cfg["git_email"])
+    def git(self, *args, identita: tuple[str, str] | None = None) -> subprocess.CompletedProcess:
+        nome, email = identita or (self.cfg["git_autore"], self.cfg["git_email"])
+        env = dict(os.environ, GIT_AUTHOR_NAME=nome, GIT_AUTHOR_EMAIL=email,
+                   GIT_COMMITTER_NAME=nome, GIT_COMMITTER_EMAIL=email)
         return subprocess.run(["git", *args], cwd=BASE, capture_output=True, text=True, env=env, timeout=120)
 
     def anteprima(self) -> str:
@@ -1525,7 +1534,8 @@ class Centralino:
             return False
         # Solo testo leggibile: niente conti (numeri del centralino) né immagini. Le righe lunghe si tagliano
         # solo se sono dati (base64 e simili, quasi senza spazi): un paragrafo di testo arriva intero (1/12).
-        diff = self.git("diff", "-U2", "origin/main", "HEAD", "--", "vita", "architetto", "README.md",
+        escludi = [":!architetto/diario.md"] if self.diario_tutto_approvato() else []
+        diff = self.git("diff", "-U2", "origin/main", "HEAD", "--", "vita", "architetto", "README.md", *escludi,
                         ":!vita/conti", ":!*.png", ":!*.jpg", ":!*.jpeg", ":!*.webp", ":!*.gif", ":!*.pdf").stdout
         diff = "\n".join(r if len(r) <= 1500 or r.count(" ") * 100 >= len(r) else r[:200] + " […dati tagliati…]"
                          for r in diff.splitlines())
@@ -1784,8 +1794,9 @@ class Centralino:
         uscita = self.ora_di_uscita()
         return nota + f" La correzione esce alle {uscita.strftime('%H:%M')} con il resto (o premi /pubblica)."
 
-    def controlla_segreti(self) -> list[str]:
-        diff = subprocess.run(["git", "diff", "--cached"], cwd=BASE, capture_output=True, text=True).stdout
+    def controlla_segreti(self, diff: str | None = None) -> list[str]:
+        if diff is None:
+            diff = subprocess.run(["git", "diff", "--cached"], cwd=BASE, capture_output=True, text=True).stdout
         problemi = []
         for k, v in self.segreti.items():
             if v and len(v) >= 8 and v in diff and k != "GITHUB_REPO":
@@ -2697,6 +2708,112 @@ class Centralino:
         self.salva()
 
     # --- ciclo principale -----------------------------------------------------
+    # --- diario dell'architetto, approvato da Gianluca (1/12) ------------------
+    # L'architetto scrive la voce in architetto/bozza.md (fuori da git) e la manda con --manda-diario.
+    # Su ✅ il centralino la aggiunge al diario e fa il commit come architetto; quelle righe non passano dal
+    # controllo privacy, perché le ha lette Gianluca. Su ✏️ la sua nota va in architetto/nota-gianluca.md,
+    # che l'architetto legge a inizio sessione. Nessuna chiamata a modelli.
+    def blob_diario(self, rif: str) -> str | None:
+        r = self.git("rev-parse", "-q", "--verify", f"{rif}:architetto/diario.md")
+        return r.stdout.strip() if not r.returncode else None
+
+    def diario_tutto_approvato(self) -> bool:
+        """True se ogni cambiamento al diario dell'architetto ancora in attesa è passato dal ✅ di Gianluca:
+        una catena di passaggi approvati (diario prima → diario dopo) da origin/main a HEAD. Basta una modifica
+        fuori dalla catena, anche una virgola corretta a mano, e il file torna al controllo normale."""
+        da, a = self.blob_diario("origin/main"), self.blob_diario("HEAD")
+        passi, visti = self.stato.get("diario_approvato", {}), set()
+        while da != a:
+            if da in visti or da not in passi:
+                return False
+            visti.add(da)
+            da = passi[da]
+        return True
+
+    def leggi_bozza(self) -> tuple[str, str]:
+        testo = BOZZA_ARCHITETTO.read_text().strip()
+        return testo, hashlib.sha256(testo.encode()).hexdigest()[:12]
+
+    def problemi_bozza(self, testo: str) -> str:
+        """Il formato del titolo è nel contratto con il sito; i segreti non escono mai, approvati o no."""
+        righe = testo.splitlines()
+        if not righe or not TITOLO_DIARIO_ARCHITETTO.fullmatch(righe[0].strip()):
+            return "La bozza deve iniziare con «## AAAA-MM-GG HH:MM · Titolo»."
+        for riga in righe:
+            if riga.startswith("# "):
+                return f"Titolo di primo livello non ammesso: {riga!r}."
+            if riga.startswith("## "):
+                if not TITOLO_DIARIO_ARCHITETTO.fullmatch(riga.strip()):
+                    return f"Titolo non valido: {riga!r}."
+                try:
+                    dt.datetime.strptime(riga[3:19], "%Y-%m-%d %H:%M")
+                except ValueError:
+                    return f"Data non valida nel titolo: {riga!r}."
+        segreti = self.controlla_segreti(testo)
+        return f"Possibili segreti nella bozza ({', '.join(segreti)})." if segreti else ""
+
+    def pulsanti_bozza(self, impronta: str) -> list[tuple[str, str]]:
+        return [("✅ Pubblica", f"diario:si:{impronta}"), ("✏️ Da cambiare", f"diario:no:{impronta}")]
+
+    def manda_bozza_diario(self) -> str:
+        if not BOZZA_ARCHITETTO.exists():
+            return f"Nessuna bozza in {BOZZA_ARCHITETTO.relative_to(BASE)}."
+        testo, impronta = self.leggi_bozza()
+        problema = self.problemi_bozza(testo)
+        if problema:
+            return "Bozza non mandata: " + problema
+        self.tg.invia(self.owner, "📓 Voce nuova per il diario dell'architetto. Con ✅ la aggiungo al diario ed esce "
+                                  "su GitHub con il resto, senza controllo privacy perché l'hai letta tu.\n\n" + testo,
+                      pulsanti=self.pulsanti_bozza(impronta))
+        log.info("Bozza del diario dell'architetto mandata a Gianluca (%s).", impronta)
+        return f"Bozza mandata a Gianluca ({impronta})."
+
+    def decidi_diario(self, esito: str, impronta: str) -> str:
+        if not BOZZA_ARCHITETTO.exists():
+            return "La bozza non c'è più (già pubblicata?): non tocco niente."
+        testo, attuale = self.leggi_bozza()
+        if attuale != impronta:
+            return "La bozza è cambiata dopo questo messaggio: non tocco niente, l'architetto deve rimandarla."
+        if esito == "no":
+            self.attesa_nota_diario = impronta
+            return ("✏️ Scrivimi cosa cambiare, in un messaggio: lo passo all'architetto, che lo legge a inizio "
+                    "sessione e ti rimanda la voce. /annulla per lasciar perdere.")
+        problema = self.problemi_bozza(testo)
+        if problema:
+            return "⛔ " + problema
+        if self.git("symbolic-ref", "--short", "HEAD").stdout.strip() != "main":
+            return "⚠️ Il repository non è sul ramo main (lavori in corso?): non aggiungo niente. Riprova più tardi."
+        if self.git("status", "--porcelain", "--", "architetto/diario.md").stdout.strip():
+            return ("⚠️ Il diario dell'architetto ha modifiche non registrate: non aggiungo niente, "
+                    "serve l'architetto. La bozza resta in attesa.")
+        prima_blob, prima = self.blob_diario("HEAD"), DIARIO_ARCHITETTO.read_text()
+        DIARIO_ARCHITETTO.write_text(prima.rstrip("\n") + "\n\n" + testo + "\n")
+        titolo = testo.splitlines()[0].split("·", 1)[1].strip()
+        c = self.git("commit", "-q", "-m", f"Diario dell'architetto: {titolo}\n\nApprovato da Gianluca su Telegram.",
+                     "--", "architetto/diario.md", identita=IDENTITA_ARCHITETTO)
+        if c.returncode:
+            DIARIO_ARCHITETTO.write_text(prima)
+            return "⚠️ Commit non riuscito, diario lasciato com'era: " + c.stderr[-300:]
+        passi = self.stato.setdefault("diario_approvato", {})
+        passi[prima_blob] = self.blob_diario("HEAD")
+        self.stato["diario_approvato"] = dict(list(passi.items())[-30:])
+        self.salva()
+        BOZZA_ARCHITETTO.unlink()
+        sha = self.git("rev-parse", "--short", "HEAD").stdout.strip()
+        log.info("Voce del diario dell'architetto approvata e registrata (%s, bozza %s).", sha, impronta)
+        uscita = self.ora_di_uscita()
+        quando = f"alle {uscita.strftime('%H:%M')}" if uscita else "con il prossimo invio"
+        sospeso = " (ora l'uscita è sospesa: serve /pubblica)" if PUSH_SOSPESO.exists() else ""
+        return f"✅ Aggiunta al diario dell'architetto (commit {sha}). Esce su GitHub {quando} con il resto{sospeso}."
+
+    def nota_diario(self, impronta: str, testo: str) -> None:
+        adesso = ora(self.cfg)
+        with NOTA_PER_ARCHITETTO.open("a") as f:
+            f.write(f"## {adesso:%Y-%m-%d %H:%M} · sulla bozza {impronta}\n\n{testo.strip()}\n\n")
+        log.info("Nota di Gianluca sulla bozza %s salvata per l'architetto.", impronta)
+        self.tg.invia(self.owner, "📝 Nota salvata per l'architetto: la legge a inizio sessione, corregge la voce e "
+                                  "te la rimanda. Finché non la approvi, non esce niente.")
+
     def gestisci(self, upd: dict):
         cb = upd.get("callback_query")
         if cb:
@@ -2718,6 +2835,8 @@ class Centralino:
                 nota = self.rispondi_proposta(*dato.split(":")[1:3])
             elif dato.startswith("reel:"):
                 nota = self.ripubblica_reel(dato.split(":", 1)[1])
+            elif dato.startswith("diario:"):
+                nota = self.decidi_diario(*dato.split(":")[1:3])
             elif dato.startswith("bsky_"):
                 nota = self.decidi_bluesky(dato[5:].split(":", 1)[0], dato.split(":", 1)[1])
             else:
@@ -2735,6 +2854,16 @@ class Centralino:
             return
         if testo in TASTI:
             testo = TASTI[testo]
+        if self.attesa_nota_diario:
+            impronta, self.attesa_nota_diario = self.attesa_nota_diario, None
+            if not testo.startswith("/"):
+                self.nota_diario(impronta, testo)
+                return
+            # Un comando al posto della nota: la bozza resta in attesa e i pulsanti tornano.
+            self.tg.invia(self.owner, "Nessuna nota salvata. La voce del diario dell'architetto resta in attesa:",
+                          pulsanti=self.pulsanti_bozza(impronta))
+            if testo in ("/annulla", "annulla"):
+                return
         if testo == "/pensa" and not self.attesa_pensa:
             self.attesa_pensa = True
             self.tg.invia(self.owner, f"🧠 Scrivi la domanda: la passo a Tino con {NOMI_MODELLI.get(self.cfg['modelli']['pensa'], 'il modello del pensa').capitalize()}. (Scrivi /annulla per lasciar perdere.)")
@@ -2847,13 +2976,17 @@ def main():
     ap.add_argument("--una-volta", choices=["battito", "riflessione", "lavoro"], help="esegue un solo risveglio ed esce")
     ap.add_argument("--rispondi-in-sospeso", action="store_true",
                     help="gestisce i messaggi Telegram in attesa ed esce")
+    ap.add_argument("--manda-diario", action="store_true",
+                    help="manda a Gianluca la bozza del diario dell'architetto (architetto/bozza.md) ed esce")
     ap.add_argument("--nota", default="", help="con --una-volta lavoro: nota dell'architetto aggiunta al compito")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
                         handlers=[logging.StreamHandler(sys.stdout),
                                   logging.FileHandler(CENTRALINO / "tino.log")])
     c = Centralino()
-    if args.una_volta:
+    if args.manda_diario:
+        print(c.manda_bozza_diario())
+    elif args.una_volta:
         if args.una_volta == "lavoro":
             c.lavoro(args.nota)
         else:
