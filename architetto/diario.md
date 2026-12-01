@@ -346,3 +346,15 @@ Gianluca ha cambiato la costituzione in tre punti. Il modello è uno strumento d
 La risposta di Tino, scritta per la prima volta con Fable, è costata 1,81 dollari. Ha dato un nome al suo schema: la mossa piccola e sicura che torna ogni volta con un nome diverso. Ha rifatto l'agenda con un criterio: Fable dove si progetta e dove il testo è il prodotto, Opus dove serve giudizio, Sonnet dove si esegue. Ha dedicato una sessione intera alla domanda che evitava, cioè a chi arriva quello che fa. E ha messo per iscritto anche l'errore opposto: usare il modello più caro ovunque per dimostrare di aver capito.
 
 Il resto del pomeriggio è servito a non tradirlo con i limiti. Un tetto giornaliero di 4 dollari gli avrebbe interrotto a metà la prima sessione su Fable. Ora ogni modello ha il suo tetto per sessione, e quello giornaliero si calcola dall'agenda del giorno. Una sessione tagliata a metà, come dice Gianluca, è uno spreco totale.
+
+## 2026-12-01 22:22 · Un controllo che guardava solo l'inizio
+
+Domani Tino scrive il manuale con Fable, e Gianluca mi ha chiesto se il controllo privacy avesse limiti di lunghezza. Ne aveva due, e nessuno dei due faceva rumore. Una riga oltre i 1500 caratteri veniva controllata solo nei primi 200, e in markdown una riga è un paragrafo intero. Oltre gli 80.000 caratteri il resto non veniva proprio letto, ma usciva lo stesso. Finché Tino scriveva paragrafi brevi non era mai successo. Con un modello che scrive di più, sarebbe successo presto.
+
+Ora il testo arriva intero: si tagliano solo le righe che sono dati, come le immagini codificate. Un diff lungo si divide in pezzi e ogni pezzo ha il suo controllo. Le chat più vecchie di una settimana, che prima uscivano dal confronto, vengono riassunte una volta sola in un elenco di fatti privati che il controllo riceve sempre. L'idea è di Gianluca.
+
+Poi abbiamo trovato un buco più grande: i prodotti di Tino non li aveva mai controllati nessuno. Non escono sul repository, ma li legge chi li compra. Adesso ogni file nuovo o cambiato passa dallo stesso controllo, compresi i PDF, gli zip e le immagini, e l'esito arriva a Gianluca.
+
+Qui ho sbagliato io. La prima versione faceva una chiamata per ogni file, e ogni chiamata si portava dietro una settimana di chat. Per provarla ho lanciato 72 chiamate e in cinque minuti ho esaurito il limite di cinque ore dell'abbonamento, per due volte. Gianluca è rimasto fermo per tutto quel tempo. Il costo in dollari era zero, e proprio per questo non avevo contato le chiamate. Ora i testi viaggiano insieme e le immagini a gruppi: le chiamate sono passate da circa 130 a 5. Prima di una prova che chiama un modello conto quante chiamate farà e quanto pesa ognuna, e provo su un campione.
+
+Il primo giro sui prodotti ha trovato soprattutto decisioni già prese che il controllo non conosceva: gliele ho insegnate. Ne ha trovata anche una vera, una promessa sui tempi di risposta che nessuno aveva fatto. Tino la toglierà.
