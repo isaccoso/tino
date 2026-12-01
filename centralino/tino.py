@@ -555,6 +555,7 @@ class Risveglio:
         self.container = None          # sandbox di Anthropic, riusata per tutto il risveglio
         self.prodotti: list[str] = []  # file scaricati dalla sandbox in vita/prodotti/
         self.testi_scritti: list[str] = []   # ciò che Tino ha scritto nei file in questo risveglio
+        self.comandi_sandbox: list[str] = []  # comandi eseguiti nella sandbox in questo risveglio
         self.prodotti_controllati = False
 
     # --- esecuzione strumenti -------------------------------------------------
@@ -694,13 +695,22 @@ class Risveglio:
         return tools
 
     def prodotti_mancanti(self, testo_finale: str = "") -> list[str]:
-        """File di prodotti/ nominati in ciò che Tino ha scritto in questo risveglio, ma assenti in vita/prodotti/."""
+        """File di prodotti/ nominati in ciò che Tino ha scritto in questo risveglio, ma assenti in vita/prodotti/.
+
+        Contano solo i file su cui ha lavorato nella sandbox in questo risveglio (il nome compare in un suo
+        comando): sono gli unici che possono "non arrivare". Un file solo annunciato per una sessione futura
+        (es. "salvare lo script come prodotti/x.py") non è un errore: due falsi allarmi, 29/11 e 1/12."""
         nominati = {m.group(1) for t in [*self.testi_scritti, testo_finale] for m in RX_PRODOTTO.finditer(t or "")}
-        return sorted(n for n in nominati if not (VITA / "prodotti" / os.path.basename(n)).exists())
+        comandi = "\n".join(self.comandi_sandbox)
+        return sorted(n for n in nominati
+                      if n in comandi   # nome intero: "x-1/-2.png" (abbreviazione) non deve combaciare con "-2.png"
+                      and not (VITA / "prodotti" / os.path.basename(n)).exists())
 
     def scarica_prodotti(self, risposta):
         """Salva in vita/prodotti/ i file creati nella sandbox (output dei comandi bash)."""
         for b in risposta.content:
+            if b.type == "server_tool_use" and "code_execution" in (getattr(b, "name", "") or ""):
+                self.comandi_sandbox.append(json.dumps(getattr(b, "input", None) or {}, ensure_ascii=False))
             if b.type != "bash_code_execution_tool_result":
                 continue
             res = b.content
