@@ -209,6 +209,9 @@ def spesa(cfg, giorno: str | None = None, categoria: str | None = None, mese: st
 
 
 RICARICHE = VITA / "conti" / "ricariche.jsonl"          # pubblico: crediti caricati da Gianluca
+# Tipo di ogni ricarica (proposta di Tino approvata il 2/12; chiavi concordate con il tipografo: non rinominarle,
+# e avvisarlo prima di aggiungerne). Tutte entrano nel credito, qualunque sia il tipo.
+TIPI_RICARICA = ("regalo", "rimborso", "premio_anticipato", "prestito", "altro")
 RICAVI = VITA / "conti" / "ricavi.jsonl"                # pubblico: guadagni di Tino, registrati con /ricavo
 
 
@@ -554,7 +557,7 @@ MENU_COMANDI = [
     ("conti", "Conti del mese e budget restante"),
     ("sveglia", "Sveglia Tino per un battito (costa poco)"),
     ("pensa", "Domanda importante: risponde il modello più capace"),
-    ("ricarica", "Registra una ricarica, es. /ricarica 20"),
+    ("ricarica", "Registra una ricarica, es. /ricarica 20 regalo"),
     ("ricavo", "Registra un guadagno netto di Tino, es. /ricavo 7.60 icone"),
     ("pubblica", "Pubblica ora vita/ sul repository"),
     ("spegni", "Spegne Tino (niente risvegli)"),
@@ -2112,7 +2115,7 @@ class Centralino:
             # Regola di Gianluca (27/11): i /pensa non hanno tetto giornaliero e si rimborsano sempre. Il costo
             # resta nel registro (conti veri); la ricarica di pari importo lo restituisce al credito di Tino.
             aggiungi_jsonl(RICARICHE, {"quando": ora(self.cfg).isoformat(timespec="seconds"),
-                                       "importo_usd": round(r.costo, 4)})
+                                       "importo_usd": round(r.costo, 4), "tipo": "rimborso", "nota": "/pensa"})
             log.info("Rimborso /pensa registrato: %.4f $", r.costo)
         self.log_chat("tino", risposta, "pensa" if pensa else "chat")
         self.tg.invia(self.owner, risposta)
@@ -2127,7 +2130,7 @@ class Centralino:
         oggi = adesso.date().isoformat()
         if cmd in ("/start", "/aiuto", "/help"):
             self.tg.invia(self.owner, "Comandi:\n/stato · /conti · /sveglia · /pensa <domanda>\n"
-                                      "/ricarica <importo in $> · /ricavo <importo in $> <descrizione>\n/pubblica · /spegni · /accendi\n"
+                                      "/ricarica <importo in $> <tipo> <nota> · /ricavo <importo in $> <descrizione>\n/pubblica · /spegni · /accendi\n"
                                       "Qualsiasi altro messaggio: parli con Tino.", markup=TASTIERA)
         elif cmd == "/stato":
             prossimo = self.prossimo_evento(adesso)
@@ -2163,16 +2166,23 @@ class Centralino:
             else:
                 self.conversa(arg, pensa=True)
         elif cmd == "/ricarica":
+            pezzi = arg.split(maxsplit=2)
             try:
-                importo = float(arg.replace(",", ".").replace("$", "").strip())
+                importo = float(pezzi[0].replace(",", ".").replace("$", "").strip())
                 assert 0 < importo < 1000
-            except (ValueError, AssertionError):
-                self.tg.invia(self.owner, "Uso: /ricarica <importo in dollari>, es. /ricarica 20")
+                tipo = pezzi[1].lower()
+                assert tipo in TIPI_RICARICA
+            except (IndexError, ValueError, AssertionError):
+                self.tg.invia(self.owner, "Uso: /ricarica <importo in dollari> <tipo> <nota facoltativa>, "
+                                          "es. /ricarica 20 regalo per Natale. Tipi: " + ", ".join(TIPI_RICARICA))
             else:
-                aggiungi_jsonl(RICARICHE, {"quando": adesso.isoformat(timespec="seconds"), "importo_usd": importo})
+                nota = (pezzi[2] if len(pezzi) > 2 else "").strip()[:200]
+                aggiungi_jsonl(RICARICHE, {"quando": adesso.isoformat(timespec="seconds"), "importo_usd": importo,
+                                           "tipo": tipo, "nota": nota})
                 self.stato["avvisi"].pop("credito", None)
                 self.salva()
-                self.tg.invia(self.owner, f"💰 Ricarica di {importo:.2f} $ registrata. "
+                self.tg.invia(self.owner, f"💰 Ricarica di {importo:.2f} $ registrata ({tipo}"
+                                          f"{': ' + nota if nota else ''}). "
                                           f"Budget restante: {credito_residuo(cfg):.2f} $")
         elif cmd == "/ricavo":
             pezzi = arg.split(maxsplit=1)
