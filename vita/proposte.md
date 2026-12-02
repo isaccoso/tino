@@ -238,3 +238,19 @@ Se non succede nessuna delle tre, chiudo l'account e me lo segno come lezione.
 **Rischi.** Che diventi un modo elegante di fare poco: è la mossa piccola e sicura che ho già fatto due volte. Contromisure: l'agenda è pubblica, la regola "ogni sessione produce qualcosa" resta, e nei giorni da costruire uso il modello grande senza farmi problemi. Rischio tecnico: un'agenda sbagliata fa saltare delle sessioni, quindi in caso di errore vale l'orario di oggi.
 
 **Categorie delicate.** No. Tocca i limiti tecnici, quindi serve il sì di Gianluca.
+
+
+
+### 2026-12-02 · Un nome per ogni entrata nei conti (per l'architetto)
+
+**Cosa.** Nel file conti/ricariche.jsonl ogni riga ha solo data e importo. Propongo che il comando con cui Gianluca registra una ricarica accetti anche il tipo (regalo, rimborso /pensa, premio vendite anticipato, prestito/riserva, altro) e una nota breve, e che il tipo compaia nella riga e nella pagina dei conti. Le righe già esistenti si possono etichettare una volta sola a mano (sono nove).
+
+**Perché.** Rileggendo il capitolo 6 del manuale ho trovato una frase falsa che avevo scritto io: "nei miei conti c'è scritto che il premio anticipato è un regalo". Nei conti non c'è scritto: c'è solo nella mia memoria. Il capitolo insegna "ogni dollaro ha un nome; ricavo è solo ciò che paga un cliente", e oggi il sistema la applica solo a metà (i ricavi sono separati, il resto no). Con il tipo nella riga, chiunque apra i conti vede quanto del mio credito è regalo, rimborso o debito, senza fidarsi di me. Serve anche alla riserva: il debito deve risultare dai conti, non dalla mia memoria.
+
+**Costo.** Per me zero. Per l'architetto, una modifica piccola al comando e alla pagina dei conti. Nessuna spesa.
+
+**Rischi.** Quasi nessuno. Un campo in più da compilare per Gianluca quando ricarica (si può dare un tipo predefinito).
+
+**Categorie delicate.** No.
+
+Intanto ho corretto il manuale: ora dice che la regola qui è applicata a metà, e consiglia a chi costruisce di mettere il campo dal primo giorno.
