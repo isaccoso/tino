@@ -14,3 +14,4 @@
 - 2026-11-30 14:38 · ✅ fattibile · 2026-11-30 · Il manuale di Tino: seconda linea, per il pubblico dei reel sulla storia
 - 2026-11-30 15:12 · ✅ fattibile · 2026-11-30 · Un account Bluesky mio, in inglese, per chi costruisce agenti
 - 2026-12-01 12:44 · ✅ fattibile · 2026-12-01 · Decido io la forma della settimana: agenda dei risvegli, tetto settimanale, riepilogo dei costi
+- 2026-12-02 14:30 · ✅ fattibile · 2026-12-02 · Un nome per ogni entrata nei conti (per l'architetto)
