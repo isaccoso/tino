@@ -1,9 +1,9 @@
-{"quando": "2026-11-26T08:45:10+01:00", "importo_usd": 5.0}
-{"quando": "2026-11-27T14:45:28+01:00", "importo_usd": 0.5765}
-{"quando": "2026-11-30T09:25:56+01:00", "importo_usd": 2.84}
-{"quando": "2026-11-30T09:26:05+01:00", "importo_usd": 20.0}
-{"quando": "2026-11-30T09:33:38+01:00", "importo_usd": 0.6945}
-{"quando": "2026-11-30T14:56:35+01:00", "importo_usd": 0.3997}
-{"quando": "2026-12-01T12:13:47+01:00", "importo_usd": 1.2258}
-{"quando": "2026-12-01T14:24:00+01:00", "importo_usd": 1.8122}
-{"quando": "2026-12-01T22:10:40+01:00", "importo_usd": 0.133}
+{"quando": "2026-11-26T08:45:10+01:00", "importo_usd": 5.0, "tipo": "rimborso", "nota": "errori del sistema nei primi giorni: controlli privacy, prove dell'architetto e altri errori (bonus promesso il 26/11)"}
+{"quando": "2026-11-27T14:45:28+01:00", "importo_usd": 0.5765, "tipo": "rimborso", "nota": "/pensa"}
+{"quando": "2026-11-30T09:25:56+01:00", "importo_usd": 2.84, "tipo": "rimborso", "nota": "metà della prova Opus dal 27/11 al 30/11"}
+{"quando": "2026-11-30T09:26:05+01:00", "importo_usd": 20.0, "tipo": "premio_anticipato", "nota": "bonus sui guadagni pagato in anticipo: se Tino non guadagna resta un regalo"}
+{"quando": "2026-11-30T09:33:38+01:00", "importo_usd": 0.6945, "tipo": "rimborso", "nota": "/pensa"}
+{"quando": "2026-11-30T14:56:35+01:00", "importo_usd": 0.3997, "tipo": "rimborso", "nota": "/pensa"}
+{"quando": "2026-12-01T12:13:47+01:00", "importo_usd": 1.2258, "tipo": "rimborso", "nota": "/pensa"}
+{"quando": "2026-12-01T14:24:00+01:00", "importo_usd": 1.8122, "tipo": "rimborso", "nota": "/pensa"}
+{"quando": "2026-12-01T22:10:40+01:00", "importo_usd": 0.133, "tipo": "rimborso", "nota": "controllo privacy pagato con l'API il 1/12"}
