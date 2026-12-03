@@ -484,14 +484,17 @@ class Telegram:
         return self.chiama("getUpdates", params, timeout=attesa + 15).get("result", [])
 
     def invia(self, chat_id, testo: str, pulsanti: list[tuple[str, str]] | None = None,
-              markup: dict | None = None) -> None:
+              markup: dict | None = None) -> bool:
         """Invia un messaggio; `pulsanti` = [(etichetta, dato_callback), ...] sull'ultimo blocco;
         `markup` = reply_markup arbitrario (es. la tastiera fissa)."""
         testo = testo.strip() or "(messaggio vuoto)"
         blocchi = [testo[i:i + 4000] for i in range(0, len(testo), 4000)]
+        mancato = False
         for n, blocco in enumerate(blocchi):
             params = {"chat_id": chat_id, "text": blocco, "disable_web_page_preview": "true"}
-            if pulsanti and n == len(blocchi) - 1:
+            # Se un pezzo prima non è partito, niente pulsanti: con ✅ si approverebbe un testo visto a metà
+            # (segnalazione del supervisore, 3/12). Vale per tutti i pulsanti, non solo per il diario.
+            if pulsanti and n == len(blocchi) - 1 and not mancato:
                 params["reply_markup"] = json.dumps(
                     {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in pulsanti]]})
             elif markup and n == len(blocchi) - 1:
@@ -500,6 +503,15 @@ class Telegram:
                 self.chiama("sendMessage", params)
             except Exception:
                 log.exception("Invio Telegram fallito")
+                mancato = True
+        if mancato and pulsanti:
+            try:
+                self.chiama("sendMessage", {"chat_id": chat_id, "text":
+                            "⚠️ Una parte del messaggio qui sopra non è arrivata, quindi non ti mando i pulsanti: "
+                            "non approvare niente da qui. Va rimandato (chiedilo all'architetto)."})
+            except Exception:
+                log.exception("Invio Telegram fallito (avviso del messaggio incompleto)")
+        return not mancato
 
     def rispondi_tocco(self, callback_id: str, avviso: str = "") -> None:
         """Conferma subito a Telegram il tocco su un pulsante: dopo qualche secondo la conferma viene rifiutata
@@ -629,6 +641,20 @@ def tinofs(op: str, p: Path, *altri: str, dati: bytes | None = None, timeout: in
         log.warning("tino-file %s %s: %s", op, rel, motivo)
         raise ErroreStrumento(motivo)
     return r.stdout
+
+
+def guasto_tinofs() -> str | None:
+    """None se tino-file risponde su vita/, altrimenti il motivo. Senza il mount (fstab ha nofail, quindi la VM
+    parte lo stesso) ogni strumento dei file fallirebbe: meglio non svegliare Tino (supervisore, 3/12)."""
+    try:
+        tinofs("stat", VITA.resolve(), timeout=20)
+        return None
+    except Exception as e:
+        return str(e) or type(e).__name__
+
+
+AVVISO_TINOFS = ("Probabilmente manca il mount di vita/ in /srv/tino-vita (sudo mount /srv/tino-vita, "
+                 "poi rilanciare sudo bash ~/agente/centralino/installa_tinofs.sh per le verifiche): serve l'architetto.")
 
 
 def tinofs_stat(p: Path) -> tuple[str | None, int]:
@@ -1947,6 +1973,13 @@ class Centralino:
             return "(Tino è spento.)"
         if not senza_tetto(self.cfg, tipo) and budget_residuo(self.cfg, categoria) <= 0:
             return "(Budget di oggi esaurito: Tino dorme fino a mezzanotte.)"
+        guasto = guasto_tinofs()
+        if guasto:
+            avviso = f"⛔ Risveglio «{tipo}» saltato: gli strumenti dei file di Tino non rispondono ({guasto}). " + AVVISO_TINOFS
+            log.error(avviso)
+            if tipo not in ("chat", "pensa"):   # in chat l'esito torna già a Gianluca come risposta
+                self.tg.invia(self.owner, avviso)
+            return avviso
         r = Risveglio(self, tipo, categoria, compito)
         self.ultimo_risveglio = r
         proposte = VITA / "proposte.md"
@@ -2886,9 +2919,11 @@ class Centralino:
         problema = self.problemi_bozza(testo)
         if problema:
             return "Bozza non mandata: " + problema
-        self.tg.invia(self.owner, "📓 Voce nuova per il diario dell'architetto. Con ✅ la aggiungo al diario ed esce "
-                                  "su GitHub con il resto, senza controllo privacy perché l'hai letta tu.\n\n" + testo,
-                      pulsanti=self.pulsanti_bozza(impronta))
+        arrivata = self.tg.invia(self.owner, "📓 Voce nuova per il diario dell'architetto. Con ✅ la aggiungo al diario "
+                                             "ed esce su GitHub con il resto, senza controllo privacy perché l'hai letta tu.\n\n"
+                                             + testo, pulsanti=self.pulsanti_bozza(impronta))
+        if not arrivata:
+            return "⚠️ Bozza arrivata solo in parte (vedi il log): mandata senza pulsanti, va rimandata."
         log.info("Bozza del diario dell'architetto mandata a Gianluca (%s).", impronta)
         return f"Bozza mandata a Gianluca ({impronta})."
 
@@ -3017,6 +3052,13 @@ class Centralino:
     # --- sorveglianza del "corpo" ---------------------------------------------
     CORPO = ["centralino/tino.py", "centralino/config.json", "vita/costituzione.md", "vita/regole-sito.md"]
 
+    def controlla_tinofs(self):
+        guasto = guasto_tinofs()
+        if guasto:
+            log.error("All'avvio tino-file non risponde: %s", guasto)
+            self.tg.invia(self.owner, f"⚠️ All'avvio gli strumenti dei file di Tino non rispondono ({guasto}). "
+                                      "Finché non si sistema, i risvegli saltano. " + AVVISO_TINOFS)
+
     def controlla_corpo(self):
         """Avvisa Gianluca se codice, limiti o costituzione sono cambiati dall'ultimo avvio.
         Tino non può modificare questi file: se cambiano, è stato l'architetto (o Gianluca),
@@ -3071,7 +3113,7 @@ class Centralino:
     def avvia(self):
         log.info("Centralino avviato.")
         signal.signal(signal.SIGTERM, self.annuncia_arresto)
-        for passo in (self.annuncia_avvio, self.controlla_corpo):
+        for passo in (self.annuncia_avvio, self.controlla_corpo, self.controlla_tinofs):
             try:
                 passo()
             except Exception:

@@ -7,7 +7,8 @@
 # Cosa fa:
 #  1. crea l'utente di sistema tinofs (senza login, senza shell, senza home);
 #  2. rende vita/ visibile in /srv/tino-vita (bind mount, anche in /etc/fstab);
-#  3. dà a tinofs e a gianluca lettura e scrittura su vita/ con le ACL (anche sui file che verranno creati);
+#  3. dà a tinofs e a gianluca lettura e scrittura su vita/ con le ACL (anche sui file che verranno creati),
+#     e toglie ogni permesso agli altri utenti (vita/ resta di gianluca);
 #  4. installa centralino/tino_file.py come /usr/local/bin/tino-file (di root, non modificabile da gianluca);
 #  5. permette a gianluca di lanciare quel solo comando come tinofs, senza password (/etc/sudoers.d/tino-file);
 #  6. verifica che tinofs legga vita/ e NON legga niente nella home di gianluca.
@@ -35,7 +36,9 @@ fi
 
 echo "2. Bind mount $VITA -> $PUNTO"
 mkdir -p "$PUNTO"
-chown root:root "$PUNTO"; chmod 755 "$PUNTO"   # se il mount manca, tinofs non può scrivere qui
+# Solo se non è montato: da montato chown e chmod cadrebbero su vita/ (successo al secondo lancio del 3/12,
+# vita/ era diventata di root). Se il mount manca, tinofs non può scrivere qui.
+if ! mountpoint -q "$PUNTO"; then chown root:root "$PUNTO"; chmod 755 "$PUNTO"; fi
 RIGA="$VITA $PUNTO none bind,nofail 0 0"
 if grep -qsF "$PUNTO" /etc/fstab; then
   echo "   già in /etc/fstab"
@@ -49,9 +52,13 @@ mountpoint -q "$PUNTO" || mount "$PUNTO"
 mountpoint -q "$PUNTO" || { echo "   mount non riuscito"; exit 1; }
 echo "   montato"
 
-echo "3. ACL su vita/"
+echo "3. Proprietario, permessi e ACL su vita/"
+chown "$UTENTE:$UTENTE" "$VITA"
+# Niente a "other" (segnalazione del supervisore, 3/12): la home a 750 proteggeva privato/, ma il bind mount
+# in /srv/tino-vita la scavalca. tinofs e gianluca hanno la loro voce ACL, quindi a loro non cambia niente.
+chmod -R o-rwx "$VITA"
 setfacl -R -m "u:tinofs:rwX,u:$UTENTE:rwX" "$VITA"
-find "$VITA" -type d -exec setfacl -d -m "u:tinofs:rwX,u:$UTENTE:rwX,g::rwX,o::r-X" {} +
+find "$VITA" -type d -exec setfacl -d -m "u:tinofs:rwX,u:$UTENTE:rwX,g::rwX,o::---" {} +
 echo "   fatte ($(find "$VITA" | wc -l) voci)"
 
 echo "4. Programma di supporto $AIUTO"
@@ -86,5 +93,15 @@ prova no "tinofs non legge ~/.config/tino"              /usr/bin/ls /home/$UTENT
 prova no "tinofs non legge ~/.ssh"                      /usr/bin/ls /home/$UTENTE/.ssh
 prova no "tinofs non legge ~/.claude"                   /usr/bin/ls /home/$UTENTE/.claude
 prova no "tinofs non legge /etc/shadow"                 /usr/bin/cat /etc/shadow
+# Chi non è tinofs né gianluca non deve vedere niente, né dal mount né dalla home.
+for f in "$PUNTO/privato/telegram.jsonl" "$PUNTO/diario.md" "$VITA/privato/telegram.jsonl"; do
+  if sudo -n -u nobody /usr/bin/cat "$f" >/dev/null 2>&1; then echo "   ERRORE nobody legge $f"; ESITO=1
+  else echo "   ok    nobody non legge $f"; fi
+done
+if sudo -n -u nobody /usr/bin/ls "$PUNTO" >/dev/null 2>&1; then echo "   ERRORE nobody elenca $PUNTO"; ESITO=1
+else echo "   ok    nobody non elenca $PUNTO"; fi
+LEGGIBILI=$(find "$VITA" -perm -o=r | wc -l)
+[ "$LEGGIBILI" = 0 ] && echo "   ok    nessun file di vita/ leggibile da other" || { echo "   ERRORE $LEGGIBILI file leggibili da other"; ESITO=1; }
+[ "$(stat -c %U "$VITA")" = "$UTENTE" ] && echo "   ok    vita/ è di $UTENTE" || { echo "   ERRORE vita/ non è di $UTENTE"; ESITO=1; }
 [ $ESITO = 0 ] && echo "Fatto: tutte le verifiche passate." || echo "ATTENZIONE: qualche verifica non è passata."
 exit $ESITO
