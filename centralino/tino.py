@@ -636,9 +636,43 @@ def percorso_sicuro(rel: str, scrittura: bool) -> Path:
 TINO_FILE = ["sudo", "-n", "-u", "tinofs", "/usr/local/bin/tino-file"]
 
 
+ARCHIVIO_PRODOTTI = Path.home() / "condivisa/backup-tino/prodotti-versioni"
+
+
+def archivia_prodotto(rel: str) -> None:
+    """Prima che un file di vita/prodotti/ cambi o sparisca, ne salva una copia fuori da vita/ (Gianluca, 3/12:
+    i prodotti non sono in git e una rilettura di Tino li sovrascrive). Una copia per versione, nominata
+    data-ora-impronta; niente doppioni se l'ultima copia è identica. Se la copia non riesce solleva
+    un'eccezione e la modifica non si fa: meglio una scrittura fermata che una versione persa."""
+    if not rel.startswith("prodotti/"):
+        return
+    f = VITA.resolve() / rel
+    if not f.is_file():
+        return
+    dati = f.read_bytes()
+    impronta = hashlib.sha256(dati).hexdigest()[:12]
+    cartella = ARCHIVIO_PRODOTTI / rel.removeprefix("prodotti/")
+    try:
+        cartella.mkdir(parents=True, exist_ok=True)
+        if any(x.stem.endswith("-" + impronta) for x in cartella.iterdir()):
+            return
+        copia = cartella / f"{dt.datetime.now().astimezone().strftime('%Y%m%d-%H%M%S')}-{impronta}{f.suffix}"
+        tmp = copia.with_name(copia.name + ".tmp")
+        tmp.write_bytes(dati)
+        tmp.replace(copia)
+    except OSError as e:
+        log.error("Copia della versione precedente di %s non riuscita: %s", rel, e)
+        raise ErroreStrumento(f"Non riesco a salvare la versione precedente di {rel}: modifica non fatta. "
+                              "Serve l'architetto.") from e
+
+
 def tinofs(op: str, p: Path, *altri: str, dati: bytes | None = None, timeout: int = 60) -> bytes:
     """Esegue un'operazione di tino-file su un percorso già passato da percorso_sicuro()."""
     rel = p.relative_to(VITA.resolve()).as_posix()
+    if op in ("write", "append", "delete"):
+        archivia_prodotto(rel)
+    elif op == "svg2png" and len(altri) == 2:
+        archivia_prodotto(altri[1])
     r = subprocess.run(TINO_FILE + [op, rel, *altri], input=dati if dati is not None else b"",
                        capture_output=True, timeout=timeout)
     if r.returncode:
@@ -1039,7 +1073,7 @@ class Risveglio:
                     elif (meta.size_bytes or 0) > MAX_BYTE_PRODOTTO:
                         log.warning("Prodotto troppo grande scartato: %s (%s byte)", nome, meta.size_bytes)
                     else:
-                        dest = VITA.resolve() / "prodotti" / nome   # stesso nome = nuova versione (git tiene la vecchia)
+                        dest = VITA.resolve() / "prodotti" / nome   # stesso nome = nuova versione (la vecchia va in ARCHIVIO_PRODOTTI)
                         contenuto = self.c.client.files.download(fid).read()
                         if len(contenuto) > MAX_BYTE_PRODOTTO:
                             raise ValueError(f"{nome}: {len(contenuto)} byte, oltre il limite")
