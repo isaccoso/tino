@@ -811,6 +811,7 @@ class Risveglio:
         self.comandi_sandbox: list[str] = []  # comandi eseguiti nella sandbox in questo risveglio
         self.prodotti_controllati = False
         self.caricati: list[str] = []         # file_id caricati nella sandbox, cancellati a fine risveglio
+        self.traccia = None                   # scrive nella trascrizione; la imposta esegui_ciclo
         self.da_caricare: list[dict] = []     # blocchi container_upload da mandare con i risultati degli strumenti
 
     # --- esecuzione strumenti -------------------------------------------------
@@ -967,7 +968,8 @@ class Risveglio:
             self.da_caricare.append({"type": "container_upload", "file_id": f.id})
             nomi.append(p.name)
         log.info("In sandbox (%s): %s", self.id, ", ".join(nomi))
-        traccia({"evento": "porta_in_sandbox", "file": nomi})
+        if self.traccia:
+            self.traccia({"evento": "porta_in_sandbox", "file": nomi})
         return (f"Copiati nella sandbox ({len(nomi)}): {', '.join(nomi)}. Li trovi in $INPUT_DIR "
                 "(ls \"$INPUT_DIR\"). Sono copie: le modifiche fatte lì non tornano in vita/.")
 
@@ -1069,6 +1071,7 @@ class Risveglio:
                     {"quando": ora(cfg).isoformat(timespec="seconds"), **evento}))
             except Exception:
                 log.exception("Trascrizione non riuscita")
+        self.traccia = traccia   # anche per gli strumenti (porta_in_sandbox), che stanno fuori da questo metodo
         traccia({"evento": "inizio", "tipo": self.tipo, "modello": modello, "messaggio": messages[0]})
         log.info("Risveglio %s (modello %s, budget residuo %.3f $)", self.id, modello,
                  budget_residuo(cfg, self.categoria))
