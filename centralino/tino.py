@@ -518,14 +518,16 @@ class Telegram:
         except Exception:
             log.exception("Aggiornamento messaggio Telegram fallito")
 
-    def invia_file(self, chat_id, percorso: Path, didascalia: str = "") -> None:
-        """Invia un file come documento (multipart/form-data, solo libreria standard)."""
+    def invia_file(self, chat_id, percorso: Path, didascalia: str = "", dati: bytes | None = None) -> None:
+        """Invia un file come documento (multipart/form-data, solo libreria standard).
+        Con `dati` il contenuto è già letto (i file di Tino si leggono con tino-file) e del percorso serve il nome."""
         confine = "----tino" + os.urandom(8).hex()
         parti = []
         for nome, valore in (("chat_id", str(chat_id)), ("caption", didascalia[:1000])):
             parti.append(f'--{confine}\r\nContent-Disposition: form-data; name="{nome}"\r\n\r\n{valore}\r\n'.encode())
         parti.append(f'--{confine}\r\nContent-Disposition: form-data; name="document"; filename="{percorso.name}"\r\n'
-                     f'Content-Type: application/octet-stream\r\n\r\n'.encode() + percorso.read_bytes() + b"\r\n")
+                     f'Content-Type: application/octet-stream\r\n\r\n'.encode()
+                     + (percorso.read_bytes() if dati is None else dati) + b"\r\n")
         parti.append(f"--{confine}--\r\n".encode())
         req = urllib.request.Request(self.base + "sendDocument", data=b"".join(parti),
                                      headers={"Content-Type": f"multipart/form-data; boundary={confine}"})
@@ -609,6 +611,30 @@ def percorso_sicuro(rel: str, scrittura: bool) -> Path:
         if relp.parts and relp.parts[0] in CARTELLE_SOLO_LETTURA and relp.as_posix() not in PRIVATI_SCRIVIBILI:
             raise ErroreStrumento(f"La cartella {relp.parts[0]}/ è gestita dal centralino: sola lettura.")
     return p
+
+
+# Secondo strato (3/12, ok di Gianluca): i file che Tino chiede si leggono e si scrivono con l'utente di sistema
+# tinofs, che vede solo vita/ (montata in /srv/tino-vita). percorso_sicuro() resta il primo controllo; se
+# sbagliasse, tinofs non potrebbe comunque aprire niente fuori da vita/. Installazione: installa_tinofs.sh.
+TINO_FILE = ["sudo", "-n", "-u", "tinofs", "/usr/local/bin/tino-file"]
+
+
+def tinofs(op: str, p: Path, *altri: str, dati: bytes | None = None, timeout: int = 60) -> bytes:
+    """Esegue un'operazione di tino-file su un percorso già passato da percorso_sicuro()."""
+    rel = p.relative_to(VITA.resolve()).as_posix()
+    r = subprocess.run(TINO_FILE + [op, rel, *altri], input=dati if dati is not None else b"",
+                       capture_output=True, timeout=timeout)
+    if r.returncode:
+        motivo = r.stderr.decode(errors="replace").strip()[-300:] or f"esito {r.returncode}"
+        log.warning("tino-file %s %s: %s", op, rel, motivo)
+        raise ErroreStrumento(motivo)
+    return r.stdout
+
+
+def tinofs_stat(p: Path) -> tuple[str | None, int]:
+    """(tipo, byte): tipo è "file", "cartella", "altro" o None se non esiste."""
+    s = json.loads(tinofs("stat", p))
+    return s["tipo"], s["byte"]
 
 
 STRUMENTI_TINO = [
@@ -746,17 +772,17 @@ class Risveglio:
     def esegui(self, nome: str, inp: dict) -> str | list:
         if nome == "leggi_file":
             p = percorso_sicuro(inp["percorso"], scrittura=False)
-            if not p.is_file():
+            if tinofs_stat(p)[0] != "file":
                 raise ErroreStrumento("File inesistente.")
-            testo = p.read_text(errors="replace")
+            testo = tinofs("read", p).decode(errors="replace")
             return testo if len(testo) < 60_000 else testo[-60_000:] + "\n[troncato: mostrati gli ultimi 60.000 caratteri]"
         if nome == "elenca_file":
             p = percorso_sicuro(inp["cartella"], scrittura=False)
-            if not p.is_dir():
+            if tinofs_stat(p)[0] != "cartella":
                 raise ErroreStrumento("Cartella inesistente.")
             righe = []
-            for x in sorted(p.iterdir()):
-                righe.append(f"{x.name}/" if x.is_dir() else f"{x.name} ({x.stat().st_size} byte)")
+            for x in json.loads(tinofs("list", p)):
+                righe.append(f"{x['nome']}/" if x["cartella"] else f"{x['nome']} ({x['byte']} byte)")
             return "\n".join(righe) or "(vuota)"
         if nome in ("scrivi_file", "aggiungi_a_file"):
             self.testi_scritti.append(inp.get("contenuto") or inp.get("testo") or "")
@@ -767,8 +793,7 @@ class Risveglio:
             dati = inp["contenuto"]
             if len(dati.encode()) > MAX_BYTE_SCRITTURA:
                 raise ErroreStrumento(f"Contenuto troppo lungo (massimo {MAX_BYTE_SCRITTURA} byte).")
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(dati)
+            tinofs("write", p, dati=dati.encode())
             return f"Scritto {p.relative_to(VITA.resolve())} ({len(dati)} caratteri)."
         if nome == "aggiungi_a_file":
             p = percorso_sicuro(inp["percorso"], scrittura=True)
@@ -777,9 +802,10 @@ class Risveglio:
                 raise ErroreStrumento(f"Testo troppo lungo (massimo {MAX_BYTE_SCRITTURA} byte).")
             if p.name in SOLO_AGGIUNTA and p.parent.resolve() == VITA.resolve():
                 controlla_voce_diario(dati)
-            p.parent.mkdir(parents=True, exist_ok=True)
-            with p.open("a") as f:
-                f.write(("\n" if p.exists() and p.stat().st_size else "") + dati.rstrip() + "\n")
+            tipo, byte = tinofs_stat(p)
+            if tipo not in (None, "file"):
+                raise ErroreStrumento("Non è un file.")
+            tinofs("append", p, dati=(("\n" if byte else "") + dati.rstrip() + "\n").encode())
             return f"Aggiunto a {p.relative_to(VITA.resolve())}."
         if nome == "scrivi_a_gianluca":
             if self.messaggi_inviati >= self.cfg["max_messaggi_a_gianluca_per_risveglio"]:
@@ -792,12 +818,14 @@ class Risveglio:
             if self.messaggi_inviati >= self.cfg["max_messaggi_a_gianluca_per_risveglio"]:
                 raise ErroreStrumento("Hai raggiunto il massimo di messaggi a Gianluca per questo risveglio.")
             f = percorso_sicuro(inp["percorso"], scrittura=False)
-            if not f.is_file():
+            tipo, byte = tinofs_stat(f)
+            if tipo != "file":
                 raise ErroreStrumento("File inesistente.")
-            if f.stat().st_size > 10 * 1024 * 1024:
+            if byte > 10 * 1024 * 1024:
                 raise ErroreStrumento("File troppo grande (massimo 10 MB).")
+            contenuto = tinofs("read", f)
             self.messaggi_inviati += 1
-            self.c.tg.invia_file(self.c.owner, f, "🤖 " + inp["didascalia"])
+            self.c.tg.invia_file(self.c.owner, f, "🤖 " + inp["didascalia"], dati=contenuto)
             self.c.log_chat("tino", f"[file inviato: {f.relative_to(VITA.resolve())}] {inp['didascalia']}", self.tipo)
             return "File inviato."
         if nome == "elimina_file":
@@ -805,45 +833,47 @@ class Risveglio:
             relp = p.relative_to(VITA.resolve())
             if not relp.parts or relp.parts[0] not in CARTELLE_CANCELLABILI or len(relp.parts) < 2:
                 raise ErroreStrumento("Puoi cancellare solo file dentro prodotti/, negozio/ o sito/.")
-            if not p.is_file():
+            if tinofs_stat(p)[0] != "file":
                 raise ErroreStrumento(f"{relp} non è un file (le cartelle non si cancellano).")
             pubblicato = not self.c.git("ls-files", "--error-unmatch", str(p)).returncode
-            p.unlink()
+            tinofs("delete", p)
             log.info("Tino ha cancellato vita/%s", relp)
             return f"Cancellato {relp}. " + ("Resta nella cronologia del repository." if pubblicato
                                               else "Non era mai stato pubblicato: non è recuperabile.")
         if nome == "converti_in_png":
             sorgente = percorso_sicuro(inp["percorso"], scrittura=False)
-            if sorgente.suffix.lower() != ".svg" or not sorgente.is_file():
+            tipo, byte = tinofs_stat(sorgente)
+            if sorgente.suffix.lower() != ".svg" or tipo != "file":
                 raise ErroreStrumento("Serve un file .svg esistente dentro vita/.")
-            if sorgente.stat().st_size > 1024 * 1024:
+            if byte > 1024 * 1024:
                 raise ErroreStrumento("SVG troppo grande (massimo 1 MB).")
             larghezza = int(inp["larghezza"])
             if not 64 <= larghezza <= 2048:
                 raise ErroreStrumento("La larghezza deve essere tra 64 e 2048 pixel.")
             dest = percorso_sicuro(str(sorgente.with_suffix(".png").relative_to(VITA.resolve())), scrittura=True)
-            r = subprocess.run(["rsvg-convert", "-w", str(larghezza), "-a", str(sorgente), "-o", str(dest)],
-                               capture_output=True, text=True, timeout=30, cwd=sorgente.parent)
-            if r.returncode or not dest.is_file():
-                raise ErroreStrumento("Conversione non riuscita: " + (r.stderr.strip()[-300:] or "errore sconosciuto"))
-            return f"Creato {dest.relative_to(VITA.resolve())} ({dest.stat().st_size} byte)."
+            tinofs("svg2png", sorgente, str(larghezza), dest.relative_to(VITA.resolve()).as_posix())
+            tipo, byte = tinofs_stat(dest)
+            if tipo != "file":
+                raise ErroreStrumento("Conversione non riuscita: il PNG non c'è.")
+            return f"Creato {dest.relative_to(VITA.resolve())} ({byte} byte)."
         if nome == "guarda_immagine":
             f = percorso_sicuro(inp["percorso"], scrittura=False)
-            if not f.is_file():
+            tipo, byte = tinofs_stat(f)
+            if tipo != "file":
                 raise ErroreStrumento("File inesistente.")
             tipi = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
                     ".webp": "image/webp"}
             est = f.suffix.lower()
             if est == ".svg":
-                if f.stat().st_size > 1024 * 1024:
+                if byte > 1024 * 1024:
                     raise ErroreStrumento("SVG troppo grande (massimo 1 MB).")
-                r = subprocess.run(["rsvg-convert", "-w", "1024", "-a", str(f)], capture_output=True,
-                                   timeout=30, cwd=f.parent)
-                if r.returncode or not r.stdout:
+                dati, tipo_mime = tinofs("svg2png", f, "1024"), "image/png"
+                if not dati:
                     raise ErroreStrumento("Conversione dell'SVG non riuscita.")
-                dati, tipo_mime = r.stdout, "image/png"
             elif est in tipi:
-                dati, tipo_mime = f.read_bytes(), tipi[est]
+                if byte > 3_500_000:
+                    raise ErroreStrumento("Immagine troppo grande (massimo 3,5 MB): rimpiccioliscila nella sandbox.")
+                dati, tipo_mime = tinofs("read", f), tipi[est]
             else:
                 raise ErroreStrumento("Formato non supportato: servono PNG, JPG, GIF, WebP o SVG.")
             if len(dati) > 3_500_000:
@@ -915,10 +945,11 @@ class Risveglio:
                     elif (meta.size_bytes or 0) > MAX_BYTE_PRODOTTO:
                         log.warning("Prodotto troppo grande scartato: %s (%s byte)", nome, meta.size_bytes)
                     else:
-                        cartella = VITA / "prodotti"
-                        cartella.mkdir(exist_ok=True)
-                        dest = cartella / nome   # stesso nome = nuova versione dello stesso file (git tiene la vecchia)
-                        self.c.client.files.download(fid).write_to_file(dest)
+                        dest = VITA.resolve() / "prodotti" / nome   # stesso nome = nuova versione (git tiene la vecchia)
+                        contenuto = self.c.client.files.download(fid).read()
+                        if len(contenuto) > MAX_BYTE_PRODOTTO:
+                            raise ValueError(f"{nome}: {len(contenuto)} byte, oltre il limite")
+                        tinofs("write", dest, dati=contenuto, timeout=120)
                         self.prodotti.append(dest.name)
                         log.info("Prodotto salvato: vita/prodotti/%s", dest.name)
                     self.c.client.files.delete(fid)
