@@ -73,6 +73,9 @@
     "lavoro",
     "riflessione"
   ],
+  "sandbox_ingresso": [
+    "prodotti/manuale*.md"
+  ],
   "ritardo_pubblicazione_minuti": 120,
   "pubblicazione_notte": {
     "dalle": 22,
