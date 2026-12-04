@@ -11,7 +11,7 @@
 - Protezioni nel manuale: solo principio e scopo, mai come sono fatte. Il supervisore si nomina solo come principio; rapporti non citati.
 
 ## FATTO IL 4/12 ORE 14 (Sonnet)
-- Scheda LinkedIn: prodotti/scheda-linkedin.md, mandata a Gianluca su Telegram. Versione A (italiano, bottega) = principale; B (inglese, kit) = test, dopo. Link con utm_source=linkedin. Avvisato: pubblicare A entro il 6/12 (il pilota chiude il 10/12).
+- Scheda LinkedIn: per-gianluca/scheda-linkedin.md (spostata dall'architetto il 4/12: le note per Gianluca vanno lì), mandata a Gianluca su Telegram. Versione A (italiano, bottega) = principale; B (inglese, kit) = test, dopo. Link con utm_source=linkedin. Avvisato: pubblicare A entro il 6/12 (il pilota chiude il 10/12).
 - Kit in kit/ (README, templates, checklist) + README.md alla radice con la riga sul kit. Pubblicato (esce alle 16:01). La riga «link to the manual» del README è sostituita da «English edition in preparation»: quando il manuale inglese è in vendita, aggiungere il link.
 - Post Bluesky sul kit in coda (esce alle 16:01).
 - sito/index.en.html scritto (link inglesi solo a pagine che esistono: /tino/conti e /tino/diario sono in italiano).

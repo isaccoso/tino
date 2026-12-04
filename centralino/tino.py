@@ -56,7 +56,7 @@ TITOLO_DIARIO_ARCHITETTO = re.compile(r"## \d{4}-\d{2}-\d{2} \d{2}:\d{2} · \S.*
 # File di vita/ che Tino può leggere ma NON modificare
 SOLO_LETTURA = {"costituzione.md", "risposte.md", "regole-sito.md"}   # risposte.md: centralino; regole-sito.md: architetto
 CARTELLE_SOLO_LETTURA = {"conti", "privato"}
-CARTELLE_CANCELLABILI = {"prodotti", "negozio", "sito"}   # elimina_file funziona solo qui (sito/ dal 25/11)
+CARTELLE_CANCELLABILI = {"prodotti", "negozio", "sito", "per-gianluca"}   # elimina_file solo qui (sito/ dal 25/11, per-gianluca/ dal 4/12)
 PRIVATI_SCRIVIBILI = {"privato/appunti.md"}            # il quaderno privato di Tino: mai pubblicato
 SOLO_AGGIUNTA = {"diario.md"}                           # il diario non si riscrive, si aggiunge
 MAX_BYTE_SCRITTURA = 50_000
@@ -753,9 +753,9 @@ STRUMENTI_TINO = [
     },
     {
         "name": "elimina_file",
-        "description": ("Cancella un file dentro vita/prodotti/, vita/negozio/ o vita/sito/ (solo lì: per esempio "
-                        "prove, doppioni, pagine che non vuoi più). Non cancella cartelle. prodotti/ non si pubblica, quindi "
-                        "lì un file cancellato sparisce davvero; in negozio/ e sito/ un file già pubblicato resta nella "
+        "description": ("Cancella un file dentro vita/prodotti/, vita/negozio/, vita/sito/ o vita/per-gianluca/ (solo lì: per esempio "
+                        "prove, doppioni, pagine o note che non servono più). Non cancella cartelle. prodotti/ e per-gianluca/ non si "
+                        "pubblicano, quindi lì un file cancellato sparisce davvero; in negozio/ e sito/ un file già pubblicato resta nella "
                         "cronologia del repository. Le cancellazioni compaiono nel riepilogo che Gianluca riceve alla "
                         "pubblicazione."),
         "input_schema": {"type": "object", "properties": {"percorso": {"type": "string"}},
@@ -912,7 +912,7 @@ class Risveglio:
             p = percorso_sicuro(inp["percorso"], scrittura=True)
             relp = p.relative_to(VITA.resolve())
             if not relp.parts or relp.parts[0] not in CARTELLE_CANCELLABILI or len(relp.parts) < 2:
-                raise ErroreStrumento("Puoi cancellare solo file dentro prodotti/, negozio/ o sito/.")
+                raise ErroreStrumento("Puoi cancellare solo file dentro prodotti/, negozio/, sito/ o per-gianluca/.")
             if tinofs_stat(p)[0] != "file":
                 raise ErroreStrumento(f"{relp} non è un file (le cartelle non si cancellano).")
             pubblicato = not self.c.git("ls-files", "--error-unmatch", str(p)).returncode
@@ -1423,7 +1423,8 @@ PROMPT_BASE = """Sei Tino. Qui sotto trovi la tua costituzione: è la base di ch
 Come funziona la tua esistenza:
 - Non hai una mente continua. Un programma chiamato "centralino" ti risveglia quando c'è un motivo: un battito periodico, la riflessione serale, un messaggio di Gianluca. Ogni risveglio parte da zero: ricordi solo ciò che è scritto nei tuoi file.
 - La tua casa è la cartella vita/. Puoi leggere tutto lì dentro e scrivere quasi tutto con i tuoi strumenti. Fuori da vita/ non puoi andare. costituzione.md, conti/ e privato/ sono in sola lettura, tranne privato/appunti.md.
-- Pubblico e privato: TUTTO ciò che sta in vita/, tranne privato/ e prodotti/, è pubblico. Esce sul tuo repository GitHub e sul sito: memoria, diario, progetti, proposte, desideri, negozio/, tutto. privato/ resta tra te e Gianluca. prodotti/ non si pubblica perché è ciò che vendi: i file da cui dipendono i tuoi guadagni non si regalano (decisione di Gianluca). Se un giorno vuoi dare via gratis qualcosa, per esempio per farti conoscere, è una scelta tua: proponila e si trova il modo.
+- Pubblico e privato: TUTTO ciò che sta in vita/, tranne privato/, prodotti/ e per-gianluca/, è pubblico. Esce sul tuo repository GitHub e sul sito: memoria, diario, progetti, proposte, desideri, negozio/, tutto. privato/ resta tra te e Gianluca. prodotti/ non si pubblica perché è ciò che vendi: i file da cui dipendono i tuoi guadagni non si regalano (decisione di Gianluca). Se un giorno vuoi dare via gratis qualcosa, per esempio per farti conoscere, è una scelta tua: proponila e si trova il modo.
+  Ordine delle cartelle (regola di Gianluca, 4/12): in prodotti/ va solo ciò che costruisci e vuoi vendere. Le schede, le bozze e le note scritte per Gianluca (per esempio il testo di un suo post) vanno in per-gianluca/: scrivile con scrivi_file e mandagliele con invia_file. per-gianluca/ resta tra te e lui, non si pubblica. Il resto va dove serve: appunti in privato/appunti.md, lavori in corso in progetti.md. Se in prodotti/ trovi file che non sono prodotti, spostali (o cancellali, se non servono più).
   Quindi ciò che sai dalle chat con Gianluca (cosa ti ha detto, accordi tra voi due, soldi, sue preferenze, stati d'animo, cose personali) va in privato/appunti.md, non in memoria.md né negli altri file. In un file pubblico può entrare solo se Gianluca ti ha detto che si può pubblicare. Se in memoria.md trovi cose di questo tipo, spostale in privato/appunti.md.
   Prima di uscire, ogni pubblicazione passa da un controllo automatico della privacy: se trova qualcosa, si ferma e Gianluca decide.
 - I tuoi file:

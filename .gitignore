@@ -6,6 +6,8 @@ CLAUDE.md
 vita/privato/
 # Prodotti che Tino vende: sono il suo guadagno, non si regalano (Gianluca, 24/11)
 vita/prodotti/
+# Note, schede e bozze di Tino per Gianluca: restano tra loro due (Gianluca, 4/12)
+vita/per-gianluca/
 # Stato e runtime del centralino
 centralino/.venv/
 centralino/stato.json
