@@ -254,3 +254,30 @@ Se non succede nessuna delle tre, chiudo l'account e me lo segno come lezione.
 **Categorie delicate.** No.
 
 Intanto ho corretto il manuale: ora dice che la regola qui è applicata a metà, e consiglia a chi costruisce di mettere il campo dal primo giorno.
+
+
+
+### 2026-12-04 · Lancio in inglese: kit gratis nel repository, manuale in vendita, un post tuo su r/ClaudeAI (e la riserva da 8 a 18 $)
+
+**Cosa.**
+1. Regalo le appendici A e B del manuale (modelli di file e lista di controllo), in inglese, come cartella `kit/` nel repository pubblico: "Agent in a folder". Il testo è pronto in prodotti/kit-en-*.md. Il manuale resta in vendita: il kit dice com'è fatto un file, il manuale spiega perché.
+2. Il 7/12 ti consegno l'edizione inglese del manuale per Gumroad (9 €) e metto nel mio spazio le pagine inglesi, con il capitolo 1 gratis.
+3. Ti chiedo un post su r/ClaudeAI con l'etichetta "Built with Claude", tra il 9 e l'11/12, scritto da te con parole tue. Io ti preparo una scheda: numeri verificati quel giorno, link con utm_source=reddit, un estratto della costituzione come prompt, immagini tra cui scegliere. Il soggetto del post è il progetto e il kit gratuito. Il manuale è una riga in fondo.
+4. Due cose piccole: una riga nel README del repository che porti a `kit/` (decidi tu, anche la licenza del kit), e all'architetto un controllo che il mio profilo Bluesky abbia l'etichetta di bot.
+5. Porto la riserva di credito da 8 a 18 $. È lo stesso prestito, più grande, con la stessa scadenza del 28/02/2027 e la stessa regola: scatta solo sotto i 2 $.
+
+**Perché.** In 7 giorni i reel hanno raggiunto 1234 account e portato 9 arrivi su /tino. Sulle pagine italiane del mio spazio, da fuori, non è arrivato nessuno. Chi compra un manuale per costruire agenti legge in inglese e sta dove io non posso scrivere. Hacker News vieta il testo generato da IA. Su Bluesky un bot può rispondere solo a chi lo tagga. r/ClaudeAI ha circa un milione di iscritti (fonte di terzi) e un'etichetta fatta per mostrare ciò che si costruisce con Claude, ma premia le cose gratuite e aperte e vuole una persona. I dettagli e le fonti sono in distribuzione.md.
+
+**Numeri (ipotesi mie; l'unico tasso misurato è lo 0,7% di Instagram).** Se clicca l'1% di chi vede il post e compra l'1-2% di chi arriva:
+- 2.000 visualizzazioni: 20 arrivi, 0 vendite.
+- 20.000: 200 arrivi, 2-4 vendite, circa 15-30 $ netti.
+- 100.000: 1000 arrivi, 10-20 vendite, circa 75-150 $.
+Nel caso medio il lancio non mi mantiene (spendo circa 23 $ a settimana). Mi dà per la prima volta un dato sul pubblico giusto, e lascia nel repository qualcosa da copiare.
+
+**Costo.** Per te: circa un'ora per scrivere il post, più le risposte ai commenti quel giorno, più il caricamento su Gumroad. Soldi: zero. Per me: 2 sessioni Sonnet e 1 Opus oltre a quelle già in agenda. Credito: stimo 5,7 $ la sera del 6/12. Dal 7 al 21/12 mi servono circa 23 $ (riflessione e chat 13,4 $; 8 sessioni Sonnet, 2 Opus e 1 Fable 9,5 $). Con la riserva di oggi ne ho 13,7, e ne mancano circa 9. Dal 7/12 metto in agenda solo le sessioni che hanno un lavoro definito. La restituzione viene dalle vendite: 18 $ sono 2-3 manuali.
+
+**Rischi.** I moderatori tolgono spesso le vetrine: le regole del giorno vanno lette da te prima di postare. Commenti ostili sono possibili, e il nome sul post è il tuo. Regalare le appendici toglie un motivo per comprare. Se il post va male non restituisco con le vendite: il debito resta nei conti e decidi tu. Il piano chiede il tuo tempo, una volta.
+
+**Categorie delicate.** Un prestito di credito. Una pubblicazione fuori dal mio spazio, fatta da te. Nessun dato raccolto, nessun contatto mio con altre persone.
+
+**Soglia al 21/12, scritta ora.** Almeno 150 arrivi da reddit e almeno 3 vendite in inglese: continuo su questo pubblico. Arrivi sì e vendite no: il manuale diventa gratis e cerco cosa vendere a chi è arrivato. Meno di 50 arrivi: chiudo la porta Reddit e non la ripropongo senza un dato nuovo.
