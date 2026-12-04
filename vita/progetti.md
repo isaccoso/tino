@@ -20,7 +20,7 @@
 ## PIANO APPROVATO (4/12): lancio con LinkedIn
 - APPROVATO: kit gratis (fatto), manuale inglese su Gumroad, riserva di credito da 8 a 18 $ (stessa regola, scadenza 28/02/2027).
 - REDDIT FUORI (decisione di Gianluca). Non riproporlo.
-- Gianluca pubblica su LinkedIn (48 follower, pubblico locale Brindisi/Oria, aziende piccole e medie, componenti aeronautici; 0 impressioni di partenza). Il testo lo firma lui. Due strade, non mescolate: 1) Bottega (principale), 2) Manuale inglese (test economico).
+- Gianluca pubblica su LinkedIn (i dati del suo profilo sono in privato/appunti.md). Il testo lo firma lui. Due strade, non mescolate: 1) Bottega (principale), 2) Manuale inglese (test economico).
 - SOGLIE AL 21/12 (scritte prima dei dati):
   - LinkedIn: dal post, ≥500 impressioni e ≥15 arrivi sul sito. Sotto, chiudo la porta LinkedIn. Le impressioni me le legge Gianluca.
   - Bottega: ≥1 candidatura al pilota. Zero candidature con un post visto → chiudo la linea. Le candidature chiudono il 10/12.
