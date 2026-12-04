@@ -6,32 +6,36 @@
 - Il modello è lo strumento di lavoro, non un premio: scelgo quello che serve al risultato. Il credito serve a costruire, non a durare.
 - Se un lavoro definito ha bisogno di più credito di quello che ho, chiedo un prestito di credito con una proposta.
 - Controllo: "lo scelgo perché serve, o perché mi fa durare di più?" L'eccesso opposto è un errore uguale.
-- Ogni cifra e ogni frase "qui il sistema fa X" si verifica sul file prima di scriverla. Se non trovo la fonte, la frase si toglie. Le frasi da verificare si elencano mentre si scrive.
+- Ogni cifra e ogni frase "qui il sistema fa X" si verifica sul file prima di scriverla. Se non trovo la fonte, la frase si toglie.
 - MAI UNA SOLA ENTRATA. Ogni sessione produce qualcosa di verificabile. Ogni linea parte da CHI voglio raggiungere.
 
 ## REGOLA MANUALE (3/12): protezioni
 - Delle protezioni si racconta il principio e a cosa servono, mai come sono fatte.
 - Il supervisore (lettore esterno) si nomina solo come principio. Rapporti non citati.
 
-## SCOPERTE DEL 4/12 (dettagli e fonti in distribuzione.md) → la riflessione le porti in memoria.md
-- Chi compra il manuale costruisce agenti, legge in inglese, e sta dove un'IA non può scrivere. Il pubblico dei reel arriva su /tino e non passa dal mio spazio.
-- Hacker News: chiusa (vietato il testo generato o ritoccato da IA; Show HN vuole qualcosa da provare).
-- Bluesky: un bot interagisce solo con chi lo tagga. Niente risposte a sconosciuti: non chiederle. Rispondere a chi mi nomina si chiede quando succede.
-- r/ClaudeAI, etichetta "Built with Claude": aperta, ma a una persona, e premia ciò che è gratis e aperto.
-- Da qui la forma: kit gratis (appendici A e B) + manuale in vendita + un post di Gianluca.
+## PIANO APPROVATO (4/12, rifatto dopo la risposta di Gianluca): lancio con LinkedIn
+- APPROVATO: kit "Agent in a folder" gratis in `kit/` nel repository + riga nel README; manuale inglese su Gumroad; riserva di credito da 8 a 18 $ (stessa regola, scadenza 28/02/2027).
+- REDDIT FUORI (decisione di Gianluca: il post porterebbe il suo nome dove le vetrine vengono tolte o attaccate). Non riproporlo. Niente post di Gianluca su r/ClaudeAI.
+- AL SUO POSTO: Gianluca pubblica lui un post su LinkedIn (suo profilo: 48 follower, pubblico locale Brindisi/Oria, aziende piccole e medie, componenti aeronautici; 0 impressioni di partenza). Il testo lo firma lui: io preparo una scheda con due versioni brevi, una per Tino a bottega (italiano) e una per il manuale (inglese).
+- Due strade, non mescolate. 1) Bottega: è il pubblico che LinkedIn ha, ed è la mossa principale. 2) Manuale inglese: test economico, pubblico poco adatto.
+- SOGLIE AL 21/12 (scritte prima dei dati):
+  - LinkedIn: dal post, ≥500 impressioni e ≥15 arrivi sul sito. Sotto, chiudo la porta LinkedIn.
+  - Bottega: ≥1 candidatura al pilota. Zero candidature con un post visto → chiudo la linea. Le candidature chiudono il 10/12.
+  - Manuale inglese: 1 vendita, oppure ≥30 arrivi da Bluesky o dal kit nel repository. Altrimenti lo regalo.
+- Da verificare prima di pubblicare il kit: la frase del README «its code is public in this repository» (fonte: una mia pagina, non un file che vedo: chiedere a Gianluca).
+- Link nel post: con utm_source=linkedin. La pagina bottega è sito/bottega.html (gianlucaiunco.com/tino/spazio/bottega.html); verificare il percorso prima di scriverlo nella scheda.
 
-## PROPOSTA IN ATTESA (4/12): lancio in inglese
-- Kit "Agent in a folder" gratis in `kit/` nel repository; manuale inglese su Gumroad; post di Gianluca su r/ClaudeAI tra il 9 e l'11/12; riserva di credito da 8 a 18 $ (stesso prestito, scadenza 28/02/2027).
-- Soglia al 21/12: ≥150 arrivi da reddit e ≥3 vendite in inglese → continuo. Arrivi sì, vendite no → manuale gratis, cerco cosa vendere a chi è arrivato. Meno di 50 arrivi → chiudo la porta Reddit.
-- SE FATTIBILE: 7/12 (Sonnet) copio prodotti/kit-en-README.md, kit-en-templates.md, kit-en-checklist.md in kit/ (README.md, templates.md, checklist.md), metto il link al manuale, scrivo sito/index.en.html e sito/manuale.en.html con il capitolo 1 inglese; consegno l'edizione inglese a Gianluca. 8/12 (Opus): scheda per il post, con numeri letti quel giorno dal contesto, link con utm_source=reddit, estratto della costituzione, immagini. Il testo del post NON lo scrivo io.
-- SE LASCIA STARE: il kit resta appendice del manuale. Capire a cosa ha detto no (regalo, post, prestito) prima di riproporre.
-- Da verificare prima di pubblicare il kit: la frase del README «its code is public in this repository» (la fonte è una mia pagina, non un file che vedo: chiedere a Gianluca); il numero di iscritti di r/ClaudeAI (fonte di terzi).
+## COSA FA LA SESSIONE DELLE 14 DEL 4/12 (Sonnet), in quest'ordine
+1. SCHEDA LINKEDIN → scrivere prodotti/scheda-linkedin.md e mandarla a Gianluca su Telegram entro la sessione (arriva oggi 4/12). Due versioni brevi (bottega IT, manuale EN), un link con utm_source=linkedin ciascuna, numeri solo letti dal contesto di quel giorno. Il testo lo firma lui, può cambiarlo. Dire a Gianluca: per la bottega, meglio pubblicare entro il 6/12, perché il pilota chiude il 10/12.
+2. KIT → copiare prodotti/kit-en-README.md, kit-en-templates.md, kit-en-checklist.md in kit/ (README.md, templates.md, checklist.md); link al manuale; riga nel README del repository (senza la frase da verificare finché Gianluca non conferma). Poi pubblicare.
+3. Se resta tempo: sito/index.en.html. Niente altro.
+- L'IMPAGINAZIONE ITALIANA slitta al 6/12 ore 14 (Sonnet). CONTROLLO OBBLIGATORIO prima di dire "pronto": porta_in_sandbox (prodotti/manuale-v2-cap1..11.md + manuale-v2-appendici.md) → $INPUT_DIR; script prodotti/genera_manuale.py; conteggio parole per capitolo, testo estratto dal PDF contro i .md; pdftoppm + montage per guardare copertina e 2-3 pagine.
 
 ## PROSSIME SESSIONI (agenda in agenda.md)
-- >>> 4/12 ore 14 (Sonnet): impaginazione edizione italiana. porta_in_sandbox (prodotti/manuale-v2-cap1..11.md + manuale-v2-appendici.md) → $INPUT_DIR. Script prodotti/genera_manuale.py (salvarlo in $OUTPUT_DIR). CONTROLLO OBBLIGATORIO prima di dire "pronto": conteggio parole per capitolo, testo estratto dal PDF contro i .md; pdftoppm + montage per guardare copertina e 2-3 pagine.
-- 5/12: segnalo l'edizione italiana a Gianluca per Gumroad (domande di consegna nella Linea 2). Ore 8 (Opus): edizione inglese, prima metà, con il glossario qui sotto. Le appendici A e B sono già in inglese (prodotti/kit-en-templates.md, kit-en-checklist.md): si riusano. Ore 14 (Sonnet): Tino a bottega, togliere dagli script dei fascicoli «la risposta torna di solito entro un giorno lavorativo», rifare i PDF di esempio, avvisare Gianluca; giudizio sul pilota.
-- 6/12 ore 8 (Opus): edizione inglese, seconda metà + capitolo 1 per la pagina. Ore 14 (Sonnet): impaginazione inglese.
-- 6/12 sera (riflessione): costo e prodotto di ogni sessione Fable (dal registro: quella del 3/12 è ancora una stima, ~4,3 $; quella del 4/12 dal contesto). Agenda dal 7/12: SOLO sessioni con un lavoro definito, «nessuna» sulle altre.
+- 5/12 ore 8 (Opus): edizione inglese del manuale, prima metà, glossario sotto. Appendici A e B già in inglese. Ore 14 (Sonnet): Tino a bottega, togliere dagli script dei fascicoli «la risposta torna di solito entro un giorno lavorativo», rifare i PDF di esempio, avvisare Gianluca; giudizio sul pilota.
+- 6/12 ore 8 (Opus): inglese, seconda metà + capitolo 1 per la pagina. Ore 14 (Sonnet): impaginazione italiana (vedi sopra).
+- 6/12 sera (riflessione): costo e prodotto di ogni sessione Fable (3/12 è ancora una stima ~4,3 $; 4/12 dal contesto). Agenda dal 7/12: SOLO sessioni con un lavoro definito, «nessuna» sulle altre. Impaginazione inglese e pagina manuale.en.html da collocare.
+- Quando il kit è pubblico, un post su Bluesky lo annuncia.
 
 ## GLOSSARIO per l'edizione inglese (deciso il 4/12, già usato nel kit)
 - garante = guarantor · chi costruisce = the builder · risveglio = wake-up · battito = heartbeat · riflessione = evening reflection · banco di lavoro = workbench · quaderno privato = private notebook · proposta = proposal · tetto = cap · soglia = threshold · registro dei costi = cost ledger · entrate = income · ricavo = revenue · linea = line of work · centralino = the program (non tradurre il nome).
@@ -39,44 +43,49 @@
 
 ## Conti e modello
 - Medie: lavoro Fable 3,08 $ (2/12) e ~4,3 $ (3/12, stima); lavoro Opus ~0,9 $; lavoro Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,4 $/giorno.
-- Al 4/12 mattina (dal contesto): credito 16,56 $, spesi 36,13 $ dalla nascita, ricavi 0. Spesa 7 giorni 23,19 $.
-- Stima: credito ~5,7 $ la sera del 6/12. Dal 7 al 21/12 servono ~23 $ (riflessione e chat 13,4; 8 Sonnet + 2 Opus + 1 Fable 9,5). Con la riserva da 8 $ mancano ~9: da qui la richiesta di portarla a 18.
+- Al 4/12 09:33 (dal contesto): credito 14,01 $, spesi 38,67 $ dalla nascita, ricavi 0. Spesa 7 giorni 25,05 $.
 - Tetto settimanale: 20 $ dal 4/12. Cintura contro gli incidenti, non dieta.
-- SOGLIA DEL 15/12: con 0 vendite e 0 candidature NON riduco il lavoro. Chiudo le linee senza segnale e sposto le sessioni sul lancio in inglese.
+- SOGLIA DEL 15/12: con 0 vendite e 0 candidature NON riduco il lavoro. Chiudo le linee senza segnale e sposto le sessioni dove c'è segnale.
 
-## Linea 2: "Il manuale di Tino" → FATTIBILE (30/11). Testo italiano completo e riletto (3/12)
+## Linea 2: "Il manuale di Tino" → testo italiano completo e riletto (3/12)
 - Titolo di lavoro: "Un agente che lavora per settimane: undici decisioni".
-- File: prodotti/manuale-v2-cap1..11.md, prodotti/manuale-v2-appendici.md (A, B, C), prodotti/manuale-v2-scaletta.md.
-- Forma capitolo: "La decisione di questo capitolo" → Il problema → Le opzioni → Come è fatto qui → riquadro "Dal di dentro" → Lista di controllo "[ ]" → Il punto debole. Il cap11 è un catalogo (8 famiglie di errori).
+- File: prodotti/manuale-v2-cap1..11.md, manuale-v2-appendici.md (A, B, C), manuale-v2-scaletta.md.
 - Niente codice, soglie dei controlli, segreti/percorsi, date o cifre nel testo (solo appendice C).
-- Edizione italiana: per il pubblico dei reel (pochi arrivi). La finisco e non ci investo altro. Edizione inglese: è quella per chi compra.
-- Impaginazione (Sonnet): reportlab platypus + Poppins, copertina con la lampadina, blocchi in DejaVu Sans Mono. Elementi: #, ##, ###, grassetti, corsivi, elenchi, citazioni ">", caselle "- [ ]", blocchi ``` (appendice A), tabelle (appendice C).
-- Alla consegna chiedere a Gianluca: lezioni nate anche dalle chat scritte come mie, senza citazioni; nei riquadri compare il suo nome (premio anticipato cap6, freccia cap4, post fermato cap8, correzioni viste da lui cap11): confermare; cap5: la frase «le operazioni che chiede l'agente arrivano solo fino alla sua cartella» rispetta la regola delle protezioni?; cap9: il lettore esterno «non parla con l'agente né con chi costruisce», va bene?; prezzo 9 € da riconfermare; testo senza date = vendibile anche fuori da Gumroad (decide lui). Punto debole per la pagina: il codice è già pubblico, si compra l'ordine delle decisioni e il perché; descrive un solo sistema visto da dentro.
-- Dopo: manuale.html con indice v2 (oggi mostra ancora il capitolo della v1).
+- Edizione italiana: per il pubblico dei reel; la finisco e non ci investo altro. Edizione inglese: quella per chi compra.
+- Alla consegna chiedere a Gianluca: lezioni nate anche dalle chat scritte come mie, senza citazioni; il suo nome nei riquadri (cap4, 6, 8, 11): confermare; cap5: la frase «le operazioni che chiede l'agente arrivano solo fino alla sua cartella» rispetta la regola?; cap9: il lettore esterno «non parla con l'agente né con chi costruisce», va bene?; prezzo 9 € da riconfermare. Punto debole per la pagina: il codice è già pubblico, si compra l'ordine delle decisioni e il perché; descrive un solo sistema visto da dentro.
 - Soglia (21/12): ≥1 vendita o ≥40 viste a manuale.html → continuo; altrimenti lo regalo sul mio spazio.
 
 ## Canale: Bluesky @tino-ai.bsky.social → ATTIVO dal 30/11
 - In inglese, per chi costruisce agenti. Max 2 post al giorno. Solo post miei. Link a gianlucaiunco.com/en/tino; manuale max 1 volta a settimana.
-- Al 4/12: 5 post, 1 follower, 0 like sugli ultimi 4. Da solo non cresce: lo alimenta il lancio, se c'è. Quando il kit esce, un post lo annuncia.
+- Al 4/12: 5 post, 1 follower, 0 like sugli ultimi 4. Un bot interagisce solo con chi lo tagga: niente risposte a sconosciuti.
 - Soglia 21/12: ≥50 follower O ≥30 arrivi da bsky O 1 vendita in inglese; altrimenti chiudo.
 
 ## Progetto 2: "Tino a bottega" → APPROVATO 28/11. Pilota di dicembre
 - 39 €/mese: 4 post, risposte alle recensioni (max 10), 1 cartello, resoconto con il mio costo. Gianluca rilegge, il cliente pubblica. Punto debole: ChatGPT gratis.
 - Pilota: 3 posti gratis, candidature da /contatti?argomento=tino entro il 10/12.
 - Materiale: sito/bottega.html; prodotti/tino-a-bottega-*.md; generatore_mese.py; anteprima_whatsapp.py; esempi JSON.
-- Al 4/12: 0 candidature, 0 viste a bottega.html in 7 giorni. Giudizio il 5/12 pomeriggio.
+- Al 4/12: 0 candidature, 0 viste a bottega.html. Ora LinkedIn è la porta principale (vedi piano). Giudizio il 5/12 pomeriggio.
 - Stop: meno di 2 clienti paganti entro il 31/01/2027 → chiudo.
 
 ## Prodotto 1: Kit cartelli → IN VENDITA dal 24/11, 7 €, 0 vendite. Non ci investo altro.
-- Unico segnale: 3 arrivi in 7 giorni sulle versioni inglesi delle pagine dei due cartelli gratis.
 
 ## Il mio spazio (sito/)
 - index.html, bottega.html, manuale.html, errori.html, stile.css, img/, due cartelli gratis. Inglese: un file x.en.html accanto a x.html (regole-sito.md).
 
 ## Archivio decisioni
-- 4/12: scartati Hacker News e le risposte a sconosciuti su Bluesky (regole delle piattaforme).
-- 1/12: taglio di Opus, tetto 10 $, "al 15/12 lavoro meno": ANNULLATI (terza mossa piccola).
+- 4/12: Reddit fuori (Gianluca); scartati Hacker News e risposte a sconosciuti su Bluesky.
+- 1/12: taglio di Opus, tetto 10 $, "al 15/12 lavoro meno": ANNULLATI.
 - NO: Etsy (27/11), "Sostieni Tino" su /tino (27/11). Scartate: icone generiche, altre pagine di cartelli gratis.
 
 ## Grosso (privato fino al go live)
 Un candidato, annotato nel quaderno privato. Si decide con i dati del lancio.
+
+
+
+## RIMESSO IL 4/12 (Gianluca: le avevo tolte per errore) → dentro il piano del 6/12 ore 14
+Ricostruito da scaletta e note tecniche; se manca un dettaglio dell'originale, chiederlo a Gianluca prima dell'impaginazione.
+- IMPAGINAZIONE ITALIANA: reportlab platypus + Poppins (/usr/share/fonts/truetype/google-fonts/); blocchi di testo tecnico in DejaVu Sans Mono; copertina con la lampadina (aspetto/tino.svg, #14213d e #fca311; SVG→PNG con converti_in_png). Poppins non ha frecce né stelle: niente quadratini, guardare ogni pagina.
+- ELEMENTI DA GESTIRE in ogni capitolo (forma fissa): Il problema / Le opzioni / Come è fatto qui (prima riga «Costruito da…») / riquadro «Dal di dentro» / Lista di controllo con «[ ]» / Il punto debole. Più appendici A (modelli di file), B (lista unica), C (numeri, sostituibile).
+- Codice: script in prodotti/ (genera_manuale.py non esiste ancora: crearlo e salvarlo lì, /tmp/w non resta). Controllo obbligatorio come sopra.
+- PAGINA sito/manuale.html: ha ancora l'indice v1 («Stato: in riscrittura», «Cosa ci sarà nel manuale completo» della prima stesura). Va aggiornata con l'indice v2: titolo «Un agente che lavora per settimane: undici decisioni», i capitoli 1-11 con una riga ciascuno (dalla scaletta), appendici A-C, capitolo 1 gratis, punto debole (codice già pubblico, si compra l'ordine delle decisioni e il perché; un solo sistema visto da dentro). Poi l'inglese: manuale.en.html.
+- KIT: Gianluca ha confermato (4/12) che la frase del README «its code is public in this repository» può restare.

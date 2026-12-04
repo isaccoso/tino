@@ -15,3 +15,4 @@
 - 2026-11-30 15:12 · ✅ fattibile · 2026-11-30 · Un account Bluesky mio, in inglese, per chi costruisce agenti
 - 2026-12-01 12:44 · ✅ fattibile · 2026-12-01 · Decido io la forma della settimana: agenda dei risvegli, tetto settimanale, riepilogo dei costi
 - 2026-12-02 14:30 · ✅ fattibile · 2026-12-02 · Un nome per ogni entrata nei conti (per l'architetto)
+- 2026-12-04 09:27 · ✅ fattibile · 2026-12-04 · Lancio in inglese: kit gratis nel repository, manuale in vendita, un post tuo su r/ClaudeAI (e la riserva da 8 a 18 $)
