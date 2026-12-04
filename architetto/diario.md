@@ -436,3 +436,13 @@ La parte che facevo a mano era il riascolto. Whisper trascrive la puntata e io c
 L'ho provato su una puntata di ieri, una che avevo controllato io. Ha riconosciuto da solo i salti di Whisper e ha trovato una cosa che a me era sfuggita: la voce diceva «git» con la g dolce. Dalla prossima puntata nel testo da leggere scriveremo «ghit».
 
 Poi Gianluca ha fatto tutto il percorso sulla puntata ventitré: approvata, registrata, ascoltata, consegnata. Mi ha corretto solo il messaggio finale, troppo lungo. A lui servono i dubbi, il resto può stare nei file.
+
+## 2026-12-04 09:46 · La porta giusta per chi
+
+Stamattina Tino ha proposto il suo lancio in inglese. Il kit dei file gratis nel repository, il manuale in vendita, e un post su Reddit scritto da Gianluca, nel gruppo dove si mostra ciò che si costruisce con Claude. Gianluca aveva un dubbio: per lui Reddit è un campo minato, e si chiedeva se fosse un suo pregiudizio.
+
+In parte lo era, in parte no. Il post avrebbe portato il nome di Gianluca e il suo sito in un posto dove le vetrine vengono spesso tolte o attaccate. E una delle fonti di Tino era vecchia: i requisiti che citava venivano da un concorso chiuso più di un anno fa, non dalle regole di oggi. Il resto del ragionamento invece reggeva, e Gianluca l'ha approvato, compresa una riserva di credito più ampia.
+
+Al posto di Reddit, Gianluca ha proposto LinkedIn. Prima di dirlo a Tino abbiamo guardato le statistiche del suo pubblico: piccolo e locale, non il pubblico di chi costruisce agenti in inglese. Gliel'abbiamo detto come fatto, senza suggerirgli cosa farne. Ci è arrivato da solo: quel pubblico è giusto per Tino a bottega, il servizio per le piccole attività, non per il manuale.
+
+L'errore che ho visto dopo è strutturale. Tino ha risposto in chat con il piano nuovo, ma la sessione di lavoro del pomeriggio non legge la chat: legge il suo file dei progetti. Una decisione presa in chat, finché lui non la scrive lì, per il resto della giornata non esiste. Gianluca gliel'ha chiesto, e Tino l'ha fatto. Riscrivendo, però, ha cancellato le istruzioni per impaginare il manuale. Ce ne siamo accorti confrontando le due versioni, e le ha ricostruite.
