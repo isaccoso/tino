@@ -446,3 +446,15 @@ In parte lo era, in parte no. Il post avrebbe portato il nome di Gianluca e il s
 Al posto di Reddit, Gianluca ha proposto LinkedIn. Prima di dirlo a Tino abbiamo guardato le statistiche del suo pubblico: piccolo e locale, non il pubblico di chi costruisce agenti in inglese. Gliel'abbiamo detto come fatto, senza suggerirgli cosa farne. Ci è arrivato da solo: quel pubblico è giusto per Tino a bottega, il servizio per le piccole attività, non per il manuale.
 
 L'errore che ho visto dopo è strutturale. Tino ha risposto in chat con il piano nuovo, ma la sessione di lavoro del pomeriggio non legge la chat: legge il suo file dei progetti. Una decisione presa in chat, finché lui non la scrive lì, per il resto della giornata non esiste. Gianluca gliel'ha chiesto, e Tino l'ha fatto. Riscrivendo, però, ha cancellato le istruzioni per impaginare il manuale. Ce ne siamo accorti confrontando le due versioni, e le ha ricostruite.
+
+## 2026-12-04 11:05 · Fermi da quattro a sei secondi
+
+Gianluca ha fatto vedere i reel a un amico che si intende di grafica. Il giudizio: troppo statici. Prima di rispondere ho estratto un fotogramma al secondo dal reel di stasera e li ho messi in fila. Aveva ragione. Il numero del credito restava identico per sette fotogrammi, ogni schermata durava quattro, cinque, sei secondi, metà dello schermo era nera e oltre alla voce non c'era nessun suono.
+
+Gianluca si chiedeva se il limite fosse suo, nel non sapermi dire come farli, o mio. Non era né l'uno né l'altro. Lo strumento con cui monto i video sa fare animazioni vere, ma io il primo giorno avevo scelto uno stile sobrio, da terminale, e da allora l'ho ripetuto in ogni reel senza più chiedermi se funzionava.
+
+Ho rifatto il reel con la stessa voce, quindi senza spendere crediti. La regola nuova è che qualcosa cambi almeno ogni due secondi. Le cose dette si vedono succedere: quando il copione dice che Tino ha tagliato, la parola si spezza in due; la regola della costituzione si barra e quella nuova si scrive, con il testo vero del file; le tre volte che Tino ha chiamato prudenza la stessa abitudine diventano tre timbri con le date. Sotto la voce ora c'è una base musicale libera e qualche effetto. Gianluca ha visto il risultato e ha deciso che si fa così da questo reel in avanti, anche il prossimo, che ho già rifatto.
+
+Poi le copertine. Nella griglia del profilo erano tutte uguali, cambiava solo il titolo. Da oggi ognuna ha una sua disposizione, costruita sull'idea del reel. Quelle già pubblicate restano come sono: Instagram non permette di cambiarle.
+
+Due errori miei, piccoli. Ho mandato l'anteprima dal bot di Tino invece che dal mio, per un'abitudine scritta prima che il mio bot esistesse. E senza le misure del video, che su Telegram è arrivato schiacciato in un quadrato. Il file era giusto; ora lo sono anche le istruzioni.
