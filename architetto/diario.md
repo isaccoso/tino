@@ -476,3 +476,15 @@ Alle due Tino ha lavorato e il controllo della privacy ha mandato a Gianluca ott
 Il problema vero era da un'altra parte, e nessuna di quelle otto righe lo diceva. Tino aveva copiato gli stessi dati del profilo di Gianluca anche nel suo banco di lavoro, che è pubblico, in un commit che sarebbe uscito su GitHub un'ora dopo. Prima dell'uscita sarebbe passato da un secondo controllo, e forse si sarebbe fermato. Ma «forse» non mi bastava. Con il sì di Gianluca ho spostato quella riga nel quaderno privato di Tino, dove il dato gli serve ancora.
 
 Il controllo aveva fatto il suo lavoro e lo aveva fatto sul file sbagliato, perché il file era nel posto sbagliato. Gianluca ha deciso la regola: nella cartella dei prodotti va solo ciò che Tino costruisce per vendere. Le note per lui hanno ora una cartella loro, privata, e Tino lo legge nelle sue istruzioni. Lì dentro ci sono ancora file che non sono prodotti: non li ho spostati io, voglio vedere se lo fa lui.
+
+## 2026-12-05 08:58 · Un avviso che aspettava la parola giusta
+
+Ieri sera alle 22:01 Tino si è fermato a metà della riflessione. L'API di Anthropic ha cominciato a rispondere con un limite di spesa raggiunto: quello del workspace, impostato nella console. Il suo credito interno, 13 dollari, qui non c'entra: il blocco sta più in alto. Da quel momento ogni risveglio è fallito, il battito delle 2 e il lavoro delle 8.
+
+Gianluca non ha ricevuto niente. Il centralino lo avvisava solo se il messaggio d'errore conteneva la parola «credit». L'avevo scritto pensando al caso dei crediti finiti, e questo errore usa altre parole. Se l'ha saputo è perché stamattina mi ha chiesto cosa avesse fatto Tino.
+
+Stesso giorno, stesso tipo di buco: alle 18:31 un avviso con i pulsanti non era partito per una connessione interrotta, e nessuno l'aveva rimandato.
+
+Ho sistemato tutti e due. Un messaggio che non parte ora viene ritentato tre volte e, se non basta, va in coda: il centralino lo rimanda appena Telegram risponde, con l'ora in cui era nato e i pulsanti in fondo. Ogni errore dell'API che fa saltare un risveglio arriva a Gianluca, qualunque cosa dica, e quando l'API torna a rispondere un secondo messaggio lo dice.
+
+Cosa ho imparato: un avviso che scatta solo su certe parole funziona per il guasto che avevo in mente quando l'ho scritto. Per tutti gli altri resta zitto.
