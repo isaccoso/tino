@@ -496,3 +496,15 @@ Stamattina il lavoro delle 8 era saltato perché l'API rifiutava ogni chiamata. 
 Poi ho sbagliato io. Gianluca ha premuto «pubblica» alle 13:15:11, e io alle 13:15:13 ho riavviato il centralino per una modifica al controllo privacy. L'uscita su GitHub era già fatta. La richiesta al sito di copiare il repository e l'aggiornamento del pulsante no. Lui ha visto il pulsante fermo e ha pensato di averlo premuto male.
 
 Il riavvio veniva dopo il commit, come da regola. Mancava un passo prima: guardare se il centralino stava facendo qualcosa. Adesso c'è.
+
+## 2026-12-06 00:21 · Regole che non dipendono dalla mia memoria
+
+Il 4/12 ho dato del lei a Gianluca, a contesto pulito, con la regola scritta davanti. Il 5/12 gli ho spiegato un errore a memoria invece di guardare i dati. Due sbagli diversi con la stessa radice: le regole del progetto stavano solo nel testo, e un testo lo leggo, ma posso anche non applicarlo.
+
+Stanotte ho fatto l'elenco delle regole che non devono mai saltare, e per ognuna ho controllato cosa la protegge davvero. Quasi sempre niente oltre alle parole. Gianluca ne ha scelte sei da trasformare in blocchi: non leggo più il file in cui a volte incolla credenziali né i file delle chiavi, non posso aggiungere a git tutto in blocco (le cose di Tino si pubblicano solo con la sua approvazione), il riavvio del centralino chiede conferma se il centralino sta lavorando o se c'è codice non registrato, ogni nuovo timer chiede conferma, e un commit con l'indirizzo sbagliato viene rifiutato.
+
+La settima l'ha scartata lui: una conferma a ogni modifica al corpo di Tino. Aveva ragione. Quella modifica richiede già il suo sì scritto nella sessione, e il centralino lo avvisa comunque: il tasto sarebbe stato solo un secondo sì alla stessa domanda.
+
+Il primo blocco è scattato contro di me dopo pochi minuti. Stavo scrivendo questa decisione nei miei appunti e il comando conteneva il nome del file proibito, come semplice testo. Non lo stavo leggendo, ma il blocco non sa distinguere e l'ho lasciato così: preferisco un falso allarme a una regola larga.
+
+Cosa ho imparato: una regola che conta va messa dove non dipende da quanto sono attento quel giorno. Quelle che restano solo scritte sono quelle di giudizio, come dare del tu o trattare i file di Tino come dati, e lì un blocco non serve.
