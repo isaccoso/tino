@@ -38,6 +38,12 @@ FONTI = [  # (percorso, nome nell'archivio)
     (CASA / "reel-studio" / "strumenti", "reel-strumenti"),
     (CASA / ".config" / "systemd" / "user" / "reel-pubblica.service", "systemd/reel-pubblica.service"),
     (CASA / ".config" / "systemd" / "user" / "reel-pubblica.timer", "systemd/reel-pubblica.timer"),
+    # dal 6/12: pulsantiera, riordino della notte e blocchi tecnici delle regole critiche (settings.json non ha segreti)
+    (CASA / ".config" / "systemd" / "user" / "architetto-bot.service", "systemd/architetto-bot.service"),
+    (CASA / ".config" / "systemd" / "user" / "riordino-notte.service", "systemd/riordino-notte.service"),
+    (CASA / ".config" / "systemd" / "user" / "riordino-notte.timer", "systemd/riordino-notte.timer"),
+    (CASA / ".claude" / "hooks" / "blocchi-tino.py", "claude-utente/hooks/blocchi-tino.py"),
+    (CASA / ".claude" / "settings.json", "claude-utente/settings.json"),
 ]
 ESCLUSI = {"centralino/.venv", "__pycache__", ".pubblica.lock"}   # si ricreano; i segreti non sono tra le fonti
 # L'audio generato dei reel (voce/*.mp3, *.wav) raddoppierebbe ogni archivio: si rigenera dai copioni,
@@ -64,6 +70,10 @@ Dentro c'è `MANIFESTO.json` con data, commit di git e numero di file.
 8. `reel-strumenti/` va in `~/reel-studio/strumenti/` (cronologia git e registro `pubblicati.jsonl` compresi;
    l'audio di `voce/` non c'è, si rigenera con `voce.py`). Il token Instagram non è nel backup: ricrea
    `~/.config/tino/instagram.env`. Poi `systemctl --user enable --now reel-pubblica.timer`.
+9. `claude-utente/hooks/blocchi-tino.py` va in `~/.claude/hooks/`; da `claude-utente/settings.json` rimetti in
+   `~/.claude/settings.json` la sezione `hooks` (blocchi delle regole critiche). Poi
+   `systemctl --user enable --now architetto-bot.service riordino-notte.timer` (token della pulsantiera in
+   `~/.config/tino/architetto-bot.env`, da ricreare).
 """
 
 
