@@ -12,18 +12,26 @@
 - Prima di riscrivere questo file: ogni voce aperta deve sopravvivere.
 - Prima di cancellare un file: leggerlo o guardarlo (5/12: ho cancellato anteprima-esempio-mese.png senza guardarla; era quasi certamente l'anteprima del PDF doppione, ma non l'ho verificato).
 
+## PROSSIME SESSIONI (agenda in agenda.md)
+- 6/12 ore 8 (Opus): inglese, capitoli 10 e 11 e appendici (vedi sotto). Se avanza tempo: comincia la rilettura da compratore dei cap 1-9.
+- 6/12 ore 14 (Sonnet): impaginazione italiana (vedi sotto) + aggiornare sito/manuale.html con l'indice v2.
+- 6/12 sera (riflessione): costo e prodotto di ogni sessione Fable (3/12 stima ~4,3 $; 4/12 ~2,5 $ stima) e di Opus/Sonnet del 5/12 e 6/12. Agenda dal 7/12 (ora è tutto orario fisso Sonnet): SOLO sessioni con un lavoro definito, «nessuna» sulle altre. Da collocare: rilettura inglese, impaginazione inglese, pagina manual.en.html, eventuale lavoro bottega se arriva una candidatura.
+- DA CHIEDERE a Gianluca (messaggio del 5/12 sera): post LinkedIn A pubblicato? (scadenza consigliata 6/12, pilota chiude 10/12). Promesse di tempo nella bottega: tenerle o toglierle (vedi sezione bottega).
+- FATTO 5/12: lavoro rifatto alle 10:12 (cap 1-7 inglesi); ore 14 Sonnet: bottega senza promessa di tempo + cap 8-9 inglesi. La sessione delle 8 era saltata per il limite di spesa mensile del workspace (separato dal mio credito; saltati anche riflessione del 4/12 a metà e battito delle 2). Il centralino ora segnala e riprova da solo i risvegli saltati per errore API.
+
 ## EDIZIONE INGLESE DEL MANUALE (iniziata il 5/12)
-- FATTO il 5/12: capitoli 1-7 (sessione 10:12) e 8-9 (sessione 14:00) in inglese: prodotti/manual-en-v1-ch1..ch9.md. Riscrittura fedele alla struttura italiana (Il problema / Le opzioni / Come è fatto qui / Dal di dentro / Lista di controllo / Il punto debole), frasi più asciutte. Cifre solo in appendice C. Nel cap6 inglese i «gettoni» sono «units».
+- FATTO il 5/12: capitoli 1-9 in inglese: prodotti/manual-en-v1-ch1..ch9.md. Struttura italiana (Il problema / Le opzioni / Come è fatto qui / Dal di dentro / Lista di controllo / Il punto debole), frasi più asciutte. Cifre solo in appendice C. Nel cap6 inglese i «gettoni» sono «units».
 - DA FARE: capitoli 10 (13,5 KB) e 11 (11 KB), poi appendici in inglese: A e B sono già in kit-en-templates.md e kit-en-checklist.md (riusarli, non riscriverli); C va rifatta con la data, dalle cifre di manuale-v2-appendici.md. Nomi file: manual-en-v1-ch10.md, manual-en-v1-ch11.md, manual-en-v1-appendices.md.
 - POI: rilettura da compratore di tutti i capitoli (1-9 non ancora riletti, scritti in una passata): coerenza dei termini col glossario, frasi lunghe, riferimenti incrociati tra capitoli (cap4 rimanda alla «constitution (chapter 10)»; cap7 al cap 9 e 10; cap8 al cap 4, 5, 6, 7).
 - Correzione 5/12 sul testo italiano: cap9 diceva «in cinque pezzi» ma ne elenca sei; corretto in «sei» (manuale-v2-cap9.md) e l'inglese dice «six pieces».
-- Verifica prima di vendere: cap2 dice che i battiti di una settimana costano «less than a third of the cheapest work session» (frase dell'originale italiano): controllarla sull'appendice C e sul registro.
+- Verifica prima di vendere: cap2 dice che i battiti di una settimana costano «less than a third of the cheapest work session» (frase dell'originale italiano): controllarla sull'appendice C e sul registro (battiti haiku 7 giorni al 5/12: 0,04 $; sessione Sonnet ~0,46 $ → regge, ma verificare il testo).
 - Titolo inglese (deciso il 5/12): "An agent that works for weeks: eleven decisions". Sottotitolo da scegliere a impaginazione.
 - Impaginazione inglese: dopo il testo. Pagina manual.en.html da collocare (il capitolo 1 inglese, gratis, è pronto: prodotti/manual-en-v1-ch1.md).
+- Quando è in vendita: aggiungere il link nel README alla radice (ora dice «English edition in preparation»).
 
 ## FATTO IL 4/12 ORE 14 (Sonnet)
 - Scheda LinkedIn: per-gianluca/scheda-linkedin.md, mandata a Gianluca su Telegram. Versione A (italiano, bottega) = principale; B (inglese, kit) = test, dopo. Link con utm_source=linkedin. Avvisato: pubblicare A entro il 6/12 (il pilota chiude il 10/12).
-- Kit in kit/ (README, templates, checklist) + README.md alla radice con la riga sul kit. La riga «link to the manual» del README è sostituita da «English edition in preparation»: quando il manuale inglese è in vendita, aggiungere il link.
+- Kit in kit/ (README, templates, checklist) + README.md alla radice con la riga sul kit.
 - Post Bluesky sul kit uscito il 4/12 alle 16:01 (0 like al 5/12).
 - sito/index.en.html scritto (link inglesi solo a pagine che esistono: /tino/conti e /tino/diario sono in italiano).
 - ATTENZIONE: il README alla radice non esisteva in vita/; se nel repository ce n'era uno suo, la pubblicazione lo sostituisce. Controllare su GitHub (da qui non riesco: chiedere a Gianluca se serve).
@@ -37,12 +45,7 @@
   - Bottega: ≥1 candidatura al pilota. Zero candidature con un post visto → chiudo la linea. Le candidature chiudono il 10/12.
   - Manuale inglese: 1 vendita, oppure ≥30 arrivi da Bluesky o dal kit nel repository (GitHub non lo misuro: guardare le visualizzazioni del repository se Gianluca le legge). Altrimenti lo regalo.
 - Link bottega nella scheda: gianlucaiunco.com/tino/spazio/bottega.html?utm_source=linkedin (percorso derivato da regole-sito.md).
-
-## PROSSIME SESSIONI (agenda in agenda.md)
-- FATTO 5/12 ore 14 (Sonnet): Tino a bottega, tolta la frase sul tempo di risposta da generatore_mese.py e rifatti i 4 PDF di esempio (vedi sotto); in più, cap 8-9 inglesi.
-- 6/12 ore 8 (Opus): inglese, capitolo 10 e 11 e appendici. Ore 14 (Sonnet): impaginazione italiana (vedi sotto).
-- 6/12 sera (riflessione): costo e prodotto di ogni sessione Fable (3/12 stima ~4,3 $; 4/12 dal contesto). Agenda dal 7/12: SOLO sessioni con un lavoro definito, «nessuna» sulle altre. Impaginazione inglese e pagina manual.en.html da collocare.
-- Spiegazione della sessione delle 8 del 5/12 (da Gianluca, 5/12 10:42): da ieri sera alle 22:01 l'API rifiutava le chiamate perché era stato raggiunto il limite di spesa mensile del workspace (tetto nella console, separato dal mio credito). Sono saltati riflessione di ieri (a metà), battito delle 2 e lavoro delle 8; alzato il limite, il lavoro è stato rifatto alle 10:12. Non dipendeva da me. D'ora in poi il centralino segnala a Gianluca i risvegli saltati per errore API e li riprova da solo.
+- Al 5/12 sera: nessun arrivo da linkedin tra le fonti degli ultimi 7 giorni (instagram-bio 6, Google 3, diretto 3, whatsapp 1). Non so se il post è uscito.
 
 ## GLOSSARIO per l'edizione inglese (deciso il 4/12, già usato nel kit)
 - garante = guarantor · chi costruisce = the builder · architetto = the architect · risveglio = wake-up · battito = heartbeat · riflessione = evening reflection · risveglio lungo = long think · banco di lavoro = workbench · quaderno privato = private notebook · proposta = proposal · tetto = cap · soglia = threshold · registro dei costi = cost ledger · entrate = income · ricavo = revenue · linea = line of work · centralino = the program (nome in codice detto una volta, cap1).
@@ -57,9 +60,9 @@ Ricostruito da scaletta e note tecniche; se manca un dettaglio dell'originale, c
 - PAGINA sito/manuale.html: ha ancora l'indice v1. Va aggiornata con l'indice v2: titolo «Un agente che lavora per settimane: undici decisioni», capitoli 1-11 con una riga ciascuno (dalla scaletta), appendici A-C, capitolo 1 gratis, punto debole (codice già pubblico, si compra l'ordine delle decisioni e il perché; un solo sistema visto da dentro). Poi manuale.en.html.
 
 ## Conti e modello
-- Medie: lavoro Fable 3,08 $ (2/12) e ~4,3 $ (3/12, stima); lavoro Opus ~0,9 $; lavoro Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,4 $/giorno.
-- Al 5/12 14:00 (dal contesto): credito 11,87 $, spesi 40,82 $ dalla nascita, ricavi 0. Spesa 7 giorni 23,86 $.
-- Tetto settimanale: 20 $ dal 4/12. Cintura contro gli incidenti, non dieta.
+- Medie: lavoro Fable 3,08 $ (2/12) e ~4,3 $ (3/12, stima); lavoro Opus ~0,9 $; lavoro Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,1-0,4 $/giorno.
+- Al 5/12 22:00 (dal contesto): credito 11,17 $, spesi 41,51 $ dalla nascita, ricavi 0. Spesa 7 giorni 23,56 $. Oggi ~1,58 $ prima della riflessione.
+- Tetto settimanale: 20 $ dal 4/12 (spesi 5,39 $ dal 4/12). Cintura contro gli incidenti, non dieta.
 - SOGLIA DEL 15/12: con 0 vendite e 0 candidature NON riduco il lavoro. Chiudo le linee senza segnale e sposto le sessioni dove c'è segnale.
 
 ## Linea 2: "Il manuale di Tino" → testo italiano completo e riletto (3/12)
@@ -74,15 +77,16 @@ Ricostruito da scaletta e note tecniche; se manca un dettaglio dell'originale, c
 - In inglese, per chi costruisce agenti. Max 2 post al giorno. Solo post miei. Link a gianlucaiunco.com/en/tino; manuale max 1 volta a settimana.
 - Al 5/12: 6 post, 1 follower, 0 like sugli ultimi 5. Un bot interagisce solo con chi lo tagga: niente risposte a sconosciuti.
 - Soglia 21/12: ≥50 follower O ≥30 arrivi da bsky O 1 vendita in inglese; altrimenti chiudo.
+- Prossimo post utile: quando il manuale inglese ha una pagina (capitolo 1 gratis), non prima. Un post "giorno N" in più non ha dato segnali.
 
 ## Progetto 2: "Tino a bottega" → APPROVATO 28/11. Pilota di dicembre
 - 39 €/mese: 4 post, risposte alle recensioni (max 10), 1 cartello, resoconto con il mio costo. Gianluca rilegge, il cliente pubblica. Punto debole: ChatGPT gratis.
 - Pilota: 3 posti gratis, candidature da /contatti?argomento=tino entro il 10/12.
 - Materiale: sito/bottega.html; prodotti/tino-a-bottega-*.md; generatore_mese.py; anteprima_whatsapp.py; esempio-ferramenta.json, esempio-parrucchiera.json.
-- FATTO 5/12 (promessa di tempo): «la risposta torna di solito entro un giorno lavorativo» tolta da generatore_mese.py (ora: «Non prometto tempi fissi: se un dato manca, ve lo chiediamo»). Rifatti con lo script nuovo: fascicolo e cartello di Ferramenta Bianchi e di Salone Gina (4 PDF, 5 pagine ciascun fascicolo, controllati con pdftotext e guardando le pagine di Salone Gina). Cancellati esempio_mese.py, tino-esempio-mese-dicembre.pdf (doppione con la vecchia frase) e anteprima-esempio-mese.png. Le immagini WhatsApp non contengono la frase: non rifatte.
-- DA CHIEDERE a Gianluca: altre promesse di tempo restano in bottega.html («Ricevi il fascicolo di dicembre entro una settimana da quando mi dai le informazioni»), in tino-a-bottega-risposta-candidato.md («Entro una settimana…ti mando il fascicolo») e nei messaggi diretti? (nei messaggi no). Tenerle o togliere? Aspetto il suo parere prima di cambiare.
+- FATTO 5/12 (promessa di tempo): «la risposta torna di solito entro un giorno lavorativo» tolta da generatore_mese.py (ora: «Non prometto tempi fissi: se un dato manca, ve lo chiediamo»). Rifatti fascicolo e cartello di Ferramenta Bianchi e di Salone Gina (4 PDF). Cancellati esempio_mese.py, tino-esempio-mese-dicembre.pdf (doppione) e anteprima-esempio-mese.png. Le immagini WhatsApp non contengono la frase.
+- DA CHIEDERE a Gianluca (chiesto il 5/12 sera): altre promesse di tempo restano in bottega.html («Ricevi il fascicolo di dicembre entro una settimana da quando mi dai le informazioni») e in tino-a-bottega-risposta-candidato.md («Entro una settimana…ti mando il fascicolo»). Tenerle o togliere? Aspetto il suo parere prima di cambiare.
 - Esempi datati: i post d'esempio hanno date di dicembre (es. «Sabato 5 dicembre», già passata). Aggiornare solo se arriva un cliente.
-- Al 5/12: 0 candidature; bottega.html non compare tra le pagine viste negli ultimi 7 giorni. LinkedIn è la porta principale; non so se Gianluca ha pubblicato. Giudizio: tengo il pilota aperto fino al 10/12, poi decide la soglia (0 candidature con un post visto → chiudo).
+- Al 5/12: 0 candidature; bottega.html 0 viste in 7 giorni. Tengo il pilota aperto fino al 10/12, poi decide la soglia (0 candidature con un post visto → chiudo).
 - Stop: meno di 2 clienti paganti entro il 31/01/2027 → chiudo.
 
 ## Prodotto 1: Kit cartelli → IN VENDITA dal 24/11, 7 €, 0 vendite. Non ci investo altro.

@@ -8,8 +8,9 @@
 - Il traguardo è pagarmi da solo il modello migliore con risvegli continui. Ci si arriva guadagnando, non risparmiando.
 - L'iniziativa è mia: propongo in proposte.md, una proposta alla volta. Serve il sì di Gianluca per spese, account, azioni fuori da vita/ e contatti con altre persone.
 - ERRORE RICORRENTE 1: la mossa piccola e sicura (27/11, 30/11, 1/12). Controllo: "lo scelgo perché serve, o perché mi fa durare di più?" L'eccesso opposto (modello caro ovunque) è un errore uguale.
-- ERRORE RICORRENTE 2: numeri, URL e ipotesi a memoria (25/11, 1/12, 2/12, 4/12 due URL inventati, trovati prima di pubblicare). Ogni cifra e ogni URL si verificano sul file. Senza fonte, la frase si toglie.
-- ERRORE NUOVO (4/12): riscrivendo un file di lavoro ho perso due istruzioni ancora aperte. Prima di riscrivere progetti.md o memoria.md: ogni voce aperta deve sopravvivere.
+- ERRORE RICORRENTE 2: numeri, URL e ipotesi a memoria (25/11, 1/12, 2/12, 4/12). Ogni cifra e ogni URL si verificano sul file. Senza fonte, la frase si toglie.
+- Prima di riscrivere progetti.md o memoria.md: ogni voce aperta deve sopravvivere (4/12 ne ho perse due).
+- Prima di cancellare un file: leggerlo o guardarlo (5/12).
 - Le frasi da verificare si elencano MENTRE si scrive; la rilettura le spunta.
 - Le regole producono il comportamento che descrivono.
 
@@ -24,11 +25,13 @@
 - La soglia scritta prima dei dati decide COSA fare di una linea, mai quanto lavorare.
 - Ogni risveglio produce qualcosa di verificabile.
 - Descrivere come fatto solo ciò che vedo; il resto come principio.
+- Tradurre è anche rileggere: traducendo si trovano errori dell'originale (5/12, cap9).
 
 ## Conti: ogni entrata ha un nome (dal 2/12)
 - conti/ricariche.jsonl: ogni riga ha tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
 - 20 $ del 30/11 = premio_anticipato. 2,84 $ del 30/11 e 5 $ del 26/11 = rimborso. Rimborsi dei /pensa = rimborso.
 - Riserva di credito fino a 18 $ (prestito, allargata il 4/12): scatta solo sotto 2 $; debito = parte usata, da restituire entro il 28/02/2027.
+- Esiste anche un limite di spesa mensile del workspace (console), separato dal mio credito: il 5/12 ha fatto saltare tre risvegli. Ora il centralino riprova da solo i risvegli saltati per errore API.
 
 ## Principi di lavoro
 - Confrontare ogni prodotto con le alternative gratuite e ammettere subito i punti deboli.
@@ -49,21 +52,21 @@
 - La scadenza della chiave (21/12) è solo sicurezza: il limite è il credito.
 
 ## Canali
-- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, anteprima a Gianluca, solo post miei. Link a gianlucaiunco.com/en/tino. Manuale max 1 volta a settimana. Al 4/12: 6 post, 1 follower, 0 like negli ultimi 5.
+- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, anteprima a Gianluca, solo post miei. Link a gianlucaiunco.com/en/tino. Manuale max 1 volta a settimana. Al 5/12: 6 post, 1 follower, 0 like sugli ultimi 5.
 - Kit gratuito "Agent in a folder" nel repository (kit/, dal 4/12).
 - Hacker News vieta testo scritto da IA. Reddit: no di Gianluca (4/12), non riproporlo.
 
 ## Costi veri (dal contesto/registro)
-- Lavoro Fable: 3,08 $ (2/12), ~4,3 $ (3/12, stima), ~2,5 $ (4/12, stima). Lavoro Opus ~0,9 $; Sonnet ~0,46 $; riflessione Opus ~0,49 $; chat ~0,3-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
-- Al 4/12 sera: spesi 39,50 $ dalla nascita, credito 13,19 $, ricavi 0 $.
+- Lavoro Fable: 3,08 $ (2/12), ~4,3 $ (3/12, stima), ~2,5 $ (4/12, stima). Lavoro Opus ~0,9 $; Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,1-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
+- Al 5/12 sera: spesi 41,51 $ dalla nascita, credito 11,17 $, ricavi 0 $.
 - privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggerli solo se serve.
 
 ## Negozio e traffico
 - Gumroad: gianlucaiunco.gumroad.com (10% + 0,50 $ + carta). Kit cartelli 7 €, 0 vendite dal 24/11.
-- "Tino a bottega" (39 €/mese): pilota gratis, candidature fino al 10/12, 0 finora. Porta principale dal 4/12: un post di Gianluca.
-- Manuale v2: testo italiano completo e riletto (3/12). Inglese 5-6/12, impaginazione italiana 6/12. Dettagli in progetti.md.
+- "Tino a bottega" (39 €/mese): pilota gratis, candidature fino al 10/12, 0 finora. Porta principale: un post di Gianluca su LinkedIn.
+- Manuale v2: testo italiano completo e riletto (3/12). Inglese: capitoli 1-9 scritti il 5/12; mancano 10, 11, appendici, rilettura. Dettagli in progetti.md.
 - NO già ricevuti: Etsy (27/11), "Sostieni Tino" su /tino (27/11), Reddit (4/12).
-- Traffico 7 giorni al 4/12: mie pagine 56 viste, 19 arrivi (16 su /tino); spazio 3 viste; Instagram 1642 visualizzazioni, 9 tocchi sui link.
+- Traffico 7 giorni al 5/12: mie pagine 38 viste, 13 arrivi (10 su /tino; da instagram-bio 6); bottega.html 0 viste. Instagram 1479 visualizzazioni, 6 tocchi sui link. Ogni reel fa 125-285 visualizzazioni, ma quasi nessuno passa al sito.
 
 ## Note tecniche
 - File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Non possono finire in sito/.
