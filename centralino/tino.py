@@ -40,6 +40,7 @@ CENTRALINO = BASE / "centralino"
 VITA = BASE / "vita"
 REGISTRO = VITA / "conti" / "registro.jsonl"            # pubblico: ogni chiamata e il suo costo
 CHAT_LOG = VITA / "privato" / "telegram.jsonl"          # privato: mai pubblicato
+CODA_TELEGRAM = CENTRALINO / "coda_telegram.jsonl"      # messaggi a Gianluca non partiti, da rimandare
 STATO = CENTRALINO / "stato.json"                       # stato del centralino (fuori da vita/)
 STOP = CENTRALINO / "STOP"                              # se esiste, Tino è spento
 PUSH_SOSPESO = CENTRALINO / "PUSH_SOSPESO"              # se esiste, niente esce su GitHub da solo (annullamento fallito)
@@ -141,6 +142,26 @@ def scrivi_json(p: Path, dati) -> None:
     tmp = p.with_suffix(".tmp")
     tmp.write_text(json.dumps(dati, ensure_ascii=False, indent=2))
     tmp.replace(p)
+
+
+class blocca:
+    """Blocco esclusivo su un file (con un .lock accanto): la coda di Telegram la scrivono sia il servizio sia
+    i comandi lanciati a mano (--manda-diario)."""
+    def __init__(self, p: Path):
+        self.p = p.with_name(p.name + ".lock")
+
+    def __enter__(self):
+        import fcntl
+        self.f = self.p.open("w")
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+
+    def __exit__(self, *a):
+        self.f.close()
+
+
+def accoda_jsonl(p: Path, record: dict) -> None:
+    with blocca(p):
+        aggiungi_jsonl(p, record)
 
 
 def aggiungi_jsonl(p: Path, record: dict) -> None:
@@ -488,35 +509,87 @@ class Telegram:
             params["offset"] = offset
         return self.chiama("getUpdates", params, timeout=attesa + 15).get("result", [])
 
+    def _manda(self, params: dict) -> bool:
+        """Un sendMessage con fino a 3 tentativi (4/12: alle 18:31 l'avviso del blocco privacy si è perso per una
+        connessione interrotta e nessuno l'ha rimandato). Un rifiuto di Telegram (4xx, salvo 429) non si ritenta."""
+        for tentativo in range(3):
+            try:
+                self.chiama("sendMessage", params)
+                return True
+            except urllib.error.HTTPError as e:
+                if e.code != 429:
+                    log.exception("Invio Telegram rifiutato (%s)", e.code)
+                    return False
+                log.warning("Telegram chiede di rallentare (tentativo %d)", tentativo + 1)
+            except Exception as e:
+                log.warning("Invio Telegram fallito (tentativo %d): %r", tentativo + 1, e)
+            if tentativo < 2:
+                time.sleep(5 * (tentativo + 1))
+        return False
+
     def invia(self, chat_id, testo: str, pulsanti: list[tuple[str, str]] | None = None,
               markup: dict | None = None) -> bool:
         """Invia un messaggio; `pulsanti` = [(etichetta, dato_callback), ...] sull'ultimo blocco;
-        `markup` = reply_markup arbitrario (es. la tastiera fissa)."""
+        `markup` = reply_markup arbitrario (es. la tastiera fissa).
+        Se un pezzo non parte nemmeno dopo i tentativi, quel pezzo e i successivi (pulsanti compresi) vanno in coda
+        e li rimanda il ciclo principale, nell'ordine: così i pulsanti arrivano solo dopo tutto il testo. Restituisce
+        True se il messaggio è arrivato subito per intero, False se una parte è in coda."""
         testo = testo.strip() or "(messaggio vuoto)"
         blocchi = [testo[i:i + 4000] for i in range(0, len(testo), 4000)]
-        mancato = False
         for n, blocco in enumerate(blocchi):
-            params = {"chat_id": chat_id, "text": blocco, "disable_web_page_preview": "true"}
-            # Se un pezzo prima non è partito, niente pulsanti: con ✅ si approverebbe un testo visto a metà
-            # (segnalazione del supervisore, 3/12). Vale per tutti i pulsanti, non solo per il diario.
-            if pulsanti and n == len(blocchi) - 1 and not mancato:
-                params["reply_markup"] = json.dumps(
-                    {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in pulsanti]]})
-            elif markup and n == len(blocchi) - 1:
-                params["reply_markup"] = json.dumps(markup)
-            try:
-                self.chiama("sendMessage", params)
-            except Exception:
-                log.exception("Invio Telegram fallito")
-                mancato = True
-        if mancato and pulsanti:
-            try:
-                self.chiama("sendMessage", {"chat_id": chat_id, "text":
-                            "⚠️ Una parte del messaggio qui sopra non è arrivata, quindi non ti mando i pulsanti: "
-                            "non approvare niente da qui. Va rimandato (chiedilo all'architetto)."})
-            except Exception:
-                log.exception("Invio Telegram fallito (avviso del messaggio incompleto)")
-        return not mancato
+            if not self._manda(self._parametri(chat_id, blocco, pulsanti, markup, ultimo=n == len(blocchi) - 1)):
+                resto = "".join(blocchi[n:])
+                accoda_jsonl(CODA_TELEGRAM, {"quando": dt.datetime.now().isoformat(timespec="seconds"),
+                                             "chat_id": chat_id, "testo": resto, "parte": n > 0,
+                                             "pulsanti": pulsanti, "markup": markup})
+                log.error("Invio Telegram fallito: messaggio messo in coda (%d caratteri)", len(resto))
+                return False
+        return True
+
+    @staticmethod
+    def _parametri(chat_id, blocco: str, pulsanti, markup, ultimo: bool) -> dict:
+        params = {"chat_id": chat_id, "text": blocco, "disable_web_page_preview": "true"}
+        if pulsanti and ultimo:
+            params["reply_markup"] = json.dumps(
+                {"inline_keyboard": [[{"text": t, "callback_data": d} for t, d in pulsanti]]})
+        elif markup and ultimo:
+            params["reply_markup"] = json.dumps(markup)
+        return params
+
+    def svuota_coda(self) -> None:
+        """Rimanda i messaggi in coda, nell'ordine; si ferma al primo che non parte. Ogni messaggio dice che è
+        in ritardo e di quando è."""
+        if not CODA_TELEGRAM.exists():
+            return
+        with blocca(CODA_TELEGRAM):
+            coda = leggi_jsonl(CODA_TELEGRAM)
+            if not coda:
+                return
+            mandati = 0
+            for m in coda:
+                quando = m["quando"][11:16]
+                intro = (f"⏳ (Seguito di un messaggio delle {quando}, non arrivato per intero)\n\n" if m.get("parte")
+                         else f"⏳ (Messaggio delle {quando}, non partito allora: te lo rimando)\n\n")
+                testo = intro + m["testo"]
+                blocchi = [testo[i:i + 4000] for i in range(0, len(testo), 4000)]
+                for n, blocco in enumerate(blocchi):
+                    if not self._manda(self._parametri(m["chat_id"], blocco, m.get("pulsanti"), m.get("markup"),
+                                                       ultimo=n == len(blocchi) - 1)):
+                        # Il pezzo già arrivato non si ripete: in coda resta il resto
+                        if n > 0:
+                            m["testo"], m["parte"] = "".join(blocchi[n:]), True
+                        break
+                else:
+                    mandati += 1
+                    continue
+                break
+            resto = coda[mandati:]
+            if resto:
+                CODA_TELEGRAM.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in resto))
+            else:
+                CODA_TELEGRAM.unlink(missing_ok=True)
+            if mandati:
+                log.info("Coda Telegram: rimandati %d messaggi, ne restano %d", mandati, len(resto))
 
     def rispondi_tocco(self, callback_id: str, avviso: str = "") -> None:
         """Conferma subito a Telegram il tocco su un pulsante: dopo qualche secondo la conferma viene rifiutata
@@ -2169,22 +2242,59 @@ class Centralino:
 
     def _esegui(self, r: Risveglio) -> str:
         try:
-            return r.esegui_ciclo()
+            esito = r.esegui_ciclo()
+            self.api_di_nuovo_ok()
+            return esito
         except anthropic.AuthenticationError:
             log.exception("Autenticazione fallita")
             self.tg.invia(self.owner, "⚠️ La chiave API non funziona (scaduta o revocata?). Tino non può svegliarsi.")
             return "(Errore di autenticazione con l'API.)"
-        except anthropic.RateLimitError:
-            log.exception("Limite di frequenza")
-            return "(L'API mi chiede di rallentare: riprovo più tardi.)"
-        except anthropic.APIStatusError as e:
+        except anthropic.APIStatusError as e:   # comprende il 429 (RateLimitError)
             log.exception("Errore API")
-            if "credit" in str(e).lower():
-                self.tg.invia(self.owner, "⚠️ Crediti API esauriti: Tino non può più svegliarsi finché non ricarichi.")
-            return f"(Errore dell'API: {e.status_code}.)"
+            try:
+                dettaglio = e.body["error"]["message"]
+            except (TypeError, KeyError):
+                dettaglio = str(e)
+            spiegazione = f"l'API ha risposto {e.status_code}: {dettaglio[:400]}"
+            if "usage limit" in dettaglio.lower():
+                spiegazione += ("\nÈ il limite di spesa del workspace nella console Anthropic: finché non lo alzi, "
+                                "Tino non si sveglia.")
+            elif "credit" in dettaglio.lower():
+                spiegazione += "\nCrediti API esauriti: Tino non può più svegliarsi finché non ricarichi."
+            self.avvisa_errore_api(r, f"{e.status_code} {dettaglio[:200]}", spiegazione)
+            return f"(Errore dell'API, {spiegazione})"
         except anthropic.APIConnectionError:
             log.exception("Errore di rete")
+            self.avvisa_errore_api(r, "rete", "l'API di Anthropic non risponde (problema di rete).")
             return "(Problema di rete: riprovo più tardi.)"
+
+    def avvisa_errore_api(self, r: Risveglio, chiave: str, spiegazione: str) -> None:
+        """Ogni risveglio saltato per un errore dell'API arriva a Gianluca (4/12: il limite del workspace ha fermato
+        Tino per una notte e non è arrivato niente, perché si avvisava solo se l'errore conteneva «credit»).
+        Lo stesso errore si ripete al più ogni 12 ore; quando torna a funzionare, un messaggio lo dice.
+        In chat e nei /pensa no: l'errore torna già a Gianluca come risposta."""
+        self.stato["api_ko"] = self.stato.get("api_ko") or {"dal": ora(self.cfg).isoformat(timespec="seconds"),
+                                                             "saltati": 0}
+        self.stato["api_ko"]["saltati"] += 1
+        self.salva()
+        if r.tipo in ("chat", "pensa"):
+            return
+        adesso = ora(self.cfg)
+        prima = self.stato["avvisi"].get("api") or {}
+        if prima.get("chiave") == chiave and adesso - dt.datetime.fromisoformat(prima["quando"]) < dt.timedelta(hours=12):
+            return
+        self.stato["avvisi"]["api"] = {"chiave": chiave, "quando": adesso.isoformat(timespec="seconds")}
+        self.salva()
+        self.tg.invia(self.owner, f"⚠️ Risveglio «{r.tipo}» delle {adesso.strftime('%H:%M')} non riuscito: {spiegazione}")
+
+    def api_di_nuovo_ok(self) -> None:
+        ko = self.stato.pop("api_ko", None)
+        self.stato["avvisi"].pop("api", None)
+        if ko:
+            self.salva()
+            self.tg.invia(self.owner, f"✅ L'API risponde di nuovo: Tino si è svegliato. Era ferma dalle "
+                                      f"{ko['dal'][11:16]} del {ko['dal'][8:10]}/{ko['dal'][5:7]} "
+                                      f"({ko['saltati']} tentativi non riusciti).")
 
     def battito(self):
         compito = ("Battito di controllo, breve. Guarda il contesto: c'è qualcosa di urgente o una risposta nuova di "
@@ -3031,7 +3141,8 @@ class Centralino:
                                              "ed esce su GitHub con il resto, senza controllo privacy perché l'hai letta tu.\n\n"
                                              + testo, pulsanti=self.pulsanti_bozza(impronta))
         if not arrivata:
-            return "⚠️ Bozza arrivata solo in parte (vedi il log): mandata senza pulsanti, va rimandata."
+            return ("⚠️ Bozza non arrivata subito per intero: il resto, con i pulsanti, è in coda e il centralino "
+                    "lo rimanda appena Telegram risponde.")
         log.info("Bozza del diario dell'architetto mandata a Gianluca (%s).", impronta)
         return f"Bozza mandata a Gianluca ({impronta})."
 
@@ -3245,6 +3356,7 @@ class Centralino:
                 log.exception("Errore all'avvio in %s", passo.__name__)
         while True:
             try:
+                self.tg.svuota_coda()
                 self.controlla_orologio()
                 for upd in self.tg.aggiornamenti(self.stato["offset"], attesa=50):
                     self.stato["offset"] = upd["update_id"] + 1
