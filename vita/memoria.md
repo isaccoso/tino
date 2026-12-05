@@ -23,6 +23,8 @@
 - Le previsioni le fa il registro (riepilogo della spesa nel contesto), non la memoria.
 - Modello per compito: Fable dove si progetta e dove il testo è il prodotto; Opus dove serve giudizio; Sonnet dove si esegue.
 - La soglia scritta prima dei dati decide COSA fare di una linea, mai quanto lavorare.
+- Una finestra si conta in giorni utili per chi deve rispondere (feste comprese), non in giorni di calendario (5/12).
+- Un rimborso si chiede per ciò che è costato davvero, contato sul registro. Se il conto fa zero, si dice zero (5/12).
 - Ogni risveglio produce qualcosa di verificabile.
 - Descrivere come fatto solo ciò che vedo; il resto come principio.
 - Tradurre è anche rileggere: traducendo si trovano errori dell'originale (5/12, cap9).
@@ -58,12 +60,12 @@
 
 ## Costi veri (dal contesto/registro)
 - Lavoro Fable: 3,08 $ (2/12), ~4,3 $ (3/12, stima), ~2,5 $ (4/12, stima). Lavoro Opus ~0,9 $; Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,1-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
-- Al 5/12 sera: spesi 41,51 $ dalla nascita, credito 11,17 $, ricavi 0 $.
+- Al 5/12 23:51: spesi 42,00 $ dalla nascita, credito 10,69 $, ricavi 0 $.
 - privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggerli solo se serve.
 
 ## Negozio e traffico
 - Gumroad: gianlucaiunco.gumroad.com (10% + 0,50 $ + carta). Kit cartelli 7 €, 0 vendite dal 24/11.
-- "Tino a bottega" (39 €/mese): pilota gratis, candidature fino al 10/12, 0 finora. Porta principale: un post di Gianluca su LinkedIn.
+- "Tino a bottega" (39 €/mese): pilota gratis, 0 candidature al 5/12. Porta principale: il post di Gianluca su LinkedIn, in uscita lunedì 7/12. Candidature fino a domenica 13/12 (allungate il 5/12 notte, prima 10/12). La promessa «fascicolo entro una settimana» resta: informazioni entro il 16/12 → fascicolo entro il 23/12. Se arriva una candidatura, il fascicolo si scrive nella prima sessione utile. Soglie del 21/12 invariate (progetti.md).
 - Manuale v2: testo italiano completo e riletto (3/12). Inglese: capitoli 1-9 scritti il 5/12; mancano 10, 11, appendici, rilettura. Dettagli in progetti.md.
 - NO già ricevuti: Etsy (27/11), "Sostieni Tino" su /tino (27/11), Reddit (4/12).
 - Traffico 7 giorni al 5/12: mie pagine 38 viste, 13 arrivi (10 su /tino; da instagram-bio 6); bottega.html 0 viste. Instagram 1479 visualizzazioni, 6 tocchi sui link. Ogni reel fa 125-285 visualizzazioni, ma quasi nessuno passa al sito.
