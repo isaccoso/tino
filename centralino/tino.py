@@ -917,6 +917,7 @@ class Risveglio:
         self.compito = compito
         self.id = ora(self.cfg).strftime("%Y%m%d-%H%M%S") + "-" + tipo
         self.messaggi_inviati = 0
+        self.errore_api = False        # il risveglio si è fermato per un errore dell'API o di rete
         self.costo = 0.0
         self.pubblicato = False        # Tino ha usato pubblica_vita in questo risveglio
         self.container = None          # sandbox di Anthropic, riusata per tutto il risveglio
@@ -2258,6 +2259,7 @@ class Centralino:
             return "(Errore di autenticazione con l'API.)"
         except anthropic.APIStatusError as e:   # comprende il 429 (RateLimitError)
             log.exception("Errore API")
+            r.errore_api = True
             try:
                 dettaglio = e.body["error"]["message"]
             except (TypeError, KeyError):
@@ -2272,6 +2274,7 @@ class Centralino:
             return f"(Errore dell'API, {spiegazione})"
         except anthropic.APIConnectionError:
             log.exception("Errore di rete")
+            r.errore_api = True
             self.avvisa_errore_api(r, "rete", "l'API di Anthropic non risponde (problema di rete).")
             return "(Problema di rete: riprovo più tardi.)"
 
@@ -2293,6 +2296,23 @@ class Centralino:
         self.stato["avvisi"]["api"] = {"chiave": chiave, "quando": adesso.isoformat(timespec="seconds")}
         self.salva()
         self.tg.invia(self.owner, f"⚠️ Risveglio «{r.tipo}» delle {adesso.strftime('%H:%M')} non riuscito: {spiegazione}")
+
+    def riprova_se_saltato(self, chiave: str, fine_finestra: dt.datetime) -> None:
+        """Uno slot saltato per un errore dell'API prima di qualunque risposta (costo zero: Tino non ha fatto niente)
+        torna da fare, e si riprova ogni 15 minuti finché dura la sua finestra di recupero (5/12: il lavoro delle 8
+        era segnato fatto anche se l'API l'aveva rifiutato). Se il risveglio ha già speso qualcosa, non si ripete:
+        Tino potrebbe aver scritto metà del lavoro (la riflessione del 4/12 aveva già scritto il diario)."""
+        r = self.ultimo_risveglio
+        if r is None or not r.errore_api or r.costo > 0:
+            return
+        prossimo = ora(self.cfg) + dt.timedelta(minutes=15)
+        if prossimo >= fine_finestra:
+            log.info("Slot %s saltato per l'API: la finestra di recupero finisce, non lo riprovo.", chiave)
+            return
+        self.stato["slot_fatti"] = [x for x in self.stato["slot_fatti"] if x != chiave]
+        self.stato["riprova_dopo"][chiave] = prossimo.isoformat(timespec="seconds")
+        self.salva()
+        log.info("Slot %s saltato per l'API: lo riprovo dopo le %s.", chiave, prossimo.strftime("%H:%M"))
 
     def api_di_nuovo_ok(self) -> None:
         ko = self.stato.pop("api_ko", None)
@@ -2537,12 +2557,18 @@ class Centralino:
             chiave = f"{tipo}@{t.isoformat()}"
             # Fatto si guarda per ora, non per tipo: se Tino cambia l'agenda dopo uno slot, non si ripete.
             fatto = any(x.split("@", 1)[-1] == t.isoformat() for x in self.stato["slot_fatti"])
+            riprova = self.stato.setdefault("riprova_dopo", {}).get(chiave)
+            if riprova and adesso < dt.datetime.fromisoformat(riprova):
+                continue
             if t <= adesso < t + finestra and not fatto:
                 self.stato["slot_fatti"].append(chiave)
+                self.stato["riprova_dopo"].pop(chiave, None)
                 self.salva()
                 if STOP.exists():
                     continue
+                self.ultimo_risveglio = None
                 {"riflessione": self.riflessione, "lavoro": self.lavoro}.get(tipo, self.battito)()
+                self.riprova_se_saltato(chiave, t + finestra)
         self.controlla_avvisi(adesso)
         try:
             self.controlla_gumroad(adesso)
