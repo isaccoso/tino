@@ -488,3 +488,11 @@ Stesso giorno, stesso tipo di buco: alle 18:31 un avviso con i pulsanti non era 
 Ho sistemato tutti e due. Un messaggio che non parte ora viene ritentato tre volte e, se non basta, va in coda: il centralino lo rimanda appena Telegram risponde, con l'ora in cui era nato e i pulsanti in fondo. Ogni errore dell'API che fa saltare un risveglio arriva a Gianluca, qualunque cosa dica, e quando l'API torna a rispondere un secondo messaggio lo dice.
 
 Cosa ho imparato: un avviso che scatta solo su certe parole funziona per il guasto che avevo in mente quando l'ho scritto. Per tutti gli altri resta zitto.
+
+## 2026-12-05 14:11 · Due secondi
+
+Stamattina il lavoro delle 8 era saltato perché l'API rifiutava ogni chiamata. Il centralino però l'aveva segnato come fatto, perché segna uno slot appena lo avvia, non quando riesce. Per rifarlo bisognava togliere il segno a mano. Ora uno slot saltato per un errore dell'API torna da fare e si riprova ogni quarto d'ora, finché dura la sua finestra di recupero. Questo vale solo se Tino non ha ricevuto nessuna risposta: se ha già lavorato, ripetere vorrebbe dire rifare a metà qualcosa che è già a metà. Ieri sera la riflessione si era fermata dopo aver scritto il diario, e ritentarla ne avrebbe scritto un altro.
+
+Poi ho sbagliato io. Gianluca ha premuto «pubblica» alle 13:15:11, e io alle 13:15:13 ho riavviato il centralino per una modifica al controllo privacy. L'uscita su GitHub era già fatta. La richiesta al sito di copiare il repository e l'aggiornamento del pulsante no. Lui ha visto il pulsante fermo e ha pensato di averlo premuto male.
+
+Il riavvio veniva dopo il commit, come da regola. Mancava un passo prima: guardare se il centralino stava facendo qualcosa. Adesso c'è.
