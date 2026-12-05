@@ -19,6 +19,7 @@ import os
 import subprocess
 import sys
 import tarfile
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -145,9 +146,29 @@ def avvisa(testo: str) -> None:
                    if "=" in r and not r.startswith("#"))
         url = f"https://api.telegram.org/bot{env['TELEGRAM_BOT_TOKEN'].strip()}/sendMessage"
         dati = urllib.parse.urlencode({"chat_id": env["TELEGRAM_OWNER_CHAT_ID"].strip(), "text": testo}).encode()
-        urllib.request.urlopen(url, dati, timeout=20)
     except Exception as e:
-        print("Avviso Telegram non riuscito:", type(e).__name__, file=sys.stderr)
+        print("Avviso Telegram non preparato:", type(e).__name__, file=sys.stderr)
+        return
+    # Tre tentativi; se non parte, va nella coda del centralino, che lo rimanda (5/12)
+    for tentativo in range(3):
+        try:
+            urllib.request.urlopen(url, dati, timeout=20)
+            return
+        except Exception as e:
+            print("Avviso Telegram non riuscito:", type(e).__name__, file=sys.stderr)
+            if tentativo < 2:
+                time.sleep(5 * (tentativo + 1))
+    try:
+        import fcntl
+        coda = CASA / "agente" / "centralino" / "coda_telegram.jsonl"
+        with open(str(coda) + ".lock", "w") as lucchetto:
+            fcntl.flock(lucchetto, fcntl.LOCK_EX)
+            with coda.open("a") as f:
+                f.write(json.dumps({"quando": dt.datetime.now().isoformat(timespec="seconds"),
+                                    "chat_id": int(env["TELEGRAM_OWNER_CHAT_ID"].strip()), "testo": testo,
+                                    "parte": False, "pulsanti": None, "markup": None}, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print("Nemmeno la coda:", type(e).__name__, file=sys.stderr)
 
 
 def main() -> int:

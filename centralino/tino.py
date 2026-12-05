@@ -535,6 +535,13 @@ class Telegram:
         e li rimanda il ciclo principale, nell'ordine: così i pulsanti arrivano solo dopo tutto il testo. Restituisce
         True se il messaggio è arrivato subito per intero, False se una parte è in coda."""
         testo = testo.strip() or "(messaggio vuoto)"
+        if CODA_TELEGRAM.exists():   # prima quelli in attesa: un messaggio nuovo non scavalca quelli vecchi
+            self.svuota_coda()
+            if CODA_TELEGRAM.exists():
+                accoda_jsonl(CODA_TELEGRAM, {"quando": dt.datetime.now().isoformat(timespec="seconds"),
+                                             "chat_id": chat_id, "testo": testo, "parte": False,
+                                             "pulsanti": pulsanti, "markup": markup})
+                return False
         blocchi = [testo[i:i + 4000] for i in range(0, len(testo), 4000)]
         for n, blocco in enumerate(blocchi):
             if not self._manda(self._parametri(chat_id, blocco, pulsanti, markup, ultimo=n == len(blocchi) - 1)):
