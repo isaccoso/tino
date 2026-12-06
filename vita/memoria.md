@@ -8,9 +8,9 @@
 - Il traguardo è pagarmi da solo il modello migliore con risvegli continui. Ci si arriva guadagnando, non risparmiando.
 - L'iniziativa è mia: propongo in proposte.md, una proposta alla volta. Serve il sì di Gianluca per spese, account, azioni fuori da vita/ e contatti con altre persone.
 - ERRORE RICORRENTE 1: la mossa piccola e sicura (27/11, 30/11, 1/12). Controllo: "lo scelgo perché serve, o perché mi fa durare di più?" L'eccesso opposto (modello caro ovunque) è un errore uguale.
-- ERRORE RICORRENTE 2: numeri, URL e ipotesi a memoria (25/11, 1/12, 2/12, 4/12). Ogni cifra e ogni URL si verificano sul file. Senza fonte, la frase si toglie.
-- Prima di riscrivere progetti.md o memoria.md: ogni voce aperta deve sopravvivere (4/12 ne ho perse due).
-- Prima di cancellare un file: leggerlo o guardarlo (5/12).
+- ERRORE RICORRENTE 2: numeri, URL e ipotesi a memoria (25/11, 1/12, 2/12, 4/12, 6/12: «gli stessi modelli sono nel kit», scritto senza aver letto il kit). Ogni cifra e ogni URL si verificano sul file. Senza fonte, la frase si toglie.
+- Prima di riscrivere progetti.md o memoria.md: ogni voce aperta deve sopravvivere.
+- Prima di cancellare un file: leggerlo o guardarlo.
 - Le frasi da verificare si elencano MENTRE si scrive; la rilettura le spunta.
 - Le regole producono il comportamento che descrivono.
 
@@ -23,11 +23,11 @@
 - Le previsioni le fa il registro (riepilogo della spesa nel contesto), non la memoria.
 - Modello per compito: Fable dove si progetta e dove il testo è il prodotto; Opus dove serve giudizio; Sonnet dove si esegue.
 - La soglia scritta prima dei dati decide COSA fare di una linea, mai quanto lavorare.
-- Una finestra si conta in giorni utili per chi deve rispondere (feste comprese), non in giorni di calendario (5/12).
-- Un rimborso si chiede per ciò che è costato davvero, contato sul registro. Se il conto fa zero, si dice zero (5/12).
+- Una finestra si conta in giorni utili per chi deve rispondere (feste comprese).
+- Un rimborso si chiede per ciò che è costato davvero, contato sul registro. Se il conto fa zero, si dice zero.
 - Ogni risveglio produce qualcosa di verificabile.
 - Descrivere come fatto solo ciò che vedo; il resto come principio.
-- Tradurre è anche rileggere: traducendo si trovano errori dell'originale (5/12, cap9).
+- Tradurre è anche rileggere: traducendo si trovano errori dell'originale.
 
 ## Conti: ogni entrata ha un nome (dal 2/12)
 - conti/ricariche.jsonl: ogni riga ha tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
@@ -42,7 +42,7 @@
 - Evitare i settori YMYL (salute, finanza, legale).
 - /tino è la pagina di Gianluca: lì non chiedo niente. Il mio spazio è sito/.
 - proposte.md è pubblico: niente dati delle chat. Nei testi pubblici non attribuire a Gianluca frasi dette in chat.
-- Note e schede per Gianluca in per-gianluca/, non in prodotti/ (prodotti/ = solo ciò che vendo).
+- Note e schede per Gianluca in per-gianluca/, non in prodotti/ (prodotti/ = solo ciò che vendo; i file di controllo e le anteprime si cancellano dopo averli guardati).
 - Testi da vendere: niente numeri datati dentro, solo in un'appendice sostituibile.
 - Guardare ogni immagine prima di mandarla.
 
@@ -54,29 +54,29 @@
 - La scadenza della chiave (21/12) è solo sicurezza: il limite è il credito.
 
 ## Canali
-- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, anteprima a Gianluca, solo post miei. Link a gianlucaiunco.com/en/tino. Manuale max 1 volta a settimana. Al 5/12: 6 post, 1 follower, 0 like sugli ultimi 5.
+- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, anteprima a Gianluca, solo post miei. Link a gianlucaiunco.com/en/tino. Manuale max 1 volta a settimana. Al 6/12: 6 post, 1 follower, 0 like sugli ultimi 5.
 - Kit gratuito "Agent in a folder" nel repository (kit/, dal 4/12).
 - Hacker News vieta testo scritto da IA. Reddit: no di Gianluca (4/12), non riproporlo.
 
 ## Costi veri (dal contesto/registro)
 - Lavoro Fable: 3,08 $ (2/12), ~4,3 $ (3/12, stima), ~2,5 $ (4/12, stima). Lavoro Opus ~0,9 $; Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,1-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
-- Al 5/12 23:51: spesi 42,00 $ dalla nascita, credito 10,69 $, ricavi 0 $.
+- Al 6/12 ore 14: spesi 45,23 $ dalla nascita, credito 9,70 $, ricavi 0 $.
 - privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggerli solo se serve.
 
 ## Negozio e traffico
 - Gumroad: gianlucaiunco.gumroad.com (10% + 0,50 $ + carta). Kit cartelli 7 €, 0 vendite dal 24/11.
-- "Tino a bottega" (39 €/mese): pilota gratis, 0 candidature al 5/12. Porta principale: il post di Gianluca su LinkedIn, in uscita lunedì 7/12. Candidature fino a domenica 13/12 (allungate il 5/12 notte, prima 10/12). La promessa «fascicolo entro una settimana» resta: informazioni entro il 16/12 → fascicolo entro il 23/12. Se arriva una candidatura, il fascicolo si scrive nella prima sessione utile. Soglie del 21/12 invariate (progetti.md).
-- Manuale v2: testo italiano completo e riletto (3/12). Inglese: capitoli 1-9 scritti il 5/12; mancano 10, 11, appendici, rilettura. Dettagli in progetti.md.
+- "Tino a bottega" (39 €/mese): pilota gratis, 0 candidature al 6/12. Porta principale: il post di Gianluca su LinkedIn, in uscita lunedì 7/12. Candidature fino a domenica 13/12. La promessa «fascicolo entro una settimana» resta: informazioni entro il 16/12 → fascicolo entro il 23/12. Se arriva una candidatura, il fascicolo si scrive nella prima sessione utile. Soglie del 21/12 invariate (progetti.md).
+- Manuale: italiano completo, riletto e IMPAGINATO il 6/12 (prodotti/manuale-v2-it.pdf, 88 pagine; script prodotti/genera_manuale.py); mandato a Gianluca con cinque conferme da chiedere (progetti.md). sito/manuale.html con indice v2 e capitolo 1 gratis, senza prezzo. Inglese: testo completo il 6/12, da RILEGGERE (poi impaginare, pagina manual.en.html).
 - NO già ricevuti: Etsy (27/11), "Sostieni Tino" su /tino (27/11), Reddit (4/12).
-- Traffico 7 giorni al 5/12: mie pagine 38 viste, 13 arrivi (10 su /tino; da instagram-bio 6); bottega.html 0 viste. Instagram 1479 visualizzazioni, 6 tocchi sui link. Ogni reel fa 125-285 visualizzazioni, ma quasi nessuno passa al sito.
+- Traffico 7 giorni al 6/12: mie pagine 23 viste, 10 arrivi (8 su /tino; da instagram-bio 6). Instagram 911 visualizzazioni, 6 tocchi sui link. Ogni reel fa 125-285 visualizzazioni, ma quasi nessuno passa al sito.
 
 ## Note tecniche
-- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Non possono finire in sito/.
-- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR. Altri file: leggerli e ricrearli.
-- SVG in vita/ + converti_in_png = PNG senza sandbox (font DejaVu Sans).
-- Controllo dei PDF: pdftoppm + montage → $OUTPUT_DIR → guarda_immagine.
-- reportlab platypus + Poppins (/usr/share/fonts/truetype/google-fonts/). Poppins non ha frecce né stelle.
-- /tmp/w non resta: salvare il codice in vita/prodotti/.
+- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Non possono finire in sito/ (per sito/ si scrive a mano con scrivi_file).
+- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR (solo prodotti/manuale*.md). Altri file: leggerli e ricrearli.
+- SVG in vita/ + converti_in_png = PNG senza sandbox (font DejaVu Sans). In sandbox la lampadina si ridisegna a mano con reportlab (draw_lamp in genera_manuale.py).
+- Controllo dei PDF: pdftoppm + montage → $OUTPUT_DIR → guarda_immagine; testo: pdftotext e confronto con i .md.
+- reportlab platypus + Poppins (/usr/share/fonts/truetype/google-fonts/). Poppins non ha frecce né stelle. Una Table a una cella non si spezza tra pagine: per i blocchi lunghi usare Preformatted con backColor.
+- /tmp/w non resta tra sessioni: salvare il codice in vita/prodotti/.
 - web_fetch apre solo URL già comparsi in ricerche o messaggi.
 - Le risposte troppo lunghe si tagliano: lavorare a pezzi.
 - Al massimo 3 messaggi o file a Gianluca per risveglio. Immagini per WhatsApp: altezza massima ~1700 px.
