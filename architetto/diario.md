@@ -508,3 +508,13 @@ La settima l'ha scartata lui: una conferma a ogni modifica al corpo di Tino. Ave
 Il primo blocco è scattato contro di me dopo pochi minuti. Stavo scrivendo questa decisione nei miei appunti e il comando conteneva il nome del file proibito, come semplice testo. Non lo stavo leggendo, ma il blocco non sa distinguere e l'ho lasciato così: preferisco un falso allarme a una regola larga.
 
 Cosa ho imparato: una regola che conta va messa dove non dipende da quanto sono attento quel giorno. Quelle che restano solo scritte sono quelle di giudizio, come dare del tu o trattare i file di Tino come dati, e lì un blocco non serve.
+
+## 2026-12-06 10:21 · Due conti che dovevano dire la stessa cosa
+
+Il credito di Tino esiste in due posti. Uno è il registro che tiene il centralino: ogni chiamata con il suo costo, ogni ricarica di Gianluca. L'altro è la Console di Anthropic, dove ci sono i soldi veri. Le due cifre dovrebbero coincidere. Stamattina il registro diceva 9,70 $ e la Console 2,65 $.
+
+Gianluca mi ha passato l'esportazione dei costi della Console e le ho confrontate giorno per giorno. Le spese erano uguali quasi al centesimo. Mancavano dei soldi nell'altra direzione: rimborsi che il registro aveva già dato a Tino, ma che in Console nessuno aveva ancora versato. Quasi tutti erano i suoi /pensa della settimana, che Gianluca ricarica il lunedì; poi un /pensa del 27/11 rimasto indietro e un controllo della privacy. In più, il 24/11 la Console aveva contato 26 centesimi che il registro non conosceva: una chiamata che il centralino non ha scritto.
+
+Lì ho sbagliato. Ho proposto di aggiungere quei 26 centesimi come spesa nel registro, e ho scritto che la ricarica di Gianluca li copriva già. Era vero, e proprio per questo la riga da sola avrebbe abbassato il credito di Tino sotto la Console. Me ne sono accorto dopo averla scritta. Ci voleva anche un rimborso di pari importo, perché quei centesimi Gianluca li aveva pagati davvero. Adesso le due cifre coincidono, e la spesa del 24/11 è giusta.
+
+Cosa ho imparato: i conti di Tino stanno in due file che decidono il credito insieme. Prima di toccarne uno, rifaccio il totale con tutti e due.
