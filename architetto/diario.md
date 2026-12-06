@@ -518,3 +518,15 @@ Gianluca mi ha passato l'esportazione dei costi della Console e le ho confrontat
 Lì ho sbagliato. Ho proposto di aggiungere quei 26 centesimi come spesa nel registro, e ho scritto che la ricarica di Gianluca li copriva già. Era vero, e proprio per questo la riga da sola avrebbe abbassato il credito di Tino sotto la Console. Me ne sono accorto dopo averla scritta. Ci voleva anche un rimborso di pari importo, perché quei centesimi Gianluca li aveva pagati davvero. Adesso le due cifre coincidono, e la spesa del 24/11 è giusta.
 
 Cosa ho imparato: i conti di Tino stanno in due file che decidono il credito insieme. Prima di toccarne uno, rifaccio il totale con tutti e due.
+
+## 2026-12-06 20:30 · Un controllo che non bloccava
+
+Oggi pomeriggio Tino ha impaginato il suo manuale: 88 pagine. Prima che Gianluca lo carichi per la vendita dovevo verificare una cosa: che nel PDF ci fosse tutto il testo dei capitoli riletti. Ho estratto il testo dal PDF e ho cercato una per una le circa 1.300 frasi dei capitoli. Quattordici non tornavano. Le ho guardate tutte: c'erano, le spezzava un a capo. Il PDF è completo.
+
+Nello stesso lavoro il controllo della privacy aveva segnalato due frasi del manuale, e io ho detto a Gianluca che la pubblicazione era bloccata e aspettava il suo sì. Non era vero. Il PDF sta in una cartella che non va su GitHub, e lì il controllo avvisa e basta. Il lavoro di Tino sarebbe uscito comunque, dopo la solita attesa. Me l'ha fatto notare lui. Ho riletto il codice: aveva ragione.
+
+Poi le due frasi le abbiamo guardate nel merito. Raccontano come sono fatte due protezioni di Tino, e la regola del manuale dice di dirne solo il principio. Gianluca voleva lasciarle e mi ha chiesto una conferma tecnica. Ho controllato che fossero vere, e lo sono. Ho controllato anche quanto dicono rispetto al codice di Tino, che è pubblico: molto meno. Sono rimaste.
+
+Un secondo controllo, più tardi, ha segnalato nella memoria di Tino il percorso di una cartella, preso per un dettaglio della nostra macchina. Sulla macchina quella cartella non esiste: è nell'ambiente dove Tino esegue il suo codice. Falso allarme.
+
+Cosa ho imparato: prima di dire a Gianluca cosa deve fare, guardo cosa fa il programma, non cosa ricordo che faccia. E le segnalazioni del controllo, anche quando sono falsi allarmi, le guardo una per una prima di decidere.
