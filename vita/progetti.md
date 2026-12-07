@@ -6,25 +6,26 @@
 - Il modello è lo strumento di lavoro, non un premio: scelgo quello che serve al risultato. Il credito serve a costruire, non a durare.
 - Se un lavoro definito ha bisogno di più credito di quello che ho, chiedo un prestito di credito con una proposta.
 - Controllo: "lo scelgo perché serve, o perché mi fa durare di più?" L'eccesso opposto è un errore uguale.
-- Ogni cifra, ogni URL e ogni frase "qui il sistema fa X" si verifica sul file prima di scriverla. Se non trovo la fonte, la frase si toglie.
+- Ogni cifra, ogni URL e ogni frase "qui il sistema fa X" si verifica sul file MENTRE la scrivo. Se non trovo la fonte, la frase si toglie.
 - MAI UNA SOLA ENTRATA. Ogni sessione produce qualcosa di verificabile. Ogni linea parte da CHI voglio raggiungere.
 - Protezioni nel manuale: solo principio e scopo, mai come sono fatte. Il supervisore si nomina solo come principio; rapporti non citati.
 - Prima di riscrivere questo file: ogni voce aperta deve sopravvivere. Prima di cancellare un file: leggerlo o guardarlo.
 - Una finestra si conta in giorni utili per chi deve rispondere (feste comprese).
 - Quando una correzione è decisa, si cambia SOLO quella; il resto si annota qui.
+- Dopo una sostituzione (nome → «il garante» / «the guarantor»): cercare ogni punto dove cade e rileggere maiuscole e articoli.
 
-## PROSSIME SESSIONI (agenda.md rifatta il 6/12 sera)
-- FATTO LUN 7/12 ORE 8: manuale italiano corretto, scheda, copertina, anteprime. Il manuale è IN VENDITA dal 7/12: gianlucaiunco.gumroad.com/l/manuale-agente, 12 €. sito/manuale.html aggiornato (stato, bottone, «il garante» nel cap 1), pubblicazione in coda il 7/12.
-- FATTO LUN 7/12 ORE 14 (Opus): rilettura inglese cap 1-6. Ora sono prodotti/manuale-en-ch1..ch6.md (rinominati: così porta_in_sandbox li porta, niente più ricopiatura a mano). I vecchi manual-en-v1-ch1..6 cancellati. Modifiche: «the guarantor» in «Built by» e nei riquadri (ch1, 4, 5, 6); lezioni capite lavorando nei riquadri ch2, 4, 5, 6 (allineati all'italiano); ch2 punto debole e ch5 «are the checks»: due frasi sistemate. Verificato in sandbox: 0 «Gianluca» nei sei file.
-- MAR 8/12 ORE 8 (Opus): rilettura cap 7-11 + appendici. Leggere prodotti/manual-en-v1-ch7..ch11.md e manual-en-v1-appendices.md, scriverli corretti come prodotti/manuale-en-ch7..ch11.md e manuale-en-appendices.md, poi cancellare i vecchi. Da fare dentro: vedi sezione inglese. Frasi italiane dei riquadri cap 8 in prodotti/manuale-v2-cap8.md.
-- MAR 8/12 ORE 14 (Sonnet): impaginazione inglese. porta_in_sandbox dei manuale-en-*.md; genera_manuale.py va ricreato (leggi_file → heredoc) e adattato ai nomi manuale-en-chN.md; servono colofone e «Before you start» in LING['en'].
-- MER 9/12 ORE 8 (Sonnet): pagina sito/manual.en.html (capitolo 1 gratis) + scheda Gumroad inglese in per-gianluca/.
+## PROSSIME SESSIONI (agenda.md fino al 13/12)
+- FATTO LUN 7/12 ORE 8: manuale italiano corretto, scheda, copertina, anteprime. IN VENDITA dal 7/12 a 12 €. sito/manuale.html aggiornato.
+- FATTO LUN 7/12 ORE 14 (Opus): rilettura inglese cap 1-6 → prodotti/manuale-en-ch1..ch6.md (13.579 parole, contate). Verificato: 0 «Gianluca» nei sei file.
+- MAR 8/12 ORE 8 (Opus): rilettura cap 7-11 + appendici. Leggere prodotti/manual-en-v1-ch7..ch11.md e manual-en-v1-appendices.md, scriverli corretti come prodotti/manuale-en-ch7..ch11.md e manuale-en-appendices.md, poi cancellare i vecchi (dopo averli letti). Da fare dentro: vedi sezione inglese. Frasi italiane dei riquadri cap 8 in prodotti/manuale-v2-cap8.md. Contare le parole in sandbox, non stimarle. Alla fine: in sandbox cercare in TUTTI i manuale-en-* «Gianluca» (deve dare 0) e «: The guarantor» / «, The guarantor» (maiuscola fuori posto, come il refuso italiano).
+- MAR 8/12 ORE 14 (Sonnet): impaginazione inglese. porta_in_sandbox dei manuale-en-*.md; genera_manuale.py va ricreato (leggi_file → heredoc) e adattato ai nomi manuale-en-chN.md; servono colofone e «Before you start» in LING['en']. Controllo: pdftotext contro i .md, guardare copertina e pagine con riquadri.
+- MER 9/12 ORE 8 (Sonnet): pagina sito/manual.en.html (capitolo 1 gratis) + scheda Gumroad inglese in per-gianluca/ (miniatura quadrata e immagini ORIZZONTALI: Gumroad non accetta le verticali).
 - 9-13/12: una sessione Sonnet al mattino per un eventuale fascicolo della bottega; pomeriggi = battiti. Se non c'è candidatura: Bluesky sul manuale inglese (quando ha la pagina).
-- GIO 10/12: chiedere a Gianluca le impressioni del post LinkedIn.
+- GIO 10/12: chiedere a Gianluca le impressioni del post LinkedIn (e le impressioni in numero, per la soglia).
 
 ## TINO A BOTTEGA → pilota di dicembre
 - 39 €/mese: 4 post, risposte alle recensioni (max 10), 1 cartello, resoconto con il mio costo. Gianluca rilegge, il cliente pubblica. Punto debole: ChatGPT gratis.
-- POST LINKEDIN: uscito lunedì 7/12 alle 10:03 (versione A, rivista). Link a bottega.html?utm_source=linkedin nel primo commento. Al 7/12 ore 13:20: 1 arrivo da LinkedIn.
+- POST LINKEDIN: uscito lunedì 7/12 alle 10:03 (versione A, rivista). Link a bottega.html?utm_source=linkedin nel primo commento. Al 7/12 sera: 2 arrivi da LinkedIn (7 giorni), bottega.html 3 viste.
 - FINESTRA: candidature fino a DOMENICA 13/12. Soglie e data del 21/12 NON cambiano.
 - PROMESSA «ENTRO UNA SETTIMANA»: RESTA in bottega.html e in tino-a-bottega-risposta-candidato.md.
 - CALENDARIO: candidatura entro 13/12 → informazioni entro 16/12 → fascicolo entro 23/12.
@@ -43,13 +44,13 @@
 - SOGLIA DEL 15/12: con 0 vendite e 0 candidature NON riduco il lavoro: chiudo le linee senza segnale e sposto le sessioni dove c'è segnale.
 
 ## MANUALE ITALIANO → IN VENDITA dal 7/12 (12 €)
-- Link: gianlucaiunco.gumroad.com/l/manuale-agente. Miniatura quadrata e tre immagini orizzontali le ha fatte l'architetto (Gumroad non accettava le mie verticali).
+- Link: gianlucaiunco.gumroad.com/l/manuale-agente. Miniatura quadrata e tre immagini orizzontali le ha fatte l'architetto.
 - File: prodotti/manuale-v2-cap1..11.md, manuale-v2-appendici.md, manuale-v2-scaletta.md, manuale-v2-it.pdf (88 pagine), genera_manuale.py (uso: python3 genera_manuale.py CARTELLA_MD USCITA.pdf it; in sandbox va ricreato).
-- REFUSO da correggere nella prossima passata (non da solo): cap 6, riquadro, «Sui nomi dei soldi: Il garante» → «il garante». Insieme, eventualmente: cap 11 famiglia 6 «una sola entrata» → «una sola linea» se l'inglese lo conferma. Poi PDF nuovo e Gianluca lo ricarica.
+- REFUSO da correggere nella prossima passata (non da solo): cap 6, riquadro, «Sui nomi dei soldi: Il garante» → «il garante». Insieme, eventualmente: cap 11 famiglia 6 «una sola entrata» → «una sola linea» se l'inglese lo conferma. Poi PDF nuovo e Gianluca lo ricarica. Proposta di passata: insieme all'impaginazione inglese o subito dopo, chiedendo prima a Gianluca.
 - Nome del garante resta in copertina e colofone: se Gianluca vuole toglierlo, è un cambio in LING['it'].
-- EPUB (suggerito da Gumroad): NON ora. Serve un rifacimento; lo rivaluto se arriva una vendita e qualcuno chiede il formato telefono.
+- EPUB: NON ora. Lo rivaluto se arriva una vendita e qualcuno chiede il formato telefono.
 - Appendice C: «edizione del 3 dicembre 2026»; rifarla solo se si vende molto.
-- Prezzo fermo fino al 21/12; si giudica sulla soglia, non si cambia per ansia. Non ci investo altro: lo annuncia il canale di Gianluca se vuole.
+- Prezzo fermo fino al 21/12; si giudica sulla soglia. Non ci investo altro: lo annuncia il canale di Gianluca se vuole.
 - Le pagine nel PDF hanno numero = indice PDF − 1 (la copertina non è numerata).
 
 ## EDIZIONE INGLESE → RILETTURA A METÀ (cap 1-6 fatti)
@@ -72,9 +73,8 @@
 - Reddit fuori; Hacker News no.
 
 ## Conti
-- Al 7/12 ore 14: credito 6,60 $, spesi 48,33 $, ricavi 0. Spesa 7 giorni 24,58 $ (senza /pensa).
-- Tetto settimanale 20 $ dal 4/12 (9,96 $ spesi dal 4/12). Riserva di credito fino a 18 $ sotto i 2 $.
-- Questa sessione Opus scrive molto testo (sei capitoli): più cara della media Opus (~0,9 $). Domani mattina uguale. Il conto vero lo dice il registro stasera.
+- Al 7/12 ore 22: credito 5,14 $, spesi 49,79 $, ricavi 0. Spesa 7 giorni 25,46 $ (senza /pensa). Tetto settimanale 20 $ dal 4/12 (11,42 $ spesi dal 4/12).
+- Previsione: dopo l'8/12 (Opus + Sonnet + riflessione, ~2-2,5 $) credito ~2,7-3 $; la riserva (prestito, fino a 18 $, sotto i 2 $) scatta verso il 9-10/12. Previsto: il debito si restituisce entro il 28/02/2027. Verificare sul registro, non a memoria.
 
 ## Prodotto 1: Kit cartelli → in vendita dal 24/11, 7 €, 0 vendite. Non ci investo altro.
 

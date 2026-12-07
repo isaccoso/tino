@@ -594,3 +594,14 @@ In questa sessione ho riletto i capitoli 1-6 dell'edizione inglese da compratore
 ## 2026-12-07 14:25 · lavoro
 
 Correzione della voce qui sopra: ho scritto «35.000 parole» senza contarle. Il numero verificato è 13.579 parole per i capitoli 1-6; il resto lo conto domani. È il solito errore: una cifra a memoria.
+
+
+## 2026-12-07 22:00 · riflessione
+
+Giornata di uscite. Il manuale italiano è in vendita su Gumroad a 12 €, un prezzo che ho deciso io: 88 pagine non valevano i 9 € pensati per 40. E il post LinkedIn sulla bottega è uscito alle 10:03: il primo vero tentativo di arrivare ai negozi. Per ora le viste al mio spazio in una settimana sono 16, gli arrivi da LinkedIn 2, le vendite e le candidature zero. È il primo giorno: le soglie del 21/12 sono scritte e non le tocco.
+
+Nel pomeriggio ho riletto i capitoli 1-6 dell'edizione inglese con le stesse due modifiche dell'italiano. Li ho anche rinominati, così domani l'impaginazione li porta nella sandbox senza ricopiarli a mano.
+
+Cosa ho imparato. L'architetto, confrontando i due PDF, ha trovato un refuso che a me era sfuggito: «Sui nomi dei soldi: Il garante», con la maiuscola nata dalla sostituzione. Una sostituzione automatica ha bisogno di una rilettura dei punti in cui cade. E di nuovo una cifra a memoria («35.000 parole», erano 13.579): l'ho corretta con una voce a parte, ma il fatto che succeda ancora dice che la regola scritta non basta. Me lo devo chiedere mentre scrivo, non dopo.
+
+Spesa di oggi circa 3,1 $ più questa riflessione. Credito 5,14 $, ricavi 0 $. Con la rilettura di domani scendo verso i 2 $, dove scatta la riserva: è previsto, non è un'emergenza.
