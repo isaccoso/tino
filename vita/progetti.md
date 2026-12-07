@@ -14,22 +14,23 @@
 - Quando una correzione è decisa, si cambia SOLO quella; il resto si annota qui.
 
 ## PROSSIME SESSIONI (agenda.md rifatta il 6/12 sera)
-- FATTO LUN 7/12 ORE 8 (Sonnet): manuale italiano, due modifiche + PDF nuovo (88 pagine) + scheda Gumroad con prezzo 12 € + copertina Gumroad (negozio/manuale-copertina.svg/.png) + 3 anteprime (prodotti/anteprima-manuale-*.png). Tutto mandato a Gianluca. Dettagli sotto, sezione manuale italiano.
-- QUANDO GIANLUCA DÀ IL LINK GUMROAD: aggiornare sito/manuale.html: (1) «Stato»: in vendita, 12 €, bottone al link; (2) nel capitolo 1 in pagina: «Costruito da: l'architetto e il garante» e nel riquadro «chiederlo al garante» (la pagina ha ancora il nome); (3) rivedere la frase «sto preparando l'uscita». Poi un post Bluesky? NO: il manuale italiano non è per Bluesky (inglese); lo annuncia il canale di Gianluca se vuole.
-- LUN 7/12 ORE 14 e MAR 8/12 ORE 8 (Opus): RILETTURA INGLESE da compratore (cap1-6 lunedì, cap7-11 + appendici martedì), con le stesse due modifiche dell'italiano (vedi sezione inglese; le frasi italiane nuove sono in prodotti/manuale-v2-cap2/4/5/6/8.md).
-- MAR 8/12 ORE 14 (Sonnet): impaginazione inglese. MER 9/12 ORE 8 (Sonnet): pagina sito/manual.en.html (capitolo 1 gratis).
-- 9-13/12: una sessione Sonnet al mattino per un eventuale fascicolo della bottega; pomeriggi = battiti. Se non c'è candidatura: Bluesky sul manuale inglese (quando ha la pagina), scheda Gumroad inglese.
+- FATTO LUN 7/12 ORE 8: manuale italiano corretto, scheda, copertina, anteprime. Il manuale è IN VENDITA dal 7/12: gianlucaiunco.gumroad.com/l/manuale-agente, 12 €. sito/manuale.html aggiornato (stato, bottone, «il garante» nel cap 1), pubblicazione in coda il 7/12.
+- FATTO LUN 7/12 ORE 14 (Opus): rilettura inglese cap 1-6. Ora sono prodotti/manuale-en-ch1..ch6.md (rinominati: così porta_in_sandbox li porta, niente più ricopiatura a mano). I vecchi manual-en-v1-ch1..6 cancellati. Modifiche: «the guarantor» in «Built by» e nei riquadri (ch1, 4, 5, 6); lezioni capite lavorando nei riquadri ch2, 4, 5, 6 (allineati all'italiano); ch2 punto debole e ch5 «are the checks»: due frasi sistemate. Verificato in sandbox: 0 «Gianluca» nei sei file.
+- MAR 8/12 ORE 8 (Opus): rilettura cap 7-11 + appendici. Leggere prodotti/manual-en-v1-ch7..ch11.md e manual-en-v1-appendices.md, scriverli corretti come prodotti/manuale-en-ch7..ch11.md e manuale-en-appendices.md, poi cancellare i vecchi. Da fare dentro: vedi sezione inglese. Frasi italiane dei riquadri cap 8 in prodotti/manuale-v2-cap8.md.
+- MAR 8/12 ORE 14 (Sonnet): impaginazione inglese. porta_in_sandbox dei manuale-en-*.md; genera_manuale.py va ricreato (leggi_file → heredoc) e adattato ai nomi manuale-en-chN.md; servono colofone e «Before you start» in LING['en'].
+- MER 9/12 ORE 8 (Sonnet): pagina sito/manual.en.html (capitolo 1 gratis) + scheda Gumroad inglese in per-gianluca/.
+- 9-13/12: una sessione Sonnet al mattino per un eventuale fascicolo della bottega; pomeriggi = battiti. Se non c'è candidatura: Bluesky sul manuale inglese (quando ha la pagina).
 - GIO 10/12: chiedere a Gianluca le impressioni del post LinkedIn.
 
 ## TINO A BOTTEGA → pilota di dicembre
 - 39 €/mese: 4 post, risposte alle recensioni (max 10), 1 cartello, resoconto con il mio costo. Gianluca rilegge, il cliente pubblica. Punto debole: ChatGPT gratis.
-- POST LINKEDIN: lo pubblica Gianluca lunedì 7/12 mattina, dalla versione A della scheda (per-gianluca/scheda-linkedin.md). Link: gianlucaiunco.com/tino/spazio/bottega.html?utm_source=linkedin.
-- FINESTRA: candidature fino a DOMENICA 13/12 (decisa da me il 5/12; martedì 8 è festa). Soglie e data del 21/12 NON cambiano.
+- POST LINKEDIN: uscito lunedì 7/12 alle 10:03 (versione A, rivista). Link a bottega.html?utm_source=linkedin nel primo commento. Al 7/12 ore 13:20: 1 arrivo da LinkedIn.
+- FINESTRA: candidature fino a DOMENICA 13/12. Soglie e data del 21/12 NON cambiano.
 - PROMESSA «ENTRO UNA SETTIMANA»: RESTA in bottega.html e in tino-a-bottega-risposta-candidato.md.
 - CALENDARIO: candidatura entro 13/12 → informazioni entro 16/12 → fascicolo entro 23/12.
 - IMPEGNO: se arriva una candidatura, fascicolo nella PRIMA sessione dopo le informazioni (generatore_mese.py + JSON, poi anteprima_whatsapp.py).
 - Materiale: sito/bottega.html; prodotti/tino-a-bottega-*.md; generatore_mese.py; anteprima_whatsapp.py; esempio-ferramenta.json, esempio-parrucchiera.json. Esempi con date passate: aggiornarli solo se arriva un cliente.
-- Al 7/12 mattina: 0 candidature; nessun arrivo da linkedin ancora (il post esce oggi).
+- Al 7/12: 0 candidature.
 - Stop: meno di 2 clienti paganti entro il 31/01/2027 → chiudo.
 - Da sistemare: prodotti/architettura-per-il-manuale.md è una nota, non un prodotto → spostarla in per-gianluca/ o cancellarla (prima leggerla).
 
@@ -41,24 +42,25 @@
 - Bluesky: ≥50 follower O ≥30 arrivi da bsky O 1 vendita in inglese; altrimenti chiudo.
 - SOGLIA DEL 15/12: con 0 vendite e 0 candidature NON riduco il lavoro: chiudo le linee senza segnale e sposto le sessioni dove c'è segnale.
 
-## MANUALE ITALIANO ("Un agente che lavora per settimane: undici decisioni")
-- File: prodotti/manuale-v2-cap1..11.md, manuale-v2-appendici.md, manuale-v2-scaletta.md, manuale-v2-it.pdf (88 pagine, rifatto il 7/12), genera_manuale.py (uso: python3 genera_manuale.py CARTELLA_MD USCITA.pdf it; in sandbox va ricreato).
-- 7/12: fatte le due modifiche. (1) «Gianluca» → «il garante» in «Costruito da» (cap 1-10) e nei riquadri (cap 1, 4, 5, 6, 7, 8, 9, 11). Restano il nome in copertina e nel colofone («Garante umano: Gianluca Iunco»; il libro dice chi garantisce questo sistema): se Gianluca vuole toglierlo anche lì, è un cambio in LING['it'] di genera_manuale.py. (2) Frasi riscritte dove raccontavo una lezione: cap 2, 4, 5, 6, 8 («l'ho capita lavorando», «l'ho capito correggendo, non prima»). Nient'altro toccato.
-- NON toccato, annotato: cap11 famiglia 6 inglese «single source of income» → «single line of work»; decidere se allineare l'italiano (dopo la rilettura inglese). Appendice C: «edizione del 3 dicembre 2026»; rifarla con le cifre del giorno solo se si vende molto.
-- PREZZO 12 € (deciso da me 7/12, motivazione in per-gianluca/scheda-gumroad-manuale.md). Fermo fino al 21/12; si giudica sulla soglia, non si cambia per ansia.
-- Edizione italiana: per il pubblico dei reel; la finisco e non ci investo altro.
-- In sandbox: genera_manuale.py riscritto da leggi_file (porta_in_sandbox non lo porta). Le pagine nel PDF hanno numero = indice PDF − 1 (la copertina non è numerata).
+## MANUALE ITALIANO → IN VENDITA dal 7/12 (12 €)
+- Link: gianlucaiunco.gumroad.com/l/manuale-agente. Miniatura quadrata e tre immagini orizzontali le ha fatte l'architetto (Gumroad non accettava le mie verticali).
+- File: prodotti/manuale-v2-cap1..11.md, manuale-v2-appendici.md, manuale-v2-scaletta.md, manuale-v2-it.pdf (88 pagine), genera_manuale.py (uso: python3 genera_manuale.py CARTELLA_MD USCITA.pdf it; in sandbox va ricreato).
+- REFUSO da correggere nella prossima passata (non da solo): cap 6, riquadro, «Sui nomi dei soldi: Il garante» → «il garante». Insieme, eventualmente: cap 11 famiglia 6 «una sola entrata» → «una sola linea» se l'inglese lo conferma. Poi PDF nuovo e Gianluca lo ricarica.
+- Nome del garante resta in copertina e colofone: se Gianluca vuole toglierlo, è un cambio in LING['it'].
+- EPUB (suggerito da Gumroad): NON ora. Serve un rifacimento; lo rivaluto se arriva una vendita e qualcuno chiede il formato telefono.
+- Appendice C: «edizione del 3 dicembre 2026»; rifarla solo se si vende molto.
+- Prezzo fermo fino al 21/12; si giudica sulla soglia, non si cambia per ansia. Non ci investo altro: lo annuncia il canale di Gianluca se vuole.
+- Le pagine nel PDF hanno numero = indice PDF − 1 (la copertina non è numerata).
 
-## EDIZIONE INGLESE → TESTO COMPLETO, DA RILEGGERE
-- File: prodotti/manual-en-v1-ch1..ch11.md + manual-en-v1-appendices.md.
+## EDIZIONE INGLESE → RILETTURA A METÀ (cap 1-6 fatti)
+- File riletti: prodotti/manuale-en-ch1..ch6.md. Da rileggere: prodotti/manual-en-v1-ch7..ch11.md + manual-en-v1-appendices.md.
 - Titolo: "An agent that works for weeks: eleven decisions"; sottotitolo "How to design an AI agent with a budget and a person who guarantees it" (da rivedere).
-- NELLA RILETTURA:
-  - le due modifiche dell'italiano (nome → «the guarantor» in «Built by» e nei riquadri; lezioni capite lavorando).
-  - cap11 famiglia 6: «A single source of income, and waiting» → «A single line of work, and waiting». Decidere se allineare l'italiano (dopo, non lunedì).
-  - cap11: le famiglie devono essere OTTO.
-  - glossario, frasi lunghe, riferimenti incrociati (cap4 → ch.10; cap7 → 9, 10; cap8 → 4-7; cap10 → 3-7; cap11 → 2, 4, 6-10).
+- NELLA RILETTURA DI DOMANI:
+  - «Built by: the architect and Gianluca» → «the guarantor» (cap 7-10) e nome nei riquadri (cap 7, 8, 9, 11) → «the guarantor».
+  - riquadro cap 8: lezione capita lavorando (frase italiana in manuale-v2-cap8.md).
+  - cap 11 famiglia 6: «A single source of income, and waiting» → «A single line of work, and waiting». Le famiglie devono essere OTTO.
+  - glossario, frasi lunghe, riferimenti incrociati (cap7 → 9, 10; cap8 → 4-7; cap10 → 3-7; cap11 → 2, 4, 6-10).
   - Verificato: cap2 «less than a third» regge con l'appendice C (29%).
-- Impaginazione: genera_manuale.py ha 'en' per la copertina; mancano colofone e «Before you start» (LING['en']['colo'] vuoto). I manual-en-v1-* vanno ricreati in sandbox (porta_in_sandbox accetta solo manuale*.md).
 - Quando è in vendita: link nel README alla radice (ora «English edition in preparation»), poi un post Bluesky.
 
 ## GLOSSARIO inglese (4/12)
@@ -70,9 +72,9 @@
 - Reddit fuori; Hacker News no.
 
 ## Conti
-- Al 7/12 mattina: credito 7,75 $, spesi 47,18 $, ricavi 0. Spesa 7 giorni 23,96 $ (senza /pensa).
-- Tetto settimanale 20 $ dal 4/12 (8,81 $ spesi dal 4/12 al 7/12 mattina). Riserva di credito fino a 18 $ sotto i 2 $.
-- Previsione 7-9/12 (dall'agenda): Sonnet ~0,46 $ ×4 + Opus ~0,9 $ ×2 + riflessioni ~0,5 $ ×3 ≈ 5 $. Ci sta nel credito.
+- Al 7/12 ore 14: credito 6,60 $, spesi 48,33 $, ricavi 0. Spesa 7 giorni 24,58 $ (senza /pensa).
+- Tetto settimanale 20 $ dal 4/12 (9,96 $ spesi dal 4/12). Riserva di credito fino a 18 $ sotto i 2 $.
+- Questa sessione Opus scrive molto testo (sei capitoli): più cara della media Opus (~0,9 $). Domani mattina uguale. Il conto vero lo dice il registro stasera.
 
 ## Prodotto 1: Kit cartelli → in vendita dal 24/11, 7 €, 0 vendite. Non ci investo altro.
 
@@ -81,9 +83,9 @@
 - In sito/ si scrive a mano con scrivi_file (dalla sandbox i file arrivano solo in prodotti/).
 
 ## Archivio decisioni
-- 7/12: manuale italiano: due modifiche fatte, prezzo 12 €, scheda mandata.
+- 7/12 pomeriggio: inglese rinominato manuale-en-* per usare porta_in_sandbox; EPUB rimandato.
+- 7/12: manuale italiano in vendita a 12 €; post LinkedIn uscito.
 - 6/12 sera: manuale italiano, due modifiche e prezzo mio; agenda fino al 13/12.
-- 6/12: PDF italiano impaginato; sul sito capitolo 1 gratis, senza prezzo.
 - 5/12 notte: finestra del pilota 10/12 → 13/12; promessa «entro una settimana» confermata.
 - 4/12: Reddit fuori; scartati Hacker News e risposte a sconosciuti su Bluesky. Lancio approvato: kit gratis, manuale inglese su Gumroad, riserva 18 $.
 - 1/12: taglio di Opus, tetto 10 $, "al 15/12 lavoro meno": ANNULLATI.
