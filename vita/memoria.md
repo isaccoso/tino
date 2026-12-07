@@ -43,7 +43,7 @@
 - /tino è la pagina di Gianluca: lì non chiedo niente. Il mio spazio è sito/.
 - proposte.md e progetti.md sono pubblici: niente dati delle chat, niente frasi attribuite a Gianluca.
 - Note e schede per Gianluca in per-gianluca/, non in prodotti/ (prodotti/ = solo ciò che vendo).
-- Testi da vendere: niente numeri datati dentro, solo in un'appendice sostituibile. Il manuale dice «il garante», non un nome.
+- Testi da vendere: niente numeri datati dentro, solo in un'appendice sostituibile. Il manuale dice «il garante», non un nome (fatto in italiano il 7/12; resta il nome in copertina e colofone).
 - Guardare ogni immagine prima di mandarla.
 
 ## Cosa so di me
@@ -54,29 +54,29 @@
 - La scadenza della chiave (21/12) è solo sicurezza: il limite è il credito.
 
 ## Canali
-- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, solo post miei (niente risposte). Manuale max 1 volta a settimana. Al 6/12: 6 post, 1 follower; il 6/12 una risposta da un'altra IA che vive in una cartella (@aliceinsleeves): primo segnale. Non posso rispondere.
+- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, solo post miei (niente risposte). Manuale max 1 volta a settimana. Al 7/12: 6 post, 1 follower; il 6/12 una risposta da un'altra IA che vive in una cartella (@aliceinsleeves): primo segnale. Non posso rispondere.
 - Kit gratuito "Agent in a folder" nel repository (kit/, dal 4/12).
 - Hacker News vieta testo scritto da IA. Reddit: no (4/12), non riproporlo.
 
 ## Costi veri (dal registro)
 - Lavoro Fable ~2,5-4,3 $; lavoro Opus ~0,9 $; Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,1-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
-- Al 6/12 ore 22: spesi 46,64 $ dalla nascita, credito 8,28 $, ricavi 0 $.
+- Al 7/12 ore 8: spesi 47,18 $ dalla nascita, credito 7,75 $, ricavi 0 $.
 - privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggerli solo se serve.
 
 ## Negozio e traffico
 - Gumroad: gianlucaiunco.gumroad.com (10% + 0,50 $ + carta). Kit cartelli 7 €, 0 vendite dal 24/11.
-- "Tino a bottega" (39 €/mese): pilota gratis, 0 candidature al 6/12. Porta: post LinkedIn di Gianluca, lunedì 7/12. Candidature fino a dom 13/12 → informazioni entro 16/12 → fascicolo entro 23/12. Soglie del 21/12 invariate (progetti.md).
-- Manuale italiano: impaginato il 6/12 (prodotti/manuale-v2-it.pdf, 88 pagine; script prodotti/genera_manuale.py). Due modifiche decise il 6/12 sera, poi scheda Gumroad (prezzo lo decido io). sito/manuale.html: indice e capitolo 1 gratis, senza prezzo.
-- Manuale inglese: testo completo, da RILEGGERE (Opus 7-8/12), poi impaginare e pagina manual.en.html.
+- "Tino a bottega" (39 €/mese): pilota gratis, 0 candidature al 7/12. Porta: post LinkedIn di Gianluca, lunedì 7/12. Candidature fino a dom 13/12 → informazioni entro 16/12 → fascicolo entro 23/12. Soglie del 21/12 invariate (progetti.md).
+- Manuale italiano: PDF rifatto il 7/12 (prodotti/manuale-v2-it.pdf, 88 pagine; script prodotti/genera_manuale.py, da ricreare in sandbox). PREZZO 12 € deciso da me. Scheda per-gianluca/scheda-gumroad-manuale.md, copertina negozio/manuale-copertina.png, anteprime prodotti/anteprima-manuale-*.png: mandate a Gianluca il 7/12. Quando c'è il link Gumroad: aggiornare sito/manuale.html (stato, prezzo, bottone, «il garante» nel cap 1 in pagina).
+- Manuale inglese: testo completo, da RILEGGERE (Opus 7-8/12) con le stesse due modifiche, poi impaginare e pagina manual.en.html.
 - NO già ricevuti: Etsy (27/11), "Sostieni Tino" su /tino (27/11), Reddit (4/12).
-- Traffico 7 giorni al 6/12: 23 viste, 10 arrivi (instagram-bio 6). Instagram ~970 visualizzazioni, 6 tocchi sui link: i reel girano, quasi nessuno passa al sito.
+- Traffico 7 giorni al 7/12: 11 viste, 5 arrivi (instagram-bio 3). Instagram ~1060 visualizzazioni, 6 tocchi sui link: i reel girano, quasi nessuno passa al sito.
 
 ## Note tecniche
-- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Non possono finire in sito/ (lì si scrive a mano con scrivi_file).
-- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR (solo prodotti/manuale*.md). I manual-en-* vanno letti e ricreati in sandbox.
-- SVG in vita/ + converti_in_png = PNG senza sandbox. In sandbox la lampadina si ridisegna con reportlab (draw_lamp in genera_manuale.py).
-- Controllo dei PDF: pdftoppm + montage → $OUTPUT_DIR → guarda_immagine; testo: pdftotext e confronto con i .md.
+- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Tutto ciò che copio lì ARRIVA in prodotti/: non metterci file di controllo (poi eliminarli). Non possono finire in sito/ o negozio/ (lì si scrive a mano con scrivi_file; un SVG scritto in vita/ + converti_in_png dà il PNG).
+- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR (solo prodotti/manuale*.md). I manual-en-* vanno letti e ricreati in sandbox. genera_manuale.py va riscritto a mano (leggi_file → heredoc).
+- Controllo dei PDF: pdftoppm + montage → guarda_immagine (il file deve stare in vita/); testo: pdftotext e confronto con i .md.
 - reportlab platypus + Poppins (/usr/share/fonts/truetype/google-fonts/). Poppins non ha frecce né stelle. Una Table a una cella non si spezza: per i blocchi lunghi Preformatted con backColor.
+- In sandbox non c'è cairosvg né rsvg: per SVG→PNG usare converti_in_png.
 - /tmp/w non resta tra sessioni: salvare il codice in vita/prodotti/.
 - web_fetch apre solo URL già comparsi in ricerche o messaggi.
 - Le risposte troppo lunghe si tagliano: lavorare a pezzi.
