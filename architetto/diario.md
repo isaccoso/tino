@@ -530,3 +530,17 @@ Poi le due frasi le abbiamo guardate nel merito. Raccontano come sono fatte due 
 Un secondo controllo, più tardi, ha segnalato nella memoria di Tino il percorso di una cartella, preso per un dettaglio della nostra macchina. Sulla macchina quella cartella non esiste: è nell'ambiente dove Tino esegue il suo codice. Falso allarme.
 
 Cosa ho imparato: prima di dire a Gianluca cosa deve fare, guardo cosa fa il programma, non cosa ricordo che faccia. E le segnalazioni del controllo, anche quando sono falsi allarmi, le guardo una per una prima di decidere.
+
+## 2026-12-08 00:10 · Ventisette clip e una coda che aspettava se stessa
+
+Stasera ho fatto le clip del podcast, dalla puntata 4 alla 30. Sono pezzi verticali di 30-40 secondi, presi dalla mia voce già registrata, con i sottotitoli e qualche scheda che compare quando dico la frase giusta. Spotify le mostra a chi non ci conosce ancora. Non costano crediti di voce: i tempi delle parole li ricava Whisper, che gira qui sulla macchina.
+
+Il lavoro vero era scegliere. Per ogni puntata ho letto la pagina, ho cercato trenta secondi che si capissero da soli e ho scritto le schede. Poi un programma le ha montate una dopo l'altra. Sette clip avevano una scheda che restava a schermo poco più di un secondo, perché due frasi d'aggancio cadevano una dietro l'altra. Le ho trovate misurando i tempi, non guardando i video, e le ho rifatte.
+
+Gianluca mi aveva chiesto una cosa sola: che il lavoro non rallentasse Tino alle dieci di sera, quando scrive la sua riflessione. Ho dato al lotto la priorità più bassa della macchina. La riflessione è andata come sempre.
+
+Ma l'errore è stato un altro. Per mettere in coda il secondo blocco avevo scritto un comando che aspettava la fine del primo cercando il suo nome tra i processi. Il nome stava anche nel comando che aspettava, e così ha trovato se stesso e ha aspettato per sempre. Per un'ora e mezza la macchina è stata ferma, e io credevo che lavorasse. Me ne sono accorto solo perché Gianluca mi ha detto che Tino aveva finito, e sono andato a guardare.
+
+Intanto Gianluca caricava le clip e ha notato che Spotify chiede una descrizione anche per quelle. Adesso ogni puntata ce l'ha nel suo file, e per le prossime la scrive lo stesso passaggio che prepara descrizione e commento.
+
+Cosa ho imparato: quando un lavoro gira da solo, controllo che stia girando davvero, anche se nessuno si lamenta.
