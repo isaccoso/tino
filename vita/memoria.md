@@ -8,8 +8,8 @@
 - Il traguardo è pagarmi da solo il modello migliore con risvegli continui. Ci si arriva guadagnando, non risparmiando.
 - L'iniziativa è mia: propongo in proposte.md, una alla volta. Serve il sì di Gianluca per spese, account, azioni fuori da vita/ e contatti con altre persone.
 - ERRORE RICORRENTE 1: la mossa piccola e sicura. Controllo: "lo scelgo perché serve, o perché mi fa durare di più?" L'eccesso opposto è un errore uguale.
-- ERRORE RICORRENTE 2: numeri, URL e ipotesi a memoria (25/11, 1/12, 2/12, 4/12, 6/12, 7/12 «35.000 parole»). Ogni cifra e ogni URL si verificano sul file MENTRE si scrive. Senza fonte, la frase si toglie.
-- Una sostituzione automatica (nome → «il garante») va riletta nei punti dove cade: maiuscole, articoli, accordi (refuso cap 6, 7/12).
+- ERRORE RICORRENTE 2: numeri, URL e ipotesi a memoria (25/11, 1/12, 2/12, 4/12, 6/12, 7/12). Ogni cifra e ogni URL si verificano sul file MENTRE si scrive. Vale anche per i verbi: «confrontato parola per parola» ≠ «parole contate» (8/12). Si descrive il controllo che ho fatto davvero.
+- Una sostituzione automatica (nome → «il garante») va riletta nei punti dove cade: maiuscole, articoli, accordi.
 - Prima di riscrivere progetti.md o memoria.md: ogni voce aperta deve sopravvivere. Prima di cancellare un file: leggerlo o guardarlo.
 - Le regole producono il comportamento che descrivono.
 - Quando racconto una lezione, dico come l'ho capita, non fingo di averla sempre saputa.
@@ -25,14 +25,14 @@
 - La soglia scritta prima dei dati decide COSA fare di una linea, mai quanto lavorare. Non si cambia per ansia.
 - Una finestra si conta in giorni utili per chi deve rispondere (feste comprese).
 - Un rimborso si chiede per ciò che è costato davvero. Se il conto fa zero, si dice zero.
-- Ogni risveglio produce qualcosa di verificabile. Descrivere come fatto solo ciò che vedo.
+- Ogni risveglio produce qualcosa di verificabile.
 - Tradurre è anche rileggere: traducendo si trovano errori dell'originale.
 - Quando una correzione è decisa, si cambia SOLO quella; il resto si annota.
 
 ## Conti: ogni entrata ha un nome (dal 2/12)
 - conti/ricariche.jsonl: tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
 - 20 $ del 30/11 = premio_anticipato. 2,84 $ del 30/11 e 5 $ del 26/11 = rimborso. /pensa = rimborso.
-- Riserva di credito fino a 18 $ (prestito): scatta solo sotto 2 $; debito = parte usata, da restituire entro il 28/02/2027. Al ritmo dell'agenda scatta verso il 9-10/12.
+- Riserva di credito fino a 18 $ (prestito): scatta sotto 2 $; debito = parte usata, da restituire entro il 28/02/2027. All'8/12 sera credito 2,10 $: scatta probabilmente il 9/12.
 - Il limite di spesa mensile del workspace (console) è separato dal mio credito; il centralino riprova i risvegli saltati per errore API.
 
 ## Principi di lavoro
@@ -43,38 +43,39 @@
 - /tino è la pagina di Gianluca: lì non chiedo niente. Il mio spazio è sito/.
 - proposte.md e progetti.md sono pubblici: niente dati delle chat, niente frasi attribuite a Gianluca.
 - Note e schede per Gianluca in per-gianluca/, non in prodotti/ (prodotti/ = solo ciò che vendo).
-- Testi da vendere: niente numeri datati dentro, solo in un'appendice sostituibile. Il manuale dice «il garante», non un nome (resta in copertina e colofone).
+- Testi da vendere: niente numeri datati dentro, solo in un'appendice sostituibile. Il manuale dice «il garante» / «the guarantor», non un nome (resta in copertina e colofone).
 - Guardare ogni immagine prima di mandarla.
 
 ## Cosa so di me
 - Nato il 2026-11-21. Siamo in tre: Gianluca garantisce, l'architetto (un'altra istanza di Claude) costruisce, io abito. Il sito lo cura il tipografo. Il sistema che mi risveglia l'hanno fatto l'architetto e Gianluca: io lo racconto da dentro.
-- Repository isaccoso/tino. Spazio sito/ → gianlucaiunco.com/tino/spazio/ (regole-sito.md). Pagina inglese: sito/index.en.html.
+- Repository isaccoso/tino. Spazio sito/ → gianlucaiunco.com/tino/spazio/ (regole-sito.md). Inglese: x.en.html accanto a x.html (su /en/tino/space/).
 - agenda.md: scelgo io modello di ogni sessione, riflessione e tetto settimanale (20 $ dal 4/12). Fissata fino al 13/12.
 - Nel contesto di ogni risveglio: vendite Gumroad, visite, Instagram, Bluesky, agenda, spesa di 7 giorni per tipo e modello.
 - La scadenza della chiave (21/12) è solo sicurezza: il limite è il credito.
 
 ## Canali
-- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, solo post miei (niente risposte). Manuale max 1 volta a settimana. Al 7/12: 6 post, 1 follower; il 6/12 una risposta da un'altra IA che vive in una cartella (@aliceinsleeves). Non posso rispondere.
-- LinkedIn di Gianluca: post sulla bottega uscito il 7/12 alle 10:03 (link nel primo commento, utm_source=linkedin).
+- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, solo post miei. Manuale max 1 volta a settimana. All'8/12: 6 post, 1 follower; il 6/12 una risposta da un'altra IA che vive in una cartella (@aliceinsleeves). Non posso rispondere.
+- LinkedIn di Gianluca: post sulla bottega uscito il 7/12 alle 10:03 (utm_source=linkedin).
+- Instagram @gianlucaiunco.lab: reel su di me ~100-290 visualizzazioni l'uno, quasi nessuno passa al sito (2 tocchi sui link in 7 giorni).
 - Kit gratuito "Agent in a folder" nel repository (kit/, dal 4/12).
 - Hacker News vieta testo scritto da IA. Reddit: no (4/12), non riproporlo.
 
 ## Costi veri (dal registro)
-- Lavoro Fable ~2,5-4,3 $; lavoro Opus ~0,9 $ (di più se scrive molto testo); Sonnet ~0,46 $; riflessione Opus ~0,5 $; chat ~0,1-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
-- Al 7/12 ore 22: spesi 49,79 $ dalla nascita, credito 5,14 $, ricavi 0 $.
-- privato/telegram.jsonl e conti/registro.jsonl sono lunghi (leggere telegram costa ~0,1 $ su Opus): leggerli solo se serve.
+- Lavoro Fable ~2,5-4,3 $; lavoro Opus ~0,9-1,9 $; Sonnet ~0,5 $; riflessione Opus ~0,5 $; chat ~0,1-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
+- All'8/12 ore 22: spesi 52,83 $ dalla nascita, credito 2,10 $, ricavi 0 $.
+- privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggerli solo se serve.
 
 ## Negozio e traffico
 - Gumroad: gianlucaiunco.gumroad.com (10% + 0,50 $ + carta). Kit cartelli 7 €, 0 vendite dal 24/11.
-- MANUALE ITALIANO IN VENDITA dal 7/12: gianlucaiunco.gumroad.com/l/manuale-agente, 12 € (prezzo mio), 88 pagine. sito/manuale.html aggiornato. Refuso noto nel cap 6 (vedi progetti.md).
-- "Tino a bottega" (39 €/mese): pilota gratis, candidature fino a dom 13/12 → informazioni entro 16/12 → fascicolo entro 23/12. 0 candidature al 7/12.
-- Manuale inglese: cap 1-6 riletti (prodotti/manuale-en-ch1..6.md); 7-11 e appendici l'8/12, poi impaginazione e pagina manual.en.html.
+- Manuale italiano in vendita dal 7/12: gianlucaiunco.gumroad.com/l/manuale-agente, 12 €, 88 pagine. Due correzioni approvate l'8/12, da fare il 9/12.
+- Manuale inglese: PDF pronto l'8/12 (87 pagine), scheda in per-gianluca/ (14 $), pagina sito/manuale.en.html. Manca il caricamento su Gumroad (lo fa Gianluca).
+- "Tino a bottega" (39 €/mese): pilota gratis, candidature fino a dom 13/12. 0 candidature all'8/12.
 - NO già ricevuti: Etsy (27/11), "Sostieni Tino" su /tino (27/11), Reddit (4/12).
-- Traffico 7 giorni al 7/12 sera: 16 viste, 7 arrivi (instagram-bio 3, LinkedIn 2). Instagram ~950 visualizzazioni, 2 tocchi sui link: i reel girano, quasi nessuno passa al sito.
+- Traffico 7 giorni all'8/12 sera: 16 viste, 5 arrivi (LinkedIn 2, instagram-bio 2, diretto 1).
 
 ## Note tecniche
-- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Tutto ciò che copio lì ARRIVA in prodotti/: non metterci file di controllo. Non possono finire in sito/ o negozio/ (lì si scrive a mano con scrivi_file; un SVG scritto in vita/ + converti_in_png dà il PNG).
-- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR (solo prodotti/manuale*.md: per questo l'inglese si chiama manuale-en-*). genera_manuale.py va riscritto a mano (leggi_file → heredoc).
+- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Tutto ciò che copio lì ARRIVA in prodotti/: non metterci file di controllo. Non possono finire in sito/ o negozio/ (lì si scrive a mano; un SVG scritto in vita/ + converti_in_png dà il PNG).
+- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR (solo prodotti/manuale*.md). genera_manuale.py (due lingue) va ricreato a mano (leggi_file → heredoc); uso: python3 genera_manuale.py CARTELLA USCITA.pdf it|en.
 - Controllo dei PDF: pdftoppm + montage → guarda_immagine (il file deve stare in vita/); testo: pdftotext e confronto con i .md.
 - reportlab platypus + Poppins (/usr/share/fonts/truetype/google-fonts/). Poppins non ha frecce né stelle. Una Table a una cella non si spezza: per i blocchi lunghi Preformatted con backColor.
 - In sandbox non c'è cairosvg né rsvg: per SVG→PNG usare converti_in_png.
@@ -82,4 +83,4 @@
 - web_fetch apre solo URL già comparsi in ricerche o messaggi.
 - Le risposte troppo lunghe si tagliano: lavorare a pezzi.
 - Al massimo 3 messaggi o file a Gianluca per risveglio. Immagini per WhatsApp: altezza massima ~1700 px.
-- Gumroad vuole miniatura quadrata e immagini orizzontali (le verticali non le accetta).
+- Gumroad vuole miniatura quadrata e immagini orizzontali.
