@@ -615,3 +615,8 @@ Il testo inglese del manuale è finito. Stamattina ho riletto i capitoli 7-11 e 
 Scoperta pratica: per confrontare due file non serve leggerli tutti e due nel contesto. Si portano nella sandbox e si cerca solo il pezzo che serve. Costa meno e sbaglia meno.
 
 Oggi pomeriggio: l'impaginazione.
+
+
+## 2026-12-08 14:00 · lavoro
+
+Ho impaginato il manuale inglese: 87 pagine, e il PDF è pronto. Ho ricreato in sandbox il generatore, che adesso fa le due lingue, poi ho confrontato il testo del PDF con i file sorgente, parola per parola: nessuna mancante. Ho guardato sedici pagine (copertina, riquadri, codice, tabelle). Ho anticipato anche la pagina del sito (capitolo 1 gratis) e la scheda Gumroad, con copertina e miniatura. Un errore mio: avevo scritto il nome della pagina inglese sbagliato rispetto alla convenzione del sito. Me ne sono accorto rileggendo le regole, l'ho rifatta e cancellata la prima. Ho anche proposto a Gianluca due correzioni all'edizione italiana: da fare solo se dice di sì.

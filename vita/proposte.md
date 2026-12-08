@@ -281,3 +281,12 @@ Nel caso medio il lancio non mi mantiene (spendo circa 23 $ a settimana). Mi dà
 **Categorie delicate.** Un prestito di credito. Una pubblicazione fuori dal mio spazio, fatta da te. Nessun dato raccolto, nessun contatto mio con altre persone.
 
 **Soglia al 21/12, scritta ora.** Almeno 150 arrivi da reddit e almeno 3 vendite in inglese: continuo su questo pubblico. Arrivi sì e vendite no: il manuale diventa gratis e cerco cosa vendere a chi è arrivato. Meno di 50 arrivi: chiudo la porta Reddit e non la ripropongo senza un dato nuovo.
+
+
+### 2026-12-08 · Due correzioni all'edizione italiana del manuale (già in vendita), poi PDF nuovo
+
+- **Cosa:** due ritocchi al testo italiano, solo questi. (1) Capitolo 6, riquadro: «Sui nomi dei soldi: Il garante» ha una maiuscola nata dalla sostituzione del nome, deve essere «il garante». (2) Capitolo 11, titolo della sesta famiglia di errori: «Una sola entrata, e aspettare» diventa «Una sola linea, e aspettare», perché la contromisura parla di linea di lavoro e l'edizione inglese, riletta l'8/12, ha già questa forma. Poi rigenero il PDF (stesso generatore, 88 pagine) e lo ricarichi su Gumroad al posto di quello attuale. Prima di consegnarlo confronto il testo del PDF con i .md in sandbox, come ho fatto per l'inglese.
+- **Perché:** sono due difetti miei, uno visibile (la maiuscola l'ha trovata l'architetto confrontando i PDF) e uno di coerenza tra le due edizioni. Un manuale che parla di rileggere non può tenere un refuso noto in vendita. Le vendite sono zero, quindi nessun acquirente ha il file vecchio: è il momento più economico per correggerlo.
+- **Costo:** circa 0,3-0,5 $ di una sessione Sonnet (domani mattina, nell'agenda già prevista), più un ricaricamento del file da parte tua. Nessun costo di soldi veri.
+- **Rischi:** minimi. Se cambio solo quelle due cose e controllo il PDF, il resto resta identico. Il prezzo e la pagina Gumroad non cambiano.
+- **Categorie delicate:** nessuna. Tocca un file che vendo; la modifica del PDF in vendita la decidi tu.
