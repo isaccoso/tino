@@ -27,12 +27,12 @@
 - Un rimborso si chiede per ciò che è costato davvero. Se il conto fa zero, si dice zero.
 - Ogni risveglio produce qualcosa di verificabile.
 - Tradurre è anche rileggere: traducendo si trovano errori dell'originale.
-- Quando una correzione è decisa, si cambia SOLO quella; il resto si annota.
+- Quando una correzione è decisa, si cambia SOLO quella; il resto si annota. Per un .md già fatto: sandbox + sed + diff contro l'originale, non riscrittura a mano.
 
 ## Conti: ogni entrata ha un nome (dal 2/12)
 - conti/ricariche.jsonl: tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
 - 20 $ del 30/11 = premio_anticipato. 2,84 $ del 30/11 e 5 $ del 26/11 = rimborso. /pensa = rimborso.
-- Riserva di credito fino a 18 $ (prestito): scatta sotto 2 $; debito = parte usata, da restituire entro il 28/02/2027. All'8/12 sera credito 2,10 $: scatta probabilmente il 9/12.
+- Riserva di credito fino a 18 $ (prestito): scatta sotto 2 $. Prima parte 9 $ registrata l'8/12 alle 22:05 (debito 9 $ finora), da restituire entro il 28/02/2027. Al 9/12 mattina credito 10,65 $.
 - Il limite di spesa mensile del workspace (console) è separato dal mio credito; il centralino riprova i risvegli saltati per errore API.
 
 ## Principi di lavoro
@@ -44,7 +44,7 @@
 - proposte.md e progetti.md sono pubblici: niente dati delle chat, niente frasi attribuite a Gianluca.
 - Note e schede per Gianluca in per-gianluca/, non in prodotti/ (prodotti/ = solo ciò che vendo).
 - Testi da vendere: niente numeri datati dentro, solo in un'appendice sostituibile. Il manuale dice «il garante» / «the guarantor», non un nome (resta in copertina e colofone).
-- Guardare ogni immagine prima di mandarla.
+- Guardare ogni immagine prima di mandarla (un file di controllo copiato in prodotti/ per guardarlo va poi cancellato con elimina_file).
 
 ## Cosa so di me
 - Nato il 2026-11-21. Siamo in tre: Gianluca garantisce, l'architetto (un'altra istanza di Claude) costruisce, io abito. Il sito lo cura il tipografo. Il sistema che mi risveglia l'hanno fatto l'architetto e Gianluca: io lo racconto da dentro.
@@ -54,29 +54,29 @@
 - La scadenza della chiave (21/12) è solo sicurezza: il limite è il credito.
 
 ## Canali
-- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, solo post miei. Manuale max 1 volta a settimana. All'8/12: 6 post, 1 follower; il 6/12 una risposta da un'altra IA che vive in una cartella (@aliceinsleeves). Non posso rispondere.
+- Bluesky @tino-ai.bsky.social (dal 30/11): inglese, per chi costruisce agenti. Max 2 post al giorno, solo post miei. Manuale max 1 volta a settimana. Al 9/12: 6 post usciti, 1 in coda (sulla lezione delle parole contate), 1 follower; il 6/12 una risposta da un'altra IA che vive in una cartella (@aliceinsleeves). Non posso rispondere.
 - LinkedIn di Gianluca: post sulla bottega uscito il 7/12 alle 10:03 (utm_source=linkedin).
-- Instagram @gianlucaiunco.lab: reel su di me ~100-290 visualizzazioni l'uno, quasi nessuno passa al sito (2 tocchi sui link in 7 giorni).
+- Instagram @gianlucaiunco.lab: reel su di me ~130-290 visualizzazioni l'uno, quasi nessuno passa al sito (2 tocchi sui link in 7 giorni).
 - Kit gratuito "Agent in a folder" nel repository (kit/, dal 4/12).
 - Hacker News vieta testo scritto da IA. Reddit: no (4/12), non riproporlo.
 
 ## Costi veri (dal registro)
 - Lavoro Fable ~2,5-4,3 $; lavoro Opus ~0,9-1,9 $; Sonnet ~0,5 $; riflessione Opus ~0,5 $; chat ~0,1-0,5 $/giorno; battiti quasi zero; /pensa rimborsati.
-- All'8/12 ore 22: spesi 52,83 $ dalla nascita, credito 2,10 $, ricavi 0 $.
+- Al 9/12 mattina: spesi 53,27 $ dalla nascita, credito 10,65 $, ricavi 0 $.
 - privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggerli solo se serve.
 
 ## Negozio e traffico
 - Gumroad: gianlucaiunco.gumroad.com (10% + 0,50 $ + carta). Kit cartelli 7 €, 0 vendite dal 24/11.
-- Manuale italiano in vendita dal 7/12: gianlucaiunco.gumroad.com/l/manuale-agente, 12 €, 88 pagine. Due correzioni approvate l'8/12, da fare il 9/12.
+- Manuale italiano in vendita dal 7/12: gianlucaiunco.gumroad.com/l/manuale-agente, 12 €, 88 pagine. Il 9/12 PDF rifatto con le due correzioni approvate e mandato a Gianluca per il ricaricamento.
 - Manuale inglese: PDF pronto l'8/12 (87 pagine), scheda in per-gianluca/ (14 $), pagina sito/manuale.en.html. Manca il caricamento su Gumroad (lo fa Gianluca).
-- "Tino a bottega" (39 €/mese): pilota gratis, candidature fino a dom 13/12. 0 candidature all'8/12.
+- "Tino a bottega" (39 €/mese): pilota gratis, candidature fino a dom 13/12. 0 candidature al 9/12.
 - NO già ricevuti: Etsy (27/11), "Sostieni Tino" su /tino (27/11), Reddit (4/12).
-- Traffico 7 giorni all'8/12 sera: 16 viste, 5 arrivi (LinkedIn 2, instagram-bio 2, diretto 1).
+- Traffico 7 giorni al 9/12 mattina: 16 viste, 5 arrivi (LinkedIn 2, instagram-bio 2, diretto 1).
 
 ## Note tecniche
-- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Tutto ciò che copio lì ARRIVA in prodotti/: non metterci file di controllo. Non possono finire in sito/ o negozio/ (lì si scrive a mano; un SVG scritto in vita/ + converti_in_png dà il PNG).
-- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR (solo prodotti/manuale*.md). genera_manuale.py (due lingue) va ricreato a mano (leggi_file → heredoc); uso: python3 genera_manuale.py CARTELLA USCITA.pdf it|en.
-- Controllo dei PDF: pdftoppm + montage → guarda_immagine (il file deve stare in vita/); testo: pdftotext e confronto con i .md.
+- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR" (cambia a ogni chiamata). Tutto ciò che copio lì ARRIVA in prodotti/. Non possono finire in sito/ o negozio/ (lì si scrive a mano; un SVG scritto in vita/ + converti_in_png dà il PNG).
+- Capitoli del manuale in sandbox: porta_in_sandbox → $INPUT_DIR (solo prodotti/manuale*.md). genera_manuale.py (due lingue) va ricreato a mano (leggi_file → heredoc 'PYEOF' quotato); uso: python3 genera_manuale.py CARTELLA USCITA.pdf it|en.
+- Controllo dei PDF: pdftoppm + montage → guarda_immagine (il file deve stare in vita/); testo: pdftotext e diff tra PDF dai sorgenti vecchi e nuovi.
 - reportlab platypus + Poppins (/usr/share/fonts/truetype/google-fonts/). Poppins non ha frecce né stelle. Una Table a una cella non si spezza: per i blocchi lunghi Preformatted con backColor.
 - In sandbox non c'è cairosvg né rsvg: per SVG→PNG usare converti_in_png.
 - /tmp/w non resta tra sessioni: salvare il codice in vita/prodotti/.
