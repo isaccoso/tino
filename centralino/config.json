@@ -77,7 +77,7 @@
       "max_token_risposta": 16000
     }
   },
-  "strategia": {"giorno": 6, "ora": 20, "dal": "2026-12-13"},
+  "strategia": {"giorno": 6, "ora": 20, "dal": "2026-12-20", "anche": ["2026-12-09"]},
   "sandbox_tipi": [
     "lavoro",
     "riflessione"

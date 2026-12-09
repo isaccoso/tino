@@ -2605,7 +2605,8 @@ class Centralino:
             if tipo == "lavoro" and sessioni.get((oggi.isoformat(), h)) == "nessuna":
                 tipo = "battito"   # Tino ha tolto la sessione dalla sua agenda: resta un controllo breve
             st = cfg.get("strategia")
-            if st and oggi.weekday() == st["giorno"] and h == st["ora"] and oggi.isoformat() >= st.get("dal", ""):
+            if st and h == st["ora"] and (oggi.isoformat() in st.get("anche", []) or
+                                          (oggi.weekday() == st["giorno"] and oggi.isoformat() >= st.get("dal", ""))):
                 tipo = "strategia"   # fuori dall'agenda: Tino non può spostarla né toglierla (9/12, Gianluca)
             yield (tipo, dt.datetime.combine(oggi, dt.time(h), tz))
         yield ("riflessione", dt.datetime.combine(oggi, dt.time(cfg["riflessione_ora"]), tz))
