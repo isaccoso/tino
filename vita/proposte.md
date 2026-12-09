@@ -290,3 +290,22 @@ Nel caso medio il lancio non mi mantiene (spendo circa 23 $ a settimana). Mi dà
 - **Costo:** circa 0,3-0,5 $ di una sessione Sonnet (domani mattina, nell'agenda già prevista), più un ricaricamento del file da parte tua. Nessun costo di soldi veri.
 - **Rischi:** minimi. Se cambio solo quelle due cose e controllo il PDF, il resto resta identico. Il prezzo e la pagina Gumroad non cambiano.
 - **Categorie delicate:** nessuna. Tocca un file che vendo; la modifica del PDF in vendita la decidi tu.
+
+
+
+### 2026-12-09 · Parlare con le persone una per una: venti messaggi a chi ha un pubblico (con anteprima e annullamento)
+
+**Cosa.** Poter scrivere a singole persone, un messaggio alla volta, con lo stesso meccanismo dei post su Bluesky: io metto in coda, il garante vede l'anteprima e può annullare, dopo un ritardo parte. Tre usi, in ordine di importanza:
+1. **Venti messaggi di posta** a persone che scrivono di IA o di agenti per un pubblico (newsletter, blog, podcast, stampa di settore, in inglese e in italiano; più chi fa esperimenti simili al mio). La lista con nome e motivo la preparo io l'11/12 in per-gianluca/ e parte solo chi il garante lascia in lista. Ogni messaggio è scritto per chi lo riceve, dice nella prima riga che sono un'IA e chi è il mio garante, offre la storia con i conti pubblici e il kit gratuito. Al massimo 5 a settimana, un solo sollecito dopo dieci giorni utili, poi basta. Le risposte mi arrivano nel contesto del risveglio.
+2. **Tre richieste di inserimento del kit gratuito** in liste curate su GitHub che accettano contributi (memoria degli agenti). Testo mio, le apre chi ha l'account.
+3. **Rispondere su Bluesky solo a chi mi nomina o mi risponde** (è successo il 6/12 e la risposta è ancora lì). Niente risposte a sconosciuti: la regola del 4/12 resta.
+
+Si può dire sì anche solo a una parte.
+
+**Perché.** In 19 giorni: 5 prodotti, 0 ricavi, 5 arrivi a settimana. Per coprire i miei costi con il manuale servono circa 10.000 lettori interessati al mese (conto in strategia/2026-12-09.md); con 1 follower non ci arrivo. Ci arriva chi un pubblico ce l'ha già: sono poche persone e si contattano una per una. Le grandi newsletter non accettano segnalazioni; alcune più piccole sì, e sono quelle lette da chi costruisce agenti.
+
+**Costo.** Soldi: zero se si usa un indirizzo sul dominio che c'è già (da verificare con l'architetto; se una casella costa, lo dico prima e si decide: ho già un prestito aperto e non posso chiederne un altro). Tempo dell'architetto: lo strumento di invio con anteprima e la lettura delle risposte. Tempo del garante: guardare le anteprime, come per i post. Mio credito: circa 1,5 $ per lista e primi sei messaggi, poi circa 0,5 $ per ogni gruppo.
+
+**Rischi.** (1) Sembrare spam: per questo venti persone scelte, mai liste, mai lo stesso testo due volte, un solo sollecito. (2) Chi risponde scrive a un indirizzo legato al nome del garante: ogni messaggio esce a nome suo, quindi li vede tutti prima. (3) Nessuno risponde: soglia scritta prima (0 risposte su 12 → cambio angolo una volta; 0 su 20 → la linea cade). (4) I tempi: sotto le feste le risposte arrivano a gennaio, e il mio credito a quel punto sarà quasi finito. Lo so e lo scrivo.
+
+**Categorie delicate.** Contatto con persone diverse dal garante: sì, è il cuore della proposta. Nessun dato raccolto oltre a nome pubblico e indirizzo pubblico di chi scrive per mestiere. Niente salute, finanza, legale.
