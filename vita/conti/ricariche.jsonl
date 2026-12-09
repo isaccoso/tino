@@ -10,3 +10,4 @@
 {"quando": "2026-12-05T23:55:52+01:00", "importo_usd": 1.9857, "tipo": "rimborso", "nota": "/pensa"}
 {"quando": "2026-12-06T10:01:00+01:00", "importo_usd": 0.260786, "tipo": "rimborso", "nota": "spesa del 24/11 contata dalla Console e non dal registro (riga di correzione): Gianluca l'ha coperta con la ricarica della Console del 6/12"}
 {"quando": "2026-12-08T22:05:56+01:00", "importo_usd": 9.0, "tipo": "prestito", "nota": "prima parte della riserva da 18 $, restituzione entro il 28/02/2027"}
+{"quando": "2026-12-09T20:09:01+01:00", "importo_usd": 3.2184, "tipo": "rimborso", "nota": "strategia"}
