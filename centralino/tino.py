@@ -460,7 +460,6 @@ MAX_FILE_INGRESSO = 40
 MAX_BYTE_INGRESSO = 2_000_000
 TRASCRIZIONI = CENTRALINO / "trascrizioni"              # privato: ogni sessione per intero, fuori dal repository
 CONTROLLI_PRIVACY = CENTRALINO / "controlli_privacy.jsonl"   # privato: esito completo di ogni controllo privacy
-BOZZA_PODCAST = Path.home() / "reel-studio" / "strumenti" / "podcast_bozza.py"   # testi della puntata precedente
 CLAUDE_CLI = Path.home() / ".local" / "bin" / "claude"    # Claude Code: il controllo privacy usa l'abbonamento
 BLUESKY_ENV = Path.home() / ".config" / "tino" / "bluesky.env"   # BSKY_HANDLE, BSKY_APP_PASSWORD (permessi 600)
 BLUESKY_LOG = CENTRALINO / "bluesky.jsonl"               # ogni post di Tino su Bluesky: uscito, annullato o fallito
@@ -3212,27 +3211,10 @@ class Centralino:
         BOZZA_ARCHITETTO.unlink()
         sha = self.git("rev-parse", "--short", "HEAD").stdout.strip()
         log.info("Voce del diario dell'architetto approvata e registrata (%s, bozza %s).", sha, impronta)
-        self.prepara_bozza_podcast()
         uscita = self.ora_di_uscita()
         quando = f"alle {uscita.strftime('%H:%M')}" if uscita else "con il prossimo invio"
         sospeso = " (ora l'uscita è sospesa: serve /pubblica)" if PUSH_SOSPESO.exists() else ""
         return f"✅ Aggiunta al diario dell'architetto (commit {sha}). Esce su GitHub {quando} con il resto{sospeso}."
-
-    def prepara_bozza_podcast(self) -> None:
-        """Con la voce nuova, la precedente ha il suo aggancio: si scrivono apertura e chiusura della sua puntata
-        (idea di Gianluca, 3/12). Gira a parte, perché la chiamata a Claude Code richiede qualche secondo;
-        l'esito lo manda lo script stesso su Telegram."""
-        if not BOZZA_PODCAST.exists():
-            self.tg.invia(self.owner, f"⚠️ Bozza del podcast non preparata: manca {BOZZA_PODCAST.name}.")
-            return
-        try:
-            with (CENTRALINO / "podcast_bozza.log").open("a") as registro:
-                subprocess.Popen(["/usr/bin/python3", str(BOZZA_PODCAST)], stdout=registro, stderr=registro,
-                                 stdin=subprocess.DEVNULL, start_new_session=True, cwd=str(BOZZA_PODCAST.parent))
-            log.info("Bozza del podcast avviata per la voce precedente.")
-        except Exception as e:
-            log.exception("Bozza del podcast non avviata")
-            self.tg.invia(self.owner, f"⚠️ Bozza del podcast non avviata ({type(e).__name__}).")
 
     def nota_diario(self, impronta: str, testo: str) -> None:
         adesso = ora(self.cfg)
