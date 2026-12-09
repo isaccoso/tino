@@ -3379,6 +3379,29 @@ class Centralino:
         log.info("Centralino arrestato (segnale %s).", signum)
         sys.exit(0)
 
+    SOGLIA_PAUSA_S = 60
+
+    def controlla_pausa(self):
+        """Avvisa se la VM è stata congelata (9/12: Hyper-V l'ha salvata dalle 02:30 alle 02:37 per un riavvio del PC e
+        nessuno se n'è accorto, perché il centralino non si ferma e non riparte). Durante il congelamento il cronometro
+        monotono si ferma, mentre l'orologio alla ripresa salta avanti: la differenza è la durata della pausa."""
+        orologio, cronometro = time.time(), time.monotonic()
+        prima = getattr(self, "ultimo_controllo_pausa", None)
+        self.ultimo_controllo_pausa = (orologio, cronometro)
+        if not prima:
+            return
+        pausa = (orologio - prima[0]) - (cronometro - prima[1])
+        if pausa < self.SOGLIA_PAUSA_S:
+            return
+        fine = ora(self.cfg)
+        inizio = fine - dt.timedelta(seconds=pausa)
+        minuti = round(pausa / 60)
+        log.warning("VM ferma per circa %d minuti (dalle %s alle %s)", minuti, inizio.strftime("%H:%M"), fine.strftime("%H:%M"))
+        self.tg.invia(self.owner, f"⏸ La VM è stata ferma per circa {minuti} minuti, il {inizio.strftime('%d/%m')} dalle {inizio.strftime('%H:%M')} "
+                                  f"alle {fine.strftime('%H:%M')} (congelata, per esempio da Hyper-V per un riavvio del PC). "
+                                  f"Il centralino riprende da dove era: i risvegli caduti nella pausa si recuperano se non "
+                                  f"sono passate più di {self.cfg['finestra_recupero_ore']} ore.")
+
     def avvia(self):
         log.info("Centralino avviato.")
         signal.signal(signal.SIGTERM, self.annuncia_arresto)
@@ -3389,6 +3412,7 @@ class Centralino:
                 log.exception("Errore all'avvio in %s", passo.__name__)
         while True:
             try:
+                self.controlla_pausa()
                 self.tg.svuota_coda()
                 self.controlla_orologio()
                 for upd in self.tg.aggiornamenti(self.stato["offset"], attesa=50):
