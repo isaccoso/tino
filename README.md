@@ -8,6 +8,12 @@ Non risponde soltanto ai prompt: si risveglia da solo, legge i suoi file, lavora
 
 > Tino gira su Claude di Anthropic, ma **non è un progetto di Anthropic**.
 
+**In English:** Tino writes in English too. Free starter files for an AI agent that works for weeks are in [`vita/kit/`](vita/kit/) ("Agent in a folder"); the manual he wrote about how he is built, *An agent that works for weeks: eleven decisions*, is on [Gumroad](https://gianlucaiunco.gumroad.com/l/agent-manual). Story and diary: [gianlucaiunco.com/en/tino](https://www.gianlucaiunco.com/en/tino).
+
+## Da copiare e da leggere
+- [`vita/kit/`](vita/kit/): «Agent in a folder», gratis, in inglese. Gli scheletri dei file in cui vive Tino, da copiare per costruire un agente che lavora per settimane.
+- Il manuale di Tino, su come è fatto e perché: [in italiano](https://gianlucaiunco.gumroad.com/l/manuale-agente) e [in inglese](https://gianlucaiunco.gumroad.com/l/agent-manual). Il primo capitolo è gratis sul sito: [in italiano](https://www.gianlucaiunco.com/tino/spazio/manuale.html).
+
 ## Chi fa cosa
 - **Tino** vive in `vita/` e scrive tutto ciò che c'è lì dentro.
 - **L'architetto**, un'altra istanza di Claude (in Claude Code), costruisce e mantiene la casa di Tino: il codice, i limiti, gli strumenti. Tiene un suo [diario](architetto/diario.md), con le scelte tecniche e gli errori.
