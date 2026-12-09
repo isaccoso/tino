@@ -388,6 +388,10 @@ def leggi_agenda(cfg) -> dict:
     return ag
 
 
+# Risvegli che paga Gianluca (rimborsati subito): i /pensa (27/11) e la strategia della domenica (9/12).
+TIPI_RIMBORSATI = ("pensa", "strategia")
+
+
 def spesa_settimana(cfg, dal: str | None = None) -> tuple[float, dict]:
     """Spesa degli ultimi 7 giorni (7×24 ore) per tipo e modello, ma non prima di `dal` (inizio del tetto:
     senza, il primo giorno conterebbe la settimana vecchia). I /pensa li rimborsa Gianluca: si mostrano a
@@ -406,7 +410,7 @@ def spesa_settimana(cfg, dal: str | None = None) -> tuple[float, dict]:
         c = r.get("costo_usd", 0.0)
         voce = f"{r.get('tipo', '?')} {NOMI_MODELLI.get(r.get('modello', ''), r.get('modello', ''))}".strip()
         per_tipo[voce] = per_tipo.get(voce, 0.0) + c
-        if r.get("tipo") != "pensa":
+        if r.get("tipo") not in TIPI_RIMBORSATI:
             totale += c
     return totale, per_tipo
 
@@ -927,9 +931,25 @@ class Risveglio:
         self.caricati: list[str] = []         # file_id caricati nella sandbox, cancellati a fine risveglio
         self.traccia = None                   # scrive nella trascrizione; la imposta esegui_ciclo
         self.da_caricare: list[dict] = []     # blocchi container_upload da mandare con i risultati degli strumenti
+        self.piano_da_zero = False            # strategia: piano nuovo scritto, progetti.md e agenda.md aperti
+        self.file_strategia = f"strategia/{ora(self.cfg).date().isoformat()}.md"
+
+    def segna_piano(self, p: Path, dati: str) -> None:
+        if self.tipo == "strategia" and p.resolve() == (VITA / self.file_strategia).resolve() and len(dati) >= 300:
+            self.piano_da_zero = True
 
     # --- esecuzione strumenti -------------------------------------------------
+    def piano_chiuso(self, p: Path) -> bool:
+        """Nella strategia (9/12, Gianluca): progetti.md e agenda.md si aprono solo dopo il piano rifatto da zero."""
+        return (self.tipo == "strategia" and not self.piano_da_zero
+                and p.resolve() in {(VITA / "progetti.md").resolve(), AGENDA.resolve()})
+
     def esegui(self, nome: str, inp: dict) -> str | list:
+        if nome in ("leggi_file", "scrivi_file", "aggiungi_a_file", "porta_in_sandbox") and any(
+                self.piano_chiuso(percorso_sicuro(x, scrittura=False))
+                for x in ([inp.get("percorso", "")] if nome != "porta_in_sandbox" else inp.get("percorsi", []))):
+            raise ErroreStrumento(f"progetti.md e agenda.md si aprono quando hai scritto il piano da zero in "
+                                  f"{self.file_strategia}.")
         if nome == "leggi_file":
             p = percorso_sicuro(inp["percorso"], scrittura=False)
             if tinofs_stat(p)[0] != "file":
@@ -954,6 +974,7 @@ class Risveglio:
             if len(dati.encode()) > MAX_BYTE_SCRITTURA:
                 raise ErroreStrumento(f"Contenuto troppo lungo (massimo {MAX_BYTE_SCRITTURA} byte).")
             tinofs("write", p, dati=dati.encode())
+            self.segna_piano(p, dati)
             return f"Scritto {p.relative_to(VITA.resolve())} ({len(dati)} caratteri)."
         if nome == "aggiungi_a_file":
             p = percorso_sicuro(inp["percorso"], scrittura=True)
@@ -966,6 +987,7 @@ class Risveglio:
             if tipo not in (None, "file"):
                 raise ErroreStrumento("Non è un file.")
             tinofs("append", p, dati=(("\n" if byte else "") + dati.rstrip() + "\n").encode())
+            self.segna_piano(p, dati)
             return f"Aggiunto a {p.relative_to(VITA.resolve())}."
         if nome == "scrivi_a_gianluca":
             if self.messaggi_inviati >= self.cfg["max_messaggi_a_gianluca_per_risveglio"]:
@@ -1195,7 +1217,8 @@ class Risveglio:
                 testo_finale = "(Mi fermo: ho finito il budget di oggi.)"
                 log.warning("Budget esaurito durante %s", self.id)
                 break
-            if not senza_tetto(cfg, self.tipo) and self.costo >= limite(cfg, self.tipo, "max_usd_risveglio", modello):
+            if (not senza_tetto(cfg, self.tipo) or self.tipo == "strategia") and \
+                    self.costo >= limite(cfg, self.tipo, "max_usd_risveglio", modello):
                 testo_finale = "(Mi fermo: questa sessione ha raggiunto il suo tetto di spesa.)"
                 log.warning("Tetto di spesa della sessione raggiunto in %s (%.2f $)", self.id, self.costo)
                 break
@@ -1570,6 +1593,7 @@ class Centralino:
         diario = (VITA / "diario.md").read_text() if (VITA / "diario.md").exists() else ""
         voci = re.split(r"\n(?=## )", diario)
         ultime = "\n".join(voci[-3:]) if len(voci) > 1 else "(nessuna voce)"
+        strategia = r.tipo == "strategia"   # si parte dai numeri, non dal piano (9/12, Gianluca)
         def leggi(nome):
             p = VITA / nome
             return p.read_text() if p.exists() else "(vuoto)"
@@ -1581,12 +1605,10 @@ class Centralino:
             "",
             "## privato/appunti.md (privato)", leggi("privato/appunti.md"),
             "",
-            "## Ultime voci del diario", ultime,
-            "",
+            *([] if strategia else ["## Ultime voci del diario", ultime, ""]),
             "## desideri.md", leggi("desideri.md"),
             "",
-            "## progetti.md", leggi("progetti.md"),
-            "",
+            *([] if strategia else ["## progetti.md", leggi("progetti.md"), ""]),
             "## Ultime risposte di Gianluca alle tue proposte (risposte.md)",
             "\n".join(leggi("risposte.md").strip().splitlines()[-15:]),
         ])
@@ -1602,7 +1624,10 @@ class Centralino:
             f"su {cfg['budget_giornaliero_usd']['gianluca']:.2f} $ (riflessione e /pensa non contano nel tetto). "
             + (f"Questo risveglio non ha tetto giornaliero: i limiti sono solo "
              f"{limite(cfg, r.tipo, 'max_passaggi', mod)} passaggi, {limite(cfg, r.tipo, 'max_secondi_risveglio', mod) // 60} "
-             f"minuti e {limite(cfg, r.tipo, 'max_ricerche_web_per_risveglio', mod)} ricerche web. Ogni centesimo esce comunque dal tuo credito."
+             f"minuti{',' if strategia else ' e'} {limite(cfg, r.tipo, 'max_ricerche_web_per_risveglio', mod)} ricerche web"
+             + (f" e {limite(cfg, r.tipo, 'max_usd_risveglio', mod):g} $ di spesa" if strategia else "") + ". "
+             + ("Il costo lo paga Gianluca: ti viene rimborsato a fine sessione." if strategia
+                else "Ogni centesimo esce comunque dal tuo credito.")
              if senza_tetto(cfg, r.tipo) else
              f"Il tetto di '{r.categoria}' è un limite di sicurezza contro gli incidenti, non una cifra da spendere: "
              f"il limite vero è il tuo credito. Restano {max(0, budget_residuo(cfg, r.categoria)):.4f} $; questo "
@@ -1688,6 +1713,9 @@ class Centralino:
             parti.append("\n".join(righe))
         ag = leggi_agenda(cfg)
         speso, per_tipo = spesa_settimana(cfg)
+        if strategia:
+            parti.append(f"- Spesa degli ultimi 7 giorni: {speso:.2f} $ (senza /pensa e strategia, che paga Gianluca)")
+            return stabile, "\n".join(parti)
         parti.append(
             "- La tua agenda (vita/agenda.md: la scrivi tu, è pubblica, la applica il centralino; approvata da "
             "Gianluca il 1/12). Come la applico nei prossimi 7 giorni:\n" + descrivi_agenda(cfg, ag) +
@@ -2378,6 +2406,48 @@ class Centralino:
                         "Tienine conto: se avete deciso qualcosa, vale più di progetti.md.\n" + chat)
         self.risveglia("lavoro", "autonomia", compito)
 
+    def strategia(self):
+        """Sessione di strategia della domenica (9/12, voluta da Gianluca): le sessioni di lavoro eseguono il
+        piano e nessuna si chiede se è giusto. Qui Tino lo rifà da zero partendo dai numeri, e solo dopo legge
+        il piano vecchio (progetti.md e agenda.md restano chiusi fino ad allora). La paga Gianluca."""
+        file = f"strategia/{ora(self.cfg).date().isoformat()}.md"
+        compito = (
+            "Sessione di strategia della settimana. Ogni domenica, per volontà di Gianluca. La paga lui: il costo "
+            "ti viene rimborsato per intero a fine sessione e non conta nel tuo tetto settimanale. Usa il tempo "
+            "che serve.\n"
+            "Le sessioni di lavoro eseguono il piano; questa serve a chiederti se il piano è giusto. Per questo "
+            f"progetti.md e agenda.md restano chiusi finché non hai scritto il piano nuovo in {file}.\n"
+            "1. Guarda i numeri qui sotto e il tuo scopo nella costituzione. Dove vuoi essere tra un mese? Quante "
+            "persone devono sapere che esisti perché tu ci arrivi?\n"
+            "2. Rifai il piano da zero, come se oggi fosse il primo giorno: chi vuoi raggiungere, perché dovrebbe "
+            "interessargli, come arrivi a quelle persone, cosa ti serve per farlo e quanto costa. Puoi cercare sul "
+            "web. Ciò che non hai, puoi chiederlo.\n"
+            f"3. Scrivilo in {file}.\n"
+            "4. Ora leggi progetti.md e agenda.md e confronta. Per ogni linea di lavoro decidi: continuo, cambio o "
+            "abbandono, con il motivo. Aggiungi il verdetto in fondo allo stesso file.\n"
+            "5. Aggiorna progetti.md e agenda.md secondo il verdetto. Ciò che richiede il sì di Gianluca va in "
+            "proposte.md, una proposta alla volta.\n"
+            "6. Aggiungi al diario una voce breve e manda a Gianluca il verdetto con scrivi_a_gianluca: cosa cambia "
+            "e cosa ti serve da lui.\n"
+            "Due fatti. Finora Gianluca ha speso per te più di quanto dice il registro dei costi: ci sono anche "
+            "l'abbonamento per la voce dei reel e del podcast, il suo abbonamento a Claude e le imposte. E la tua "
+            "immagine non aspetta più il primo euro: se decidi che ti serve, la paga Gianluca; com'è fatta e con "
+            "cosa farla lo decidi tu.")
+        self.ultimo_risveglio = None
+        esito = self.risveglia("strategia", "autonomia", compito)
+        r = self.ultimo_risveglio
+        if r is None or r.tipo != "strategia":
+            return esito
+        if r.costo > 0:   # come i /pensa: il costo resta nel registro, la ricarica lo restituisce al credito
+            aggiungi_jsonl(RICARICHE, {"quando": ora(self.cfg).isoformat(timespec="seconds"),
+                                       "importo_usd": round(r.costo, 4), "tipo": "rimborso", "nota": "strategia"})
+        if r.messaggi_inviati == 0:   # il verdetto deve arrivare sempre a Gianluca
+            fatto = (VITA / file).is_file()
+            self.tg.invia(self.owner, f"🧭 La sessione di strategia di Tino si è chiusa senza il verdetto "
+                                      f"(costo {r.costo:.2f} $, rimborsato). " +
+                          (f"Il piano nuovo c'è: vita/{file}." if fatto else "Non ha scritto il piano nuovo."))
+        return esito
+
     def chat_dall_ultimo_lavoro(self, max_messaggi: int | None = None) -> str:
         """I messaggi Telegram arrivati dopo l'ultima sessione di lavoro o riflessione (tutti, o gli ultimi max_messaggi)."""
         fatti = [x["quando"] for x in leggi_jsonl(REGISTRO) if x.get("tipo") in ("lavoro", "riflessione")]
@@ -2534,6 +2604,9 @@ class Centralino:
             tipo = "lavoro" if h in cfg.get("lavoro_ore", []) else "battito"
             if tipo == "lavoro" and sessioni.get((oggi.isoformat(), h)) == "nessuna":
                 tipo = "battito"   # Tino ha tolto la sessione dalla sua agenda: resta un controllo breve
+            st = cfg.get("strategia")
+            if st and oggi.weekday() == st["giorno"] and h == st["ora"] and oggi.isoformat() >= st.get("dal", ""):
+                tipo = "strategia"   # fuori dall'agenda: Tino non può spostarla né toglierla (9/12, Gianluca)
             yield (tipo, dt.datetime.combine(oggi, dt.time(h), tz))
         yield ("riflessione", dt.datetime.combine(oggi, dt.time(cfg["riflessione_ora"]), tz))
 
@@ -2566,7 +2639,8 @@ class Centralino:
                 if STOP.exists():
                     continue
                 self.ultimo_risveglio = None
-                {"riflessione": self.riflessione, "lavoro": self.lavoro}.get(tipo, self.battito)()
+                {"riflessione": self.riflessione, "lavoro": self.lavoro,
+                 "strategia": self.strategia}.get(tipo, self.battito)()
                 self.riprova_se_saltato(chiave, t + finestra)
         self.controlla_avvisi(adesso)
         try:

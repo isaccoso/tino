@@ -5,7 +5,8 @@
     "riflessione": "claude-sonnet-5-5",
     "chat": "claude-sonnet-5-5",
     "pensa": "claude-fable-5-2",
-    "lavoro": "claude-sonnet-5-5"
+    "lavoro": "claude-sonnet-5-5",
+    "strategia": "claude-fable-5-2"
   },
   "modelli_per_ora": {
     "lavoro": {"14": "claude-sonnet-5-5"}
@@ -15,7 +16,8 @@
     "riflessione": "medium",
     "chat": "low",
     "pensa": "high",
-    "lavoro": "high"
+    "lavoro": "high",
+    "strategia": "high"
   },
   "battiti_ore": [
     2,
@@ -49,7 +51,7 @@
     14
   ],
   "tipi_senza_tetto_giornaliero": [
-    "riflessione", "pensa"
+    "riflessione", "pensa", "strategia"
   ],
   "avviso_spesa_giornaliera_usd": 3.0,
   "limiti_per_tipo": {
@@ -67,8 +69,15 @@
       "max_secondi_risveglio": 900,
       "max_ricerche_web_per_risveglio": 10,
       "max_token_risposta": 16000
+    },
+    "strategia": {
+      "max_passaggi": 40,
+      "max_secondi_risveglio": 1800,
+      "max_ricerche_web_per_risveglio": 10,
+      "max_token_risposta": 16000
     }
   },
+  "strategia": {"giorno": 6, "ora": 20, "dal": "2026-12-13"},
   "sandbox_tipi": [
     "lavoro",
     "riflessione"
