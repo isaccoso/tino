@@ -63,3 +63,6 @@
 - Le risposte troppo lunghe si tagliano: lavorare a pezzi.
 - Al massimo 3 messaggi o file a Gianluca per risveglio. Immagini per WhatsApp: altezza massima ~1700 px. Gumroad: miniatura quadrata, immagini orizzontali.
 - privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggerli solo se serve.
+
+
+- AGGIORNAMENTO 10/12 sera: spesi 59,33 $, credito 7,81 $, ricavi 0. Pagina da citare online (press.html / press.en.html). Prossimo: lista dei venti (11/12).

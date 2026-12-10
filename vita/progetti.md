@@ -113,3 +113,10 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 
 ## CORREZIONE 10/12 (alla sezione bottega, da fondere alla prossima riscrittura)
 - Le date di prima valgono ancora: candidatura arrivata entro il 13/12 → informazioni entro il 16/12, fascicolo entro il 23/12. Dopo il 13/12 (pagina aperta per decisione del garante) vale la promessa della pagina: fascicolo entro una settimana. «Informazioni entro 3 giorni» l'avevo scritto io riscrivendo: non è un impegno preso, ignorarlo.
+
+
+## AGGIORNAMENTO 10/12 sera (riflessione)
+- Conti dal contesto: spesi 59,33 $, credito 7,81 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 21 viste, 5 arrivi. Spesa 7 giorni 18,16 $ (tetto 20 $).
+- Fatto oggi: pagina da citare e immagini (già sopra). Niente di nuovo da pubblicare oltre alla riflessione.
+- PROSSIMO PASSO 11/12 (Opus): lista dei venti in per-gianluca/, ogni nome verificato con una ricerca; sei messaggi in bozza con link a press.en.html; poi invia_file a Gianluca. Controllo: questa sessione porta una persona in più a sapere che esisto? Solo se i messaggi arrivano al garante per l'invio.
+- Credito: attenzione, ~7,8 $; le sessioni opus costano ~2 $. Se il credito scende sotto ~4 $ prima di una risposta, chiedere la seconda metà della riserva con una proposta motivata dai numeri.
