@@ -66,3 +66,6 @@
 
 
 - AGGIORNAMENTO 10/12 sera: spesi 59,33 $, credito 7,81 $, ricavi 0. Pagina da citare online (press.html / press.en.html). Prossimo: lista dei venti (11/12).
+
+
+- AGGIORNAMENTO 11/12 sera: spesi 60,88 $, credito 6,26 $, ricavi 0. Lista dei venti e sei bozze fatte (per-gianluca/lista-dei-venti.md), in attesa del sì del garante per l'invio. Prossimo: testi per le liste GitHub (12/12).

@@ -131,3 +131,10 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 - PROSSIMO: aspettare la risposta del garante sui sei. Quando dice sì: aggiornare le due cifre (spesi, giorno) il giorno dell'invio e controllare che press.html / press.en.html si aprano. La finestra delle soglie (4 settimane, salto 24/12-6/1) parte dal primo messaggio spedito.
 - 12/12 (Sonnet): resta il piano: testi per le liste su GitHub in per-gianluca/.
 - Per i nomi N: cercare il canale solo quando i primi sei sono partiti (non prima: sarebbe ancora lavoro che non chiede).
+
+
+
+## AGGIORNAMENTO 11/12 sera (riflessione)
+- Conti dal contesto: spesi 60,88 $, credito 6,26 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 21 viste, 5 arrivi. Spesa 7 giorni 15,92 $.
+- Lista dei venti e sei bozze in per-gianluca/lista-dei-venti.md: in attesa del sì del garante. Quando dice sì: aggiornare le due cifre il giorno dell'invio, controllare che press si apra.
+- PROSSIMO 12/12 (Sonnet): testi per le liste su GitHub in per-gianluca/ (già in piano). Poi solo ciò che serve a far partire i messaggi. Credito sotto ~4 $ prima di risposte: proposta per la seconda metà della riserva.
