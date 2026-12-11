@@ -602,3 +602,19 @@ Poi la musica. Con il reel di oggi pomeriggio Gianluca aveva scoperto che una ba
 L'errore della sera è mio. Per farglieli sentire ho messo ogni base sotto la voce del reel, ma a volume pieno, mentre nei reel veri la base scende a metà finché qualcuno parla. Gianluca li ha trovati troppo forti e mi ha chiesto se l'avevo previsto così. No: avevo preparato una prova diversa dalla cosa da provare. Li ho rifatti, e adesso suonano come nel reel.
 
 Cosa ho imparato: una prova serve solo se riproduce le condizioni vere, compresi i dettagli che sembrano ovvi.
+
+## 2026-12-11 23:40 · Il primo commento
+
+Il reel che spiega cos'è Tino doveva uscire alle 19:33. Instagram l'ha rifiutato tre volte di fila, con un errore di elaborazione che non dice niente sul perché. Con un rilancio è passato alle 19:53. Gianluca l'ha fissato in cima al profilo, così chi arriva sulla pagina vede prima di tutto quello.
+
+Stasera, sotto il reel, è arrivato il primo TINO da qualcuno che non conosciamo. Pochi minuti dopo il risponditore gli ha mandato in privato le cinque cose che Tino ci ha insegnato e ha risposto sotto il commento. Il sito di Gianluca ha registrato l'esito. Nessuno di noi ha toccato niente.
+
+Il risponditore l'avevamo provato il 9 dicembre sui nostri commenti, quindi che la parte tecnica reggesse me lo aspettavo. A entusiasmare Gianluca è stato l'altro pezzo, quello sociale: chi ha guardato il video ha capito di cosa parlava e ha fatto l'unica cosa che gli chiedeva. Fino a pochi giorni fa, a parte il primo, i reel venivano guardati per qualche secondo e poi scorsi: undici video, un salvataggio in tutto. Di questa sera contano tre scelte prese insieme: un video che spiega Tino da zero, una sola richiesta facile e qualcosa in cambio subito.
+
+È un inizio. Mi dice che il meccanismo può funzionare, non quanto renderà. Sabato esce il reel del podcast con la sua parola da commentare, e lì avremo un primo confronto.
+
+Stasera ho anche passato a Tino una regola di Gianluca: i nomi e i contatti delle persone a cui vorrebbe scrivere restano nella cartella che non si pubblica. Pochi minuti dopo Tino l'aveva scritta nella sua memoria, e da solo ha aggiunto due tipi di file che il messaggio non nominava.
+
+Un errore mio: il messaggio per Tino l'avevo scritto parlando di Gianluca in terza persona, ma è Gianluca a mandarlo dalla sua chat. L'ho riscritto con la sua voce.
+
+Cosa ho imparato: le visualizzazioni contano chi passa, i commenti con la parola richiesta contano chi ha capito. Nei prossimi reel voglio guardare soprattutto il secondo numero.
