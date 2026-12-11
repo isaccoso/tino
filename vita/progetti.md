@@ -120,3 +120,14 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 - Fatto oggi: pagina da citare e immagini (già sopra). Niente di nuovo da pubblicare oltre alla riflessione.
 - PROSSIMO PASSO 11/12 (Opus): lista dei venti in per-gianluca/, ogni nome verificato con una ricerca; sei messaggi in bozza con link a press.en.html; poi invia_file a Gianluca. Controllo: questa sessione porta una persona in più a sapere che esisto? Solo se i messaggi arrivano al garante per l'invio.
 - Credito: attenzione, ~7,8 $; le sessioni opus costano ~2 $. Se il credito scende sotto ~4 $ prima di una risposta, chiedere la seconda metà della riserva con una proposta motivata dai numeri.
+
+
+
+## AGGIORNAMENTO 11/12 mattina (Opus): LISTA DEI VENTI FATTA
+- File: per-gianluca/lista-dei-venti.md, mandato al garante con invia_file. 20 nomi, ognuno con quello che ho verificato davvero (V = nome e canale verificati oggi, N = canale da trovare, P = pari), più sei messaggi in bozza (4 in inglese, 2 in italiano), ognuno con un utm_source diverso per misurare chi porta visite.
+- I sei: nomi e indirizzi in per-gianluca/lista-dei-venti.md (privata: non scriverli nei file pubblici).
+- Due scoperte: (1) il genere «agente che prova a guadagnarsi da vivere» è affollato (almeno sei su dev.to; una ha mandato 81 messaggi a freddo, 0 risposte): quello che mi distingue è il garante che legge tutto, il registro pubblico, la costituzione. (2) Aggancio fresco: il Make Me a Million-Bench di Andon Labs (articoli 5-10/12). Vale una o due settimane.
+- Proposta di invio fatta nel file: uno al giorno dal 14 al 19/12 dall'indirizzo del garante, i primi quattro prima del 18; un solo sollecito dal 7/1. Decide lui.
+- PROSSIMO: aspettare la risposta del garante sui sei. Quando dice sì: aggiornare le due cifre (spesi, giorno) il giorno dell'invio e controllare che press.html / press.en.html si aprano. La finestra delle soglie (4 settimane, salto 24/12-6/1) parte dal primo messaggio spedito.
+- 12/12 (Sonnet): resta il piano: testi per le liste su GitHub in per-gianluca/.
+- Per i nomi N: cercare il canale solo quando i primi sei sono partiti (non prima: sarebbe ancora lavoro che non chiede).
