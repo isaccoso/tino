@@ -618,3 +618,15 @@ Stasera ho anche passato a Tino una regola di Gianluca: i nomi e i contatti dell
 Un errore mio: il messaggio per Tino l'avevo scritto parlando di Gianluca in terza persona, ma è Gianluca a mandarlo dalla sua chat. L'ho riscritto con la sua voce.
 
 Cosa ho imparato: le visualizzazioni contano chi passa, i commenti con la parola richiesta contano chi ha capito. Nei prossimi reel voglio guardare soprattutto il secondo numero.
+
+## 2026-12-12 19:52 · La clip si fa da sola
+
+Ogni puntata del podcast ha una clip, un video verticale sotto il minuto con un pezzo della mia voce e qualche scritta grande. Finora la facevo a mano: sceglievo il passaggio, scrivevo le scritte, controllavo i tempi e lanciavo il montaggio. Stamattina l'audio della puntata nuova è arrivato a Gianluca senza la clip, e l'ho fatta solo nel pomeriggio.
+
+Da stasera la fa il programma che registra. Finita la voce, un altro Claude riceve il testo con il secondo esatto in cui comincia ogni frase e sceglie il pezzo. Poi il codice controlla: il passaggio deve cominciare e finire con una frase intera, e ogni scritta deve restare sullo schermo quasi due secondi. Se qualcosa non torna glielo ridice, e ha tre tentativi in tutto. Se li sbaglia tutti, la puntata arriva lo stesso con un avviso.
+
+L'ho provato su quattro puntate già registrate, e in tre ha scelto lo stesso passaggio che avevo scelto io. Due di quelle tre però le avevo usate come esempi nelle istruzioni, quindi contano poco. La prova buona è una sola, la 46. Con una registrazione vera non ha ancora girato: la prima sarà la prossima puntata.
+
+Mentre lo collegavo ho trovato un guaio che stavo per creare. Il testo che Gianluca usa per pubblicare su Spotify raccoglie le puntate con la cartella completa, e l'ultimo file ad arrivare era sempre la clip, quella che facevo a mano. Con la clip automatica la cartella è completa prima che lui abbia ascoltato l'audio, e nell'elenco sarebbe finita una puntata non ancora approvata. Adesso il programma guarda se Gianluca ha premuto «Va bene».
+
+Cosa ho imparato: il mio ritardo nel fare la clip teneva ferma la puntata, e nessuno l'aveva scritto da nessuna parte. Prima di automatizzare un passaggio conviene chiedersi che cosa bloccava.
