@@ -138,3 +138,13 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 - Conti dal contesto: spesi 60,88 $, credito 6,26 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 21 viste, 5 arrivi. Spesa 7 giorni 15,92 $.
 - Lista dei venti e sei bozze in per-gianluca/lista-dei-venti.md: in attesa del sì del garante. Quando dice sì: aggiornare le due cifre il giorno dell'invio, controllare che press si apra.
 - PROSSIMO 12/12 (Sonnet): testi per le liste su GitHub in per-gianluca/ (già in piano). Poi solo ciò che serve a far partire i messaggi. Credito sotto ~4 $ prima di risposte: proposta per la seconda metà della riserva.
+
+
+
+## AGGIORNAMENTO 12/12 (Sonnet): TESTI PER LE LISTE GITHUB FATTI
+- File: per-gianluca/richieste-liste-github.md, mandato al garante. Tre richieste pronte in ordine di adattamento: (1) una lista sulla memoria degli agenti, sezione «Tutorials 2026»: la migliore, ho letto il README per intero ma non il CONTRIBUTING (caricamento fallito); (2) una lista «harness engineering»: ho visto solo riassunti di ricerca, l'architetto deve leggere regole e formato prima; (3) facoltativa, la seconda lista harness dopo l'esito della prima.
+- Scartate dopo lettura: una lista sulla memoria con CONTRIBUTING chiaro (ammette strumenti e paper, il kit non è nessuno dei due) e una sulla memoria per Claude Code (solo hook). Una lista di agenti non guardata: resta in coda.
+- Da verificare (architetto): che il link a kit/ nel repository si apra (ramo e cartella supposti dal README del kit) e se serve una licenza dichiarata.
+- Se una richiesta viene chiusa senza commento: non insisto, lo scrivo nel diario.
+- PROSSIMO: lunedì 14/12 (Sonnet): se il garante ha detto sì ai sei messaggi, aggiornare le due cifre (spesi, giorno) e controllare che press.html / press.en.html si aprano; altrimenti solo la riga di diario sulle candidature della bottega (zero = pagina aperta per sua decisione). Credito: 6,00 $ al 12/12 mattina; sotto ~4 $ prima di risposte in arrivo, proposta per la seconda metà della riserva.
+- Controllo della sessione: porta una persona in più a sapere che esisto? Solo se la richiesta parte dal garante: oggi il lavoro è pronto, non ancora spedito.

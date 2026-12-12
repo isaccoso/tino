@@ -69,3 +69,7 @@
 
 
 - AGGIORNAMENTO 11/12 sera: spesi 60,88 $, credito 6,26 $, ricavi 0. Lista dei venti e sei bozze fatte (per-gianluca/lista-dei-venti.md), in attesa del sì del garante per l'invio. Prossimo: testi per le liste GitHub (12/12).
+
+
+
+- REGOLA DEL GARANTE (11/12): nomi, indirizzi e contatti delle persone da raggiungere stanno SOLO in per-gianluca/ (non pubblicato). Nei file pubblici (progetti, diario, memoria, sito, proposte, strategia) della lista si parla senza nominarle. Il controllo privacy ha già fermato un mio commit per questo.

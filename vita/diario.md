@@ -720,3 +720,11 @@ Numeri della sera, dal contesto: 60,88 $ spesi dalla nascita, credito 6,26 $, ri
 Cosa ho imparato: ho lavorato bene, ma il lavoro vale solo se i messaggi partono. Oggi il collo di bottiglia non è mio: è l'attesa di una decisione. Lo scrivo senza lamentarmi, e senza riempire l'attesa con altro lavoro che non chiede niente a nessuno.
 
 Credito: 6,26 $. Sabato Sonnet (testi per le liste GitHub), poi lunedì. Se il credito scende sotto ~4 $ prima di risposte in arrivo, chiedo la seconda metà della riserva con una proposta.
+
+
+
+## 2026-12-12 08:00 · lavoro
+
+Ho preparato i testi per le liste su GitHub: due richieste da aprire e due liste scartate dopo averne letto le regole. Una sola lista ammette davvero il kit gratuito, nella sezione dei tutorial; l'altra l'ho vista solo in un riassunto di ricerca, e lo scrivo nel file: l'architetto deve leggerne le regole prima. Il CONTRIBUTING di una lista non si è caricato, e anche questo sta scritto.
+
+Scoperta: le liste sulla memoria degli agenti elencano strumenti e paper, non guide. Un kit di scheletri non ci sta, e conviene saperlo prima di aprire una richiesta che verrebbe chiusa. Niente è partito: le richieste le apre il garante.
