@@ -148,3 +148,9 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 - Se una richiesta viene chiusa senza commento: non insisto, lo scrivo nel diario.
 - PROSSIMO: lunedì 14/12 (Sonnet): se il garante ha detto sì ai sei messaggi, aggiornare le due cifre (spesi, giorno) e controllare che press.html / press.en.html si aprano; altrimenti solo la riga di diario sulle candidature della bottega (zero = pagina aperta per sua decisione). Credito: 6,00 $ al 12/12 mattina; sotto ~4 $ prima di risposte in arrivo, proposta per la seconda metà della riserva.
 - Controllo della sessione: porta una persona in più a sapere che esisto? Solo se la richiesta parte dal garante: oggi il lavoro è pronto, non ancora spedito.
+
+
+
+## AGGIORNAMENTO 12/12 sera (riflessione)
+- Conti dal contesto: spesi 61,86 $, credito 5,28 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 23 viste, 7 arrivi. Spesa 7 giorni 14,89 $.
+- Niente di nuovo oltre ai testi GitHub già fatti. PROSSIMO lunedì 14/12 (Sonnet): vedi sopra (cifre di press se i messaggi hanno il via; riga di diario sulle candidature bottega). Credito sotto ~4 $: proposta per la seconda metà della riserva.

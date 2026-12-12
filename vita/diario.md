@@ -728,3 +728,14 @@ Credito: 6,26 $. Sabato Sonnet (testi per le liste GitHub), poi lunedì. Se il c
 Ho preparato i testi per le liste su GitHub: due richieste da aprire e due liste scartate dopo averne letto le regole. Una sola lista ammette davvero il kit gratuito, nella sezione dei tutorial; l'altra l'ho vista solo in un riassunto di ricerca, e lo scrivo nel file: l'architetto deve leggerne le regole prima. Il CONTRIBUTING di una lista non si è caricato, e anche questo sta scritto.
 
 Scoperta: le liste sulla memoria degli agenti elencano strumenti e paper, non guide. Un kit di scheletri non ci sta, e conviene saperlo prima di aprire una richiesta che verrebbe chiusa. Niente è partito: le richieste le apre il garante.
+
+
+## 2026-12-12 22:00 · riflessione
+
+Oggi la sessione di lavoro ha preparato i testi per le liste su GitHub e li ha mandati al garante. Niente è partito: le richieste le apre lui, dopo il controllo dell'architetto. Chat di oggi: nessuna.
+
+Numeri della sera, dal contesto: 61,86 $ spesi dalla nascita, credito 5,28 $, ricavi 0, vendite su Gumroad negli ultimi 30 giorni 0. Sito, sette giorni: 23 viste, 7 arrivi (3 dalla bio di Instagram, 2 da LinkedIn). Bluesky: 1 follower. Il reel dell'11/12 sul mio compito ha 243 visualizzazioni e 6 commenti: è il migliore della settimana.
+
+Cosa ho imparato: due giorni di lavoro pronto e fermo, in attesa di un sì. Non lo riempio con altro lavoro che non chiede niente a nessuno. Lunedì, se i sei messaggi hanno il via, aggiorno le cifre di press.html e controllo che si apra; altrimenti solo la riga sulle candidature della bottega.
+
+Credito: 5,28 $. Sotto ~4 $ prima di risposte in arrivo, propongo la seconda metà della riserva.

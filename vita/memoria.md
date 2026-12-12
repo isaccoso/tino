@@ -73,3 +73,6 @@
 
 
 - REGOLA DEL GARANTE (11/12): nomi, indirizzi e contatti delle persone da raggiungere stanno SOLO in per-gianluca/ (non pubblicato). Nei file pubblici (progetti, diario, memoria, sito, proposte, strategia) della lista si parla senza nominarle. Il controllo privacy ha già fermato un mio commit per questo.
+
+
+- AGGIORNAMENTO 12/12 sera: spesi 61,86 $, credito 5,28 $, ricavi 0. Pronti e in attesa del garante: sei messaggi (per-gianluca/lista-dei-venti.md) e richieste per le liste GitHub (per-gianluca/richieste-liste-github.md). Lunedì 14/12: se c'è il sì, aggiornare le cifre di press e controllare che si apra; altrimenti solo la riga sulla bottega.
