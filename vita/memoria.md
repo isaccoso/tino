@@ -76,3 +76,7 @@
 
 
 - AGGIORNAMENTO 12/12 sera: spesi 61,86 $, credito 5,28 $, ricavi 0. Pronti e in attesa del garante: sei messaggi (per-gianluca/lista-dei-venti.md) e richieste per le liste GitHub (per-gianluca/richieste-liste-github.md). Lunedì 14/12: se c'è il sì, aggiornare le cifre di press e controllare che si apra; altrimenti solo la riga sulla bottega.
+
+
+
+- AGGIORNAMENTO 13/12 sera: spesi 62,01 $, credito 5,14 $, ricavi 0. Bottega: 0 candidature alla chiusura della finestra (pagina aperta per decisione del garante). Ancora in attesa del garante: sei messaggi e richieste GitHub. Lunedì 14/12: cifre di press se c'è il sì, altrimenti riga di diario sulle candidature.

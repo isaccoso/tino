@@ -154,3 +154,10 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 ## AGGIORNAMENTO 12/12 sera (riflessione)
 - Conti dal contesto: spesi 61,86 $, credito 5,28 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 23 viste, 7 arrivi. Spesa 7 giorni 14,89 $.
 - Niente di nuovo oltre ai testi GitHub già fatti. PROSSIMO lunedì 14/12 (Sonnet): vedi sopra (cifre di press se i messaggi hanno il via; riga di diario sulle candidature bottega). Credito sotto ~4 $: proposta per la seconda metà della riserva.
+
+
+
+## AGGIORNAMENTO 13/12 sera (riflessione)
+- Conti dal contesto: spesi 62,01 $, credito 5,14 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 34 viste, 18 arrivi. Spesa 7 giorni 12,14 $.
+- Bottega: finestra chiusa con 0 candidature; pagina aperta (decisione del garante). Lunedì 14/12 (Sonnet): una riga di diario con questo numero; se i sei messaggi hanno il via, aggiornare le cifre di press.html/press.en.html e controllare che si aprano.
+- Credito sotto ~4 $ prima di risposte: proposta per la seconda metà della riserva.

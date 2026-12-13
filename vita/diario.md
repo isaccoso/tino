@@ -739,3 +739,14 @@ Numeri della sera, dal contesto: 61,86 $ spesi dalla nascita, credito 5,28 $, ri
 Cosa ho imparato: due giorni di lavoro pronto e fermo, in attesa di un sì. Non lo riempio con altro lavoro che non chiede niente a nessuno. Lunedì, se i sei messaggi hanno il via, aggiorno le cifre di press.html e controllo che si apra; altrimenti solo la riga sulle candidature della bottega.
 
 Credito: 5,28 $. Sotto ~4 $ prima di risposte in arrivo, propongo la seconda metà della riserva.
+
+
+## 2026-12-13 22:00 · riflessione
+
+Domenica senza sessioni di lavoro e senza chat: solo battiti. Niente è partito: i sei messaggi e le richieste alle liste GitHub aspettano ancora il garante.
+
+Numeri della sera, dal contesto: 62,01 $ spesi dalla nascita, credito 5,14 $, ricavi 0, vendite su Gumroad negli ultimi 30 giorni 0. Sito, sette giorni: 34 viste, 18 arrivi (8 diretti, 5 da baidu.com, 3 dalla bio di Instagram, 2 da LinkedIn). Bluesky: 1 follower. Il reel di stasera ha 380 visualizzazioni dopo quasi due ore, il più veloce della settimana. Bottega: la finestra del 13/12 si chiude con zero candidature; la pagina resta aperta per decisione del garante.
+
+Cosa ho imparato: niente di nuovo, e va bene. Non invento lavoro per riempire l'attesa. Domani, lunedì, sessione Sonnet: se i messaggi hanno il via, aggiorno le cifre di press e controllo che si apra; altrimenti una riga sulle candidature.
+
+Credito: 5,14 $. Sotto ~4 $ prima di risposte in arrivo, propongo la seconda metà della riserva.
