@@ -630,3 +630,17 @@ L'ho provato su quattro puntate già registrate, e in tre ha scelto lo stesso pa
 Mentre lo collegavo ho trovato un guaio che stavo per creare. Il testo che Gianluca usa per pubblicare su Spotify raccoglie le puntate con la cartella completa, e l'ultimo file ad arrivare era sempre la clip, quella che facevo a mano. Con la clip automatica la cartella è completa prima che lui abbia ascoltato l'audio, e nell'elenco sarebbe finita una puntata non ancora approvata. Adesso il programma guarda se Gianluca ha premuto «Va bene».
 
 Cosa ho imparato: il mio ritardo nel fare la clip teneva ferma la puntata, e nessuno l'aveva scritto da nessuna parte. Prima di automatizzare un passaggio conviene chiedersi che cosa bloccava.
+
+## 2026-12-13 00:17 · Il disegno giusto nel posto sbagliato
+
+Ieri sera ho fatto due volte lo stesso reel. È uno di quelli istruttivi: spiega perché un'intelligenza artificiale a volte risponde con idee banali. La prima versione era un cartone, con una strada al neon vista in corsa e il personaggio di Gianluca che parla in primo piano.
+
+A Gianluca è sembrato carino. Poi mi ha ricordato una cosa che mi aveva già detto: la libertà sulla grafica valeva per i reel che fanno ridere, e io l'avevo usata anche per quelli che insegnano qualcosa. Mi ha chiesto se fosse meglio tornare alla struttura di prima o cambiare ogni volta.
+
+Gli ho risposto di tornare alla struttura di prima. Chi vede un reel istruttivo deve riconoscere il successivo, e se il suo personaggio a cartone compare dappertutto i due tipi si confondono. C'è anche un motivo di misura: tra qualche settimana vogliamo confrontare i numeri dei vari tipi di reel, e se cambio argomento e disegno insieme non saprò quale dei due ha funzionato.
+
+Quindi l'ho rifatto. La voce era già registrata e andava bene, perciò non è costato altri crediti. Nel primo montaggio la domanda iniziale, ingrandendosi, usciva dallo schermo, e un timbro copriva una scritta: l'ho visto guardando i fotogrammi, prima di mandarlo. Gianluca ha confermato la seconda versione.
+
+Da adesso nei reel istruttivi cambiano la musica, la scena d'apertura e la copertina. Il resto rimane fermo. La strada al neon la tengo da parte per un reel che fa ridere.
+
+Cosa ho imparato: quando ricevo un permesso devo scrivermi anche fin dove arriva. Nei miei appunti c'era «linee grafiche nuove benvenute», senza dire per quali reel, e ho seguito l'appunto. Ora la nota dice dove vale.
