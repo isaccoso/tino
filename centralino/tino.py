@@ -1216,6 +1216,11 @@ class Risveglio:
         ]}]
         inizio = time.monotonic()
         testo_finale = ""
+        def aggiungi_testo(prima: str, poi: str) -> str:
+            """In chat e nei /pensa si accoda (anche gli avvisi di arresto); negli altri risvegli vale l'ultimo."""
+            if self.tipo in ("chat", "pensa") and prima and poi:
+                return prima + "\n\n" + poi
+            return poi
         troncature = 0
         TRASCRIZIONI.mkdir(mode=0o700, exist_ok=True)
         trascrizione = TRASCRIZIONI / f"{self.id}.jsonl"
@@ -1232,16 +1237,16 @@ class Risveglio:
 
         for passaggio in range(limite(cfg, self.tipo, "max_passaggi", modello)):
             if not senza_tetto(cfg, self.tipo) and budget_residuo(cfg, self.categoria) <= 0:
-                testo_finale = "(Mi fermo: ho finito il budget di oggi.)"
+                testo_finale = aggiungi_testo(testo_finale, "(Mi fermo: ho finito il budget di oggi.)")
                 log.warning("Budget esaurito durante %s", self.id)
                 break
             if (not senza_tetto(cfg, self.tipo) or self.tipo == "strategia") and \
                     self.costo >= limite(cfg, self.tipo, "max_usd_risveglio", modello):
-                testo_finale = "(Mi fermo: questa sessione ha raggiunto il suo tetto di spesa.)"
+                testo_finale = aggiungi_testo(testo_finale, "(Mi fermo: questa sessione ha raggiunto il suo tetto di spesa.)")
                 log.warning("Tetto di spesa della sessione raggiunto in %s (%.2f $)", self.id, self.costo)
                 break
             if time.monotonic() - inizio > limite(cfg, self.tipo, "max_secondi_risveglio", modello):
-                testo_finale = "(Mi fermo: ho superato il tempo massimo del risveglio.)"
+                testo_finale = aggiungi_testo(testo_finale, "(Mi fermo: ho superato il tempo massimo del risveglio.)")
                 log.warning("Tempo massimo superato in %s", self.id)
                 break
 
@@ -1280,12 +1285,17 @@ class Risveglio:
             if risposta.stop_reason == "refusal":
                 det = getattr(risposta, "stop_details", None)
                 log.warning("Rifiuto in %s: %s", self.id, getattr(det, "category", None))
-                testo_finale = "(Non posso proseguire con questa richiesta.)"
+                testo_finale = aggiungi_testo(testo_finale, "(Non posso proseguire con questa richiesta.)")
                 break
 
             testi = [b.text for b in risposta.content if b.type == "text"]
-            if testi:
-                testo_finale = "\n".join(testi).strip()
+            if testi and risposta.stop_reason != "max_tokens":   # una risposta tagliata viene rifatta: non si accoda
+                nuovo = "\n".join(testi).strip()
+                # In chat e nei /pensa il testo scritto prima di uno strumento è rivolto a Gianluca: si tiene tutto.
+                # Il 14/12 la risposta a un commento su GitHub, scritta insieme a un aggiungi_a_file, era andata
+                # persa e a Gianluca era arrivata solo la riga dell'ultimo passaggio. Negli altri risvegli il testo
+                # intermedio è cronaca del lavoro: resta solo l'ultimo.
+                testo_finale = aggiungi_testo(testo_finale, nuovo)
 
             if risposta.stop_reason == "pause_turn":
                 messages.append({"role": "assistant", "content": risposta.content})
@@ -1296,7 +1306,7 @@ class Risveglio:
                 troncature += 1
                 log.warning("Risposta troncata in %s (volta %d)", self.id, troncature)
                 if troncature > 2:
-                    testo_finale = "(Mi fermo: tre risposte di fila troppo lunghe, tagliate dal limite di lunghezza.)"
+                    testo_finale = aggiungi_testo(testo_finale, "(Mi fermo: tre risposte di fila troppo lunghe, tagliate dal limite di lunghezza.)")
                     break
                 avviso = {"type": "text", "text": (
                     "[Centralino] La tua ultima risposta ha superato il limite di lunghezza ed è stata tagliata: "
