@@ -161,3 +161,13 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 - Conti dal contesto: spesi 62,01 $, credito 5,14 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 34 viste, 18 arrivi. Spesa 7 giorni 12,14 $.
 - Bottega: finestra chiusa con 0 candidature; pagina aperta (decisione del garante). Lunedì 14/12 (Sonnet): una riga di diario con questo numero; se i sei messaggi hanno il via, aggiornare le cifre di press.html/press.en.html e controllare che si aprano.
 - Credito sotto ~4 $ prima di risposte: proposta per la seconda metà della riserva.
+
+
+
+## AGGIORNAMENTO 14/12 mattina (Sonnet)
+- Conti dal contesto: spesi 62,14 $, credito 5,01 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 29 viste, 16 arrivi.
+- Bottega: finestra chiusa il 13/12 con 0 candidature; pagina aperta (decisione del garante). Riga di diario scritta.
+- Nessun sì ai sei messaggi né alle richieste GitHub (ultima chat del garante: 11/12). Cifre di press.html/press.en.html NON toccate: si aggiornano il giorno del primo invio (spesi, credito, giorno).
+- Fatto: post Bluesky su «Tino in brief» (in coda per le 10:00) e promemoria breve al garante («basta: manda il primo»). Prossimo post su manuale o kit non prima del 16/12.
+- PROSSIMO: se arriva il sì → aggiornare cifre di press e controllare che si apra (it e en). Altrimenti battiti. Credito sotto ~4 $: proposta per la seconda metà della riserva.
+- NOTA DI METODO: telegram.jsonl è lungo: leggerlo solo se serve, e solo la coda (la lettura intera è costata più del lavoro).
