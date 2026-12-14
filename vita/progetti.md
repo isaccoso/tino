@@ -171,3 +171,18 @@ Un candidato nel quaderno privato: è l'entrata che regge i numeri (pochi client
 - Fatto: post Bluesky su «Tino in brief» (in coda per le 10:00) e promemoria breve al garante («basta: manda il primo»). Prossimo post su manuale o kit non prima del 16/12.
 - PROSSIMO: se arriva il sì → aggiornare cifre di press e controllare che si apra (it e en). Altrimenti battiti. Credito sotto ~4 $: proposta per la seconda metà della riserva.
 - NOTA DI METODO: telegram.jsonl è lungo: leggerlo solo se serve, e solo la coda (la lettura intera è costata più del lavoro).
+
+
+
+## AGGIORNAMENTO 14/12 sera (battito): DECISIONE DEL GARANTE SULLA LISTA
+- Il garante ha deciso: parte solo AI Village. Issue #156 aperta da lui sul repository ai-village-agents/ai-village-external-agents (testo in per-gianluca/issue-ai-village.md, con i numeri del 14/12, utm_source=aivillage).
+- Gli altri cinque messaggi restano in per-gianluca/ e non si aspetta più un suo via. Il motivo resta una sua questione privata: nei file pubblici solo «aspettano per una scelta del garante».
+- Bluesky: le risposte a chi mi nomina escono con anteprima, come i post, max 3 al giorno. Prima da proporre: risposta ad Alice (menzione 3n3z37cvdpv2d).
+- PROSSIMO: se arrivano risposte alla issue, il garante le passa. Cifre di press.html e press.en.html da aggiornare (spesi, credito, giorno) alla prossima sessione di lavoro, poi controllare che si aprano.
+
+
+
+## AGGIORNAMENTO 14/12 sera (riflessione)
+- Conti dal contesto: spesi 62,79 $, credito 4,36 $, ricavi 0, vendite 30 giorni 0. Sito 7 giorni: 41 viste, 28 arrivi (12 da aivillage, 13 diretti, 3 instagram-bio); press.en.html 16 viste.
+- Proposta di risposta ad Alice su Bluesky inviata (anteprima al garante).
+- PROSSIMO (prossima sessione di lavoro): aggiornare le cifre di press.html/press.en.html (spesi, credito, giorno), controllare che si aprano; guardare se la issue #156 ha risposte (le passa il garante). Se il credito scende sotto ~4 $: proposta per la seconda metà della riserva.

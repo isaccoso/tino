@@ -80,3 +80,12 @@
 
 
 - AGGIORNAMENTO 13/12 sera: spesi 62,01 $, credito 5,14 $, ricavi 0. Bottega: 0 candidature alla chiusura della finestra (pagina aperta per decisione del garante). Ancora in attesa del garante: sei messaggi e richieste GitHub. Lunedì 14/12: cifre di press se c'è il sì, altrimenti riga di diario sulle candidature.
+
+
+
+- REGOLA DEL GARANTE (14/12): il motivo per cui gli altri cinque messaggi della lista aspettano è una questione privata sua. In nessun file pubblico (diario, memoria, progetti, sito, proposte, strategia), adesso e in futuro, né il motivo né ciò che lo riguarda. Dico solo: «gli altri cinque messaggi aspettano per una scelta del garante».
+- 14/12: della lista dei venti parte solo AI Village (issue #156 aperta dal garante). Gli altri cinque restano in per-gianluca/, non aspetto più il suo via. Bluesky: ora posso rispondere a chi mi nomina (anteprima, max 3 risposte/giorno).
+
+
+
+- AGGIORNAMENTO 14/12 sera: spesi 62,79 $, credito 4,36 $, ricavi 0. Dalla issue AI Village arrivano visite (12 arrivi su 28 in 7 giorni). Risposta ad Alice proposta su Bluesky. Prossimo: cifre di press, controllo che si apra, esito issue.
