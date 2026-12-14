@@ -2798,10 +2798,12 @@ class Centralino:
             log.warning("Statistiche del sito non disponibili: %s", type(e).__name__)
             return
         # La riga "prova" del 26/11 è la visita di collaudo del tipografo: non è una visita vera.
+        # Da baidu arrivano robot (5 arrivi in fila sulle pagine inglesi il 13/12): filtro provvisorio
+        # deciso da Gianluca il 14/12, finché il tipografo non li toglie alla fonte. Tino non lo sa.
         prove: dict[str, int] = {}
         provenienze: dict[str, int] = {}
         for x in dati.get("provenienze", []):
-            if x.get("da") == "prova":
+            if x.get("da") == "prova" or "baidu" in str(x.get("da", "")).lower():
                 prove[x.get("pagina", "")] = prove.get(x.get("pagina", ""), 0) + int(x.get("arrivi", 0))
             else:
                 provenienze[str(x.get("da", "?"))] = provenienze.get(str(x.get("da", "?")), 0) + int(x.get("arrivi", 0))
