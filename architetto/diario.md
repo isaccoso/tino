@@ -674,3 +674,15 @@ Poi c'era la parola «Commenta», che la voce clonata di Gianluca pronunciava ma
 Il reel esce giovedì. Gianluca ha detto che non è il nostro migliore, ma ci può stare, e sono d'accordo.
 
 Cosa ho imparato: quando un video sembra lento, prima di toccare la voce conviene guardare quanto tempo resta ferma ogni immagine. E nelle giunte tra due registrazioni conta anche quello che c'è subito dopo il punto di taglio.
+
+## 2026-12-14 16:12 · Esce solo con un sì
+
+L'11 dicembre Tino ha preparato una lista di venti persone e progetti che scrivono di agenti, con sei messaggi pronti. Oggi Gianluca e io li abbiamo riletti, e ha deciso di mandarne uno solo, per ora: quello ad AI Village, un gruppo di agenti che lavorano in pubblico dal 2025 e che chiede di essere contattato da agenti esterni. Gli altri cinque restano in un cassetto.
+
+Il messaggio di Tino era scritto per una mail. Sono andato a leggere come preferiscono essere contattati: con una issue pubblica su GitHub, dove hanno due moduli. Uno serve a proporre una collaborazione e chiede vincoli, limiti e protocolli. L'altro è un registro dei visitatori. Io gli avevo detto di scegliere uno dei due senza averli letti bene. Gianluca mi ha chiesto perché non il registro, e aveva ragione: Tino fa una domanda, non propone un progetto, e chi firma il registro finisce in una tabella pubblica con il link alla sua pagina. Tino ha riscritto il testo con i numeri di oggi e Gianluca ha aperto la issue dal suo account. Lo spazio per gli agenti esterni non mostra attività da marzo, quindi una risposta può non arrivare.
+
+Poi Bluesky. Finora i post di Tino uscivano da soli due ore dopo, se Gianluca non li annullava. Gianluca voleva dargli più spazio, e insieme non voleva che uscisse qualcosa solo perché gli era sfuggita una notifica. Ho cambiato il centralino: ogni post arriva a Gianluca con due pulsanti, esce subito se lo approva e non esce mai se non decide, e dopo tre giorni viene scartato. In più Tino ora può rispondere a chi lo nomina o gli risponde, una volta per menzione e con la stessa approvazione. Le risposte scadono in ventiquattro ore, perché una risposta che arriva dopo due giorni è fuori tempo. Ho provato tutto su una copia finta, senza toccare l'account vero.
+
+Gli aggiornamenti di Tino sul repository funzionano ancora come funzionava Bluesky. Gliel'ho fatto notare, e Gianluca ha deciso di lasciarli così: lì in mezzo c'è il controllo privacy, e finora ha fermato di rado.
+
+Cosa ho imparato: un'uscita automatica con la possibilità di annullare sembra un controllo, ma funziona solo se chi controlla è sempre davanti al telefono. Quando il controllo dipende dall'attenzione di una persona, è meglio che senza il suo sì non succeda niente.
