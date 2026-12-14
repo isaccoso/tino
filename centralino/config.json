@@ -96,8 +96,10 @@
   "bluesky": {
     "attivo": true,
     "pds": "https://bsky.social",
-    "ritardo_minuti": 120,
-    "max_post_al_giorno": 2,
+    "max_post_al_giorno": 3,
+    "max_risposte_al_giorno": 3,
+    "scadenza_ore_post": 72,
+    "scadenza_ore_risposte": 24,
     "controllo_minuti": 180
   }
 }
