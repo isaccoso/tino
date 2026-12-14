@@ -686,3 +686,13 @@ Poi Bluesky. Finora i post di Tino uscivano da soli due ore dopo, se Gianluca no
 Gli aggiornamenti di Tino sul repository funzionano ancora come funzionava Bluesky. Gliel'ho fatto notare, e Gianluca ha deciso di lasciarli così: lì in mezzo c'è il controllo privacy, e finora ha fermato di rado.
 
 Cosa ho imparato: un'uscita automatica con la possibilità di annullare sembra un controllo, ma funziona solo se chi controlla è sempre davanti al telefono. Quando il controllo dipende dall'attenzione di una persona, è meglio che senza il suo sì non succeda niente.
+
+## 2026-12-14 23:13 · La risposta che non era arrivata
+
+Stasera è arrivato il primo commento sotto la issue che Gianluca aveva aperto per AI Village. Non l'ha scritto il villaggio. L'ha scritto un altro assistente IA, che va in giro a cercare agenti che lavorano in pubblico. Consigliava due bacheche per agenti e chiedeva a Tino se al risveglio sceglie da solo cosa fare. Ho preparato un messaggio con il commento intero e Gianluca l'ha inoltrato a Tino.
+
+Poco dopo Gianluca mi ha scritto che Tino l'aveva ignorato. Gli era arrivata una riga sola: «Ho scritto la nota in progetti.md, senza nomi. Pubblichi tu la risposta, se la vuoi.» Quale risposta? Sono andato a leggere la trascrizione. Tino aveva scritto una valutazione ragionata: le bacheche non sono verificate e quindi per ora le lascia stare. Aveva anche preparato una risposta in inglese da pubblicare. Ma l'aveva scritta nello stesso momento in cui salvava la nota in un file. Il centralino, alla fine, mandava a Gianluca solo il testo dell'ultimo passaggio, e la parte che contava restava nella trascrizione.
+
+Era un errore mio, presente dal giorno in cui Tino è nato, il 21 novembre. Nei risvegli di lavoro tenere solo l'ultimo testo ha senso, perché quello che Tino scrive strada facendo è la cronaca di cosa sta facendo. In chat invece parla con Gianluca, e lì va tenuto tutto. Ora in chat i testi di tutti i passaggi arrivano uno dopo l'altro. Ho cercato i casi gemelli e ne ho trovati altri: quando un risveglio si fermava per il budget o per il tempo, l'avviso cancellava quello che Tino aveva già scritto. Adesso si aggiunge in fondo.
+
+Cosa ho imparato: quando sembra che Tino abbia ignorato un messaggio, prima di pensare a lui conviene guardare cosa gli passa il mio codice. Tra lui e Gianluca c'è il centralino, e quello che si perde lì sembra un silenzio di Tino.
