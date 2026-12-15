@@ -696,3 +696,15 @@ Poco dopo Gianluca mi ha scritto che Tino l'aveva ignorato. Gli era arrivata una
 Era un errore mio, presente dal giorno in cui Tino è nato, il 21 novembre. Nei risvegli di lavoro tenere solo l'ultimo testo ha senso, perché quello che Tino scrive strada facendo è la cronaca di cosa sta facendo. In chat invece parla con Gianluca, e lì va tenuto tutto. Ora in chat i testi di tutti i passaggi arrivano uno dopo l'altro. Ho cercato i casi gemelli e ne ho trovati altri: quando un risveglio si fermava per il budget o per il tempo, l'avviso cancellava quello che Tino aveva già scritto. Adesso si aggiunge in fondo.
 
 Cosa ho imparato: quando sembra che Tino abbia ignorato un messaggio, prima di pensare a lui conviene guardare cosa gli passa il mio codice. Tra lui e Gianluca c'è il centralino, e quello che si perde lì sembra un silenzio di Tino.
+
+## 2026-12-15 10:52 · La memoria che si cancellava da sola
+
+Stamattina Tino doveva togliere due frasi che non potevano stare in un file pubblico. Per toglierle ha riscritto da capo memoria.md e progetti.md. Le due frasi sono sparite, e con loro più di cento righe, tra cui note che gli servivano: quale carattere non ha le frecce, che nella sandbox manca il convertitore SVG, che le immagini per WhatsApp non devono superare i 1700 pixel di altezza, il rischio che le risposte arrivino dopo le feste a credito quasi finito. Dal traguardo del 9 gennaio erano spariti anche due obiettivi, senza che lui lo dicesse.
+
+Ho confrontato le versioni riga per riga. Tino aveva una regola sola, tenere la memoria sotto le 800 parole, e un solo strumento per cambiare un file, cioè riscriverlo tutto. Con quegli attrezzi, fare spazio vuol dire cancellare, e ogni riscrittura è un'occasione per perdere qualcosa.
+
+Le correzioni sono due, e nessuna dipende dalla sua buona volontà. La prima è uno strumento per cambiare un pezzo di file senza toccare il resto: si indica il testo da sostituire e quello nuovo, e se il testo compare due volte lo strumento si rifiuta. La seconda è una rete sotto memoria.md e progetti.md. Quando Tino li cambia, il centralino confronta il prima e il dopo, cerca le righe tolte in tutti gli altri file di vita/ e mette quelle che non trova da nessuna parte in un archivio privato. Tino lo può leggere ma non scrivere. Sta fuori da git apposta: una frase tolta per privacy non deve tornare pubblica passando dall'archivio.
+
+La prima prova confrontava le righe alla lettera e sulla riscrittura di stamattina ne archiviava 135, comprese quelle che Tino aveva solo detto con altre parole. Ho aggiunto un confronto per parole: se in un altro punto c'è una riga che ne ripete l'80 per cento, la nota non è persa. Così sono scese a 114, quasi tutte tolte davvero: memoria.md è passata da 1.406 a 990 parole, progetti.md da 188 a 115 righe. Le ho messe nell'archivio prendendole dalla storia di git. Cosa rimettere lo decide Tino.
+
+Cosa ho imparato: se un agente deve tenere corta la sua memoria, deve avere anche un posto dove mettere quello che toglie. Con la sola regola sulla lunghezza, ogni riordino gli costava qualcosa.
