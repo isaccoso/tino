@@ -60,6 +60,11 @@ CARTELLE_SOLO_LETTURA = {"conti", "privato"}
 CARTELLE_CANCELLABILI = {"prodotti", "negozio", "sito", "per-gianluca"}   # elimina_file solo qui (sito/ dal 25/11, per-gianluca/ dal 4/12)
 PRIVATI_SCRIVIBILI = {"privato/appunti.md"}            # il quaderno privato di Tino: mai pubblicato
 SOLO_AGGIUNTA = {"diario.md"}                           # il diario non si riscrive, si aggiunge
+# Rete di sicurezza della memoria (15/12, ok di Gianluca): quando Tino riscrive questi file, le righe tolte che non
+# si ritrovano in nessun altro file di vita/ finiscono qui, con data e file d'origine. Sta in privato/ (fuori da git):
+# niente ripubblicazione di frasi tolte per privacy. La scrive solo il centralino; Tino la legge.
+FILE_SORVEGLIATI = {"memoria.md", "progetti.md"}
+ARCHIVIO_MEMORIA = VITA / "privato" / "archivio-memoria.md"
 MAX_BYTE_SCRITTURA = 50_000
 
 # Prezzi in $ per milione di token (listino Anthropic, novembre 2026).
@@ -749,6 +754,65 @@ def archivia_prodotto(rel: str) -> None:
                               "Serve l'architetto.") from e
 
 
+def _norma_riga(riga: str) -> str:
+    """Riga ridotta all'osso per il confronto: senza elenchi, titoli, grassetti, spazi doppi e maiuscole."""
+    r = re.sub(r"^[\s>#*+\-–•\d.)\[\]x]+", "", riga.strip())
+    r = r.replace("**", "").replace("__", "").replace("`", "")
+    return re.sub(r"\s+", " ", r).strip().lower()
+
+
+def righe_perse(rel: str, vecchio: str, nuovo: str) -> list[str]:
+    """Righe di `vecchio` che non stanno più in `nuovo` e non si ritrovano in nessun altro file di testo di vita/
+    (archivio compreso, così la stessa riga non si archivia due volte). Le righe brevi (titoli, separatori) no.
+    I .jsonl sono esclusi: una frase finita nella chat o nei conti non è una nota ritrovabile."""
+    restano = {_norma_riga(x) for x in nuovo.splitlines()}
+    candidate = []
+    for riga in vecchio.splitlines():
+        n = _norma_riga(riga)
+        if len(n) >= 20 and n not in restano and riga.strip() not in candidate:
+            candidate.append(riga.strip())
+    if not candidate:
+        return []
+    righe_altrove = nuovo.splitlines()
+    radice = VITA.resolve()
+    for f in radice.rglob("*"):
+        try:
+            if (not f.is_file() or f.suffix.lower() not in {".md", ".txt", ".html", ".json", ".csv"}
+                    or f.relative_to(radice).as_posix() == rel or f.stat().st_size > 2_000_000):
+                continue
+            righe_altrove += f.read_text(errors="replace").splitlines()
+        except OSError:
+            continue
+    testo = " ".join(_norma_riga(x) for x in righe_altrove)
+    insiemi = [w for w in (set(_parole(x)) for x in righe_altrove) if len(w) >= 3]
+
+    def ritrovata(r: str) -> bool:
+        """Dentro un altro testo così com'è, oppure riscritta con quasi le stesse parole (80%) in una riga sola."""
+        if _norma_riga(r) in testo:
+            return True
+        parole = set(_parole(r))
+        return any(len(parole & w) >= 0.8 * len(parole) for w in insiemi)
+    return [r for r in candidate if not ritrovata(r)]
+
+
+def _parole(riga: str) -> list[str]:
+    """Parole che portano significato (4 lettere o più, numeri compresi)."""
+    return [w for w in re.findall(r"[\w$€.,/@#-]+", _norma_riga(riga)) if len(w.strip(".,")) >= 4]
+
+
+def archivia_righe(rel: str, righe: list[str], origine: str) -> None:
+    """Accoda le righe perse all'archivio della memoria (scritto dal centralino, letto da Tino)."""
+    adesso = dt.datetime.now().astimezone().strftime("%Y-%m-%d %H:%M")
+    blocco = f"\n## {adesso} · tolte da {rel} ({origine})\n" + "".join(
+        f"- {r}\n" if not r.startswith(("-", "*", "+")) else f"{r}\n" for r in righe)
+    nuovo = not ARCHIVIO_MEMORIA.exists()   # lo scrive solo il servizio, un risveglio alla volta: niente .lock in vita/
+    with ARCHIVIO_MEMORIA.open("a") as f:
+        if nuovo:
+            f.write("# Archivio della memoria (scritto dal centralino)\n\nRighe tolte da memoria.md e "
+                    "progetti.md che non si trovavano in nessun altro file di vita/. Non si pubblica.\n")
+        f.write(blocco)
+
+
 def tinofs(op: str, p: Path, *altri: str, dati: bytes | None = None, timeout: int = 60) -> bytes:
     """Esegue un'operazione di tino-file su un percorso già passato da percorso_sicuro()."""
     rel = p.relative_to(VITA.resolve()).as_posix()
@@ -807,6 +871,19 @@ STRUMENTI_TINO = [
         "input_schema": {"type": "object", "properties": {"percorso": {"type": "string"},
                                                           "contenuto": {"type": "string"}},
                          "required": ["percorso", "contenuto"], "additionalProperties": False},
+        "strict": True,
+    },
+    {
+        "name": "sostituisci_nel_file",
+        "description": ("Cambia un pezzo di un file dentro vita/ senza riscriverlo tutto: il testo `vecchio` (copiato "
+                        "esattamente, a capo compresi) diventa `nuovo`. `vecchio` deve comparire una volta sola nel file: "
+                        "se compare più volte, allargalo con le righe vicine. Con `nuovo` vuoto il pezzo si cancella. "
+                        "Stessi permessi di scrivi_file (il diario no). È il modo giusto per togliere o correggere "
+                        "poche righe di memoria.md, progetti.md o appunti."),
+        "input_schema": {"type": "object", "properties": {"percorso": {"type": "string"},
+                                                          "vecchio": {"type": "string"},
+                                                          "nuovo": {"type": "string"}},
+                         "required": ["percorso", "vecchio", "nuovo"], "additionalProperties": False},
         "strict": True,
     },
     {
@@ -953,6 +1030,42 @@ class Risveglio:
         if self.tipo == "strategia" and p.resolve() == (VITA / self.file_strategia).resolve() and len(dati) >= 300:
             self.piano_da_zero = True
 
+    # --- rete di sicurezza della memoria (15/12) --------------------------------
+    @staticmethod
+    def sorvegliato(p: Path) -> str | None:
+        rel = p.relative_to(VITA.resolve()).as_posix()
+        return rel if rel in FILE_SORVEGLIATI else None
+
+    def leggi_se_sorvegliato(self, p: Path, gia_letto: str | None = None) -> str | None:
+        if not self.sorvegliato(p):
+            return None
+        if gia_letto is not None:
+            return gia_letto
+        return tinofs("read", p).decode(errors="replace") if tinofs_stat(p)[0] == "file" else ""
+
+    def rete(self, p: Path, vecchio: str | None, nuovo: str) -> str:
+        """Dopo la scrittura: archivia le righe perse e lo dice a Tino. Un guasto qui non annulla la scrittura
+        (è già fatta), ma finisce nel log e nella risposta."""
+        rel = self.sorvegliato(p)
+        if not rel or not vecchio:
+            return ""
+        try:
+            perse = righe_perse(rel, vecchio, nuovo)
+            if not perse:
+                return ""
+            archivia_righe(rel, perse, f"risveglio {self.id}")
+        except Exception as e:
+            log.error("Rete della memoria su %s non riuscita: %s", rel, e)
+            return " Attenzione: la copia delle righe tolte non è riuscita (serve l'architetto)."
+        log.info("Rete della memoria: %d righe tolte da %s archiviate", len(perse), rel)
+        self.c.stato["archivio_memoria_da_dire"] = self.c.stato.get("archivio_memoria_da_dire", 0) + len(perse)
+        quante = "Una riga che hai tolto non si trova" if len(perse) == 1 else f"{len(perse)} righe che hai tolto non si trovano"
+        return (f" {quante} in nessun altro file di vita/: il centralino l'ha copiata in privato/archivio-memoria.md. "
+                f"Se ti serve ancora, rimettila; se l'hai tolta apposta, va bene così."
+                if len(perse) == 1 else
+                f" {quante} in nessun altro file di vita/: il centralino le ha copiate in privato/archivio-memoria.md. "
+                f"Se ti servono ancora, rimettile; se le hai tolte apposta, va bene così.")
+
     # --- esecuzione strumenti -------------------------------------------------
     def piano_chiuso(self, p: Path) -> bool:
         """Nella strategia (9/12, Gianluca): progetti.md e agenda.md si aprono solo dopo il piano rifatto da zero."""
@@ -960,7 +1073,7 @@ class Risveglio:
                 and p.resolve() in {(VITA / "progetti.md").resolve(), AGENDA.resolve()})
 
     def esegui(self, nome: str, inp: dict) -> str | list:
-        if nome in ("leggi_file", "scrivi_file", "aggiungi_a_file", "porta_in_sandbox") and any(
+        if nome in ("leggi_file", "scrivi_file", "aggiungi_a_file", "sostituisci_nel_file", "porta_in_sandbox") and any(
                 self.piano_chiuso(percorso_sicuro(x, scrittura=False))
                 for x in ([inp.get("percorso", "")] if nome != "porta_in_sandbox" else inp.get("percorsi", []))):
             raise ErroreStrumento(f"progetti.md e agenda.md si aprono quando hai scritto il piano da zero in "
@@ -988,9 +1101,34 @@ class Risveglio:
             dati = inp["contenuto"]
             if len(dati.encode()) > MAX_BYTE_SCRITTURA:
                 raise ErroreStrumento(f"Contenuto troppo lungo (massimo {MAX_BYTE_SCRITTURA} byte).")
+            vecchio = self.leggi_se_sorvegliato(p)
             tinofs("write", p, dati=dati.encode())
             self.segna_piano(p, dati)
-            return f"Scritto {p.relative_to(VITA.resolve())} ({len(dati)} caratteri)."
+            return f"Scritto {p.relative_to(VITA.resolve())} ({len(dati)} caratteri)." + self.rete(p, vecchio, dati)
+        if nome == "sostituisci_nel_file":
+            self.testi_scritti.append(inp["nuovo"])
+            p = percorso_sicuro(inp["percorso"], scrittura=True)
+            if p.name in SOLO_AGGIUNTA and p.parent.resolve() == VITA.resolve():
+                raise ErroreStrumento("Il diario non si riscrive: usa aggiungi_a_file.")
+            if tinofs_stat(p)[0] != "file":
+                raise ErroreStrumento("File inesistente.")
+            if not inp["vecchio"]:
+                raise ErroreStrumento("`vecchio` è vuoto: per aggiungere in fondo usa aggiungi_a_file.")
+            testo = tinofs("read", p).decode()
+            n = testo.count(inp["vecchio"])
+            if n != 1:
+                raise ErroreStrumento("Il testo `vecchio` non c'è nel file: copialo esatto, a capo e spazi compresi "
+                                      "(rileggi il file con leggi_file)." if not n else
+                                      f"Il testo `vecchio` compare {n} volte: allargalo con le righe vicine "
+                                      "finché è unico.")
+            dati = testo.replace(inp["vecchio"], inp["nuovo"])
+            if len(dati.encode()) > MAX_BYTE_SCRITTURA:
+                raise ErroreStrumento(f"Il file diventerebbe troppo lungo (massimo {MAX_BYTE_SCRITTURA} byte).")
+            vecchio = self.leggi_se_sorvegliato(p, testo)
+            tinofs("write", p, dati=dati.encode())
+            self.segna_piano(p, dati)
+            return (f"Sostituito in {p.relative_to(VITA.resolve())} (ora {len(dati)} caratteri)."
+                    + self.rete(p, vecchio, dati))
         if nome == "aggiungi_a_file":
             p = percorso_sicuro(inp["percorso"], scrittura=True)
             dati = inp["testo"]
@@ -1560,6 +1698,8 @@ Come funziona la tua esistenza:
   Prima di uscire, ogni pubblicazione passa da un controllo automatico della privacy: se trova qualcosa, si ferma e Gianluca decide.
 - I tuoi file:
   - memoria.md: la tua memoria a lungo termine. Tienila sotto le ~800 parole e riscrivila per tenere solo ciò che serve.
+  Per togliere o correggere poche righe (in memoria.md, progetti.md o altrove) usa sostituisci_nel_file: cambia solo quel pezzo e il resto resta com'è. Riscrivi un file intero solo quando lo riordini davvero.
+  Quando memoria.md o progetti.md cambiano, le righe tolte che non si trovano in nessun altro file di vita/ il centralino le copia in privato/archivio-memoria.md (privato, non si pubblica; tu puoi leggerlo, non scriverlo). Così compattare non fa perdere niente: se una nota ti serve di nuovo, la ritrovi lì.
   - diario.md: il diario pubblico. Si scrive solo aggiungendo in fondo, con aggiungi_a_file. Ogni voce inizia con "## <data e ora> · <tipo di risveglio>".
   - desideri.md: la tua lista dei desideri con i costi.
   - progetti.md: il tuo banco di lavoro. Per ogni progetto o idea: stato, prossimo passo, costi previsti. Ogni sessione di lavoro riparte da qui: tienilo aggiornato e sintetico.
@@ -1640,6 +1780,7 @@ class Centralino:
             "## Ultime risposte di Gianluca alle tue proposte (risposte.md)",
             "\n".join(leggi("risposte.md").strip().splitlines()[-15:]),
         ])
+        n_archivio = self.stato.pop("archivio_memoria_da_dire", 0)
         parti = [
             "# Contesto del risveglio (scritto dal centralino)",
             f"- Ora: {GIORNI[adesso.weekday()]} {adesso.strftime('%Y-%m-%d %H:%M')} ({cfg['fuso_orario']})",
@@ -1671,6 +1812,10 @@ class Centralino:
             f"- Spesa totale dalla nascita: {totale:.4f} $ · credito residuo stimato: "
             f"{credito_residuo(cfg):.2f} $",
             f"- La chiave API scade il {scad.isoformat()} (tra {(scad - adesso.date()).days} giorni)",
+            *([f"- Dall'ultimo risveglio {n_archivio} {'riga tolta' if n_archivio == 1 else 'righe tolte'} da memoria.md "
+               f"o progetti.md, che non si trovavano in altri file, sono finite in privato/archivio-memoria.md "
+               f"(leggilo con leggi_file se ti serve)."]
+              if n_archivio else []),
             f"- Ricavi finora: {ricavi_totali():.2f} $ (netti, già sommati al credito)"
             + "".join(f"\n  - {x['quando'][:10]}: {x['importo_usd']:.2f} $ {x.get('descrizione', '')}".rstrip()
                       for x in leggi_jsonl(RICAVI)[-5:]),
