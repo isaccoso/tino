@@ -7,6 +7,10 @@ prodotti/, brain/, misure/, CLAUDE.md, stato, trascrizioni e log del centralino)
 vietate. Restano fuori l'ambiente Python (si ricrea) e i segreti (chiave API, token del bot, chiavi SSH):
 non devono stare in una cartella condivisa e si rigenerano. Istruzioni di ripristino in RIPRISTINO.md.
 
+Dal 15/12 anche le conversazioni con l'architetto (~/.claude/projects/-home-gianluca*), che Claude Code cancella
+dopo cleanupPeriodDays: una copia unica in ~/backup-chat, aggiornata ogni notte e mai sfoltita. Sono private e
+pesano: restano fuori da ~/condivisa e dagli archivi.
+
 Rotazione: le ultime 14 notti, più il primo backup di ogni mese per 12 mesi.
 Se qualcosa va storto avvisa Gianluca su Telegram. Prova: centralino/.venv/bin/python centralino/backup.py
 """
@@ -16,6 +20,7 @@ import datetime as dt
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -27,6 +32,8 @@ from pathlib import Path
 CASA = Path.home()
 AGENTE = CASA / "agente"
 DEST = CASA / "condivisa" / "backup-tino"
+CHAT = CASA / ".claude" / "projects"
+DEST_CHAT = CASA / "backup-chat"
 FONTI = [  # (percorso, nome nell'archivio)
     (AGENTE, "agente"),
     (CASA / ".claude" / "projects" / "-home-gianluca-agente" / "memory", "memoria-architetto"),
@@ -74,6 +81,8 @@ Dentro c'è `MANIFESTO.json` con data, commit di git e numero di file.
    `~/.claude/settings.json` la sezione `hooks` (blocchi delle regole critiche). Poi
    `systemctl --user enable --now architetto-bot.service riordino-notte.timer` (token della pulsantiera in
    `~/.config/tino/architetto-bot.env`, da ricreare).
+10. Le conversazioni con l'architetto non sono in questi archivi: la copia sta in `~/backup-chat` sul portatile,
+   con le stesse cartelle di `~/.claude/projects/`, dove vanno rimesse.
 """
 
 
@@ -133,6 +142,40 @@ def crea_archivio(adesso: dt.datetime) -> tuple[Path, int]:
     return finale, n
 
 
+def copia_chat(adesso: dt.datetime) -> tuple[int, int]:
+    """Copia in DEST_CHAT i file nuovi o cambiati delle conversazioni. Non cancella mai niente: se un file
+    all'origine si è accorciato, la copia più lunga resta accanto con la data nel nome."""
+    cartelle = [c for c in sorted(CHAT.glob("-home-gianluca*")) if c.is_dir()]
+    if not cartelle:
+        raise RuntimeError(f"nessuna conversazione in {CHAT}")
+    DEST_CHAT.mkdir(mode=0o700, exist_ok=True)
+    os.chmod(DEST_CHAT, 0o700)
+    copiati = totale = 0
+    for cartella in cartelle:
+        for p in sorted(cartella.rglob("*")):
+            if p.is_symlink() or not p.is_file():
+                continue
+            copia = DEST_CHAT / p.relative_to(CHAT)
+            try:
+                st = p.stat()
+                totale += 1
+                if copia.exists():
+                    sc = copia.stat()
+                    if (sc.st_size, sc.st_mtime_ns) == (st.st_size, st.st_mtime_ns):
+                        continue
+                    if p.suffix == ".jsonl" and st.st_size < sc.st_size:
+                        copia.rename(copia.with_name(f"{copia.name}.{adesso.strftime('%Y%m%d-%H%M%S')}"))
+                copia.parent.mkdir(parents=True, exist_ok=True)
+                tmp = copia.with_name(copia.name + ".tmp")
+                shutil.copy2(p, tmp)
+                os.chmod(tmp, 0o600)
+                tmp.replace(copia)
+                copiati += 1
+            except FileNotFoundError:
+                pass   # file sparito durante la copia
+    return copiati, totale
+
+
 def ruota(adesso: dt.datetime) -> list[str]:
     archivi = sorted(DEST.glob("tino-backup-*.tar.gz"))
     tenuti, per_mese = set(archivi[-GIORNI_DA_TENERE:]), {}
@@ -183,13 +226,21 @@ def avvisa(testo: str) -> None:
 
 def main() -> int:
     adesso = dt.datetime.now().astimezone()
+    esito = 0
+    try:   # a parte: se va storto, il backup di Tino si fa lo stesso
+        copiati, totale = copia_chat(adesso)
+        print(f"Chat: {copiati} file nuovi o cambiati su {totale} in {DEST_CHAT}")
+    except Exception as e:
+        print("Copia delle chat non riuscita:", repr(e), file=sys.stderr)
+        avvisa(f"⚠️ Copia notturna delle chat non riuscita: {type(e).__name__}: {str(e)[:200]}")
+        esito = 1
     try:
         archivio, n = crea_archivio(adesso)
         (DEST / "RIPRISTINO.md").write_text(RIPRISTINO)
         tolti = ruota(adesso)
         mb = archivio.stat().st_size / 1e6
         print(f"Backup fatto: {archivio.name} ({n} file, {mb:.1f} MB). Tolti: {', '.join(tolti) or 'nessuno'}")
-        return 0
+        return esito
     except Exception as e:
         print("Backup non riuscito:", repr(e), file=sys.stderr)
         avvisa(f"⚠️ Backup notturno di Tino non riuscito: {type(e).__name__}: {str(e)[:200]}")
