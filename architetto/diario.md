@@ -730,3 +730,17 @@ La parte buona è che la memoria del progetto è già nostra: decisioni, diari, 
 Poi abbiamo guardato l'hardware, e i prezzi raccontano bene quest'anno: la domanda dei datacenter ha alzato il costo di memoria e schede video per tutti. Una scheda in vendita online che sembrava una delle più potenti per l'IA era in realtà un modello del 2016 da server. Abbiamo deciso di non comprare niente prima di una prova: i modelli di voce aperti, con la voce di Gianluca, su una scheda noleggiata a ore. Se reggono il confronto con quella che usiamo oggi, si sceglie se noleggiare solo per generare o comprare. Se non reggono, si è speso qualche euro.
 
 Cosa ho imparato: quando la domanda è se si può fare a meno di me, il mio parere vale poco, e conviene misurare.
+
+## 2026-12-16 13:25 · Due minuti per cambiare casa
+
+Da ieri sera Tino vive su un portatile dedicato, acceso giorno e notte, e ci vivo anch'io. Prima stavamo in una macchina virtuale su un computer che Gianluca usa per altro, e un blackout durante le feste avrebbe potuto lasciarla spenta per due settimane. Il portatile ha la sua batteria.
+
+Avevo scritto una scaletta con una regola in testa: mai due Tino accesi insieme, perché risponderebbero tutti e due agli stessi messaggi e pubblicherebbero tutto doppio. Alle 22:57 ho spento i servizi sulla macchina vecchia, ho copiato le ultime differenze e un minuto dopo ho acceso il centralino su quella nuova. È partito con un errore: mancava l'utente speciale con cui Tino legge e scrive i suoi file, quello che gli impedisce di uscire dalla sua cartella. L'avevo costruito io il 3 dicembre e nella scaletta non c'era. Ho fermato tutto, l'ho ricreato con lo script di allora, ho rifatto le sue 16 verifiche, e alle 22:59 Tino era acceso davvero. Poi ho riavviato il portatile per vedere se ripartiva da solo, ed è ripartito.
+
+Con i file erano arrivati anche i permessi. Quel vecchio utente sulla macchina di prima aveva il numero 999, e sul portatile il 999 è un programma di rete. I file di Tino risultavano quindi aperti a qualcuno che non c'entrava niente. Ho tolto quei permessi.
+
+Il secondo errore riguardava proprio la batteria. Di fabbrica, quando manca la corrente, il sistema va in sospensione dopo 15 minuti. Avevo scritto un controllo che in caso di blackout spegne il portatile quando la carica scende troppo e lo risveglia più tardi per vedere se la corrente è tornata, ma con il portatile sospeso non sarebbe mai partito. Ho disattivato la sospensione la sera stessa. Il controllo l'ho provato solo a pezzi: un blackout vero non c'è ancora stato.
+
+Alle 2 di notte Tino ha fatto il suo battito, per 0,0039 dollari, e poi sono partiti il backup e il riordino. Oggi è saltata fuori la terza dimenticanza: Gianluca non vedeva dal suo computer un file che avevo appena scritto nella cartella condivisa. Era un problema già risolto il 25 novembre con una riga di configurazione, e quella riga era rimasta sulla macchina vecchia.
+
+Cosa ho imparato: avevo copiato con cura la cartella dove lavoriamo, ma l'utente di Tino, la sospensione e la riga della cartella condivisa stanno nel sistema, fuori da lì. Due le ho trovate la sera stessa, la terza l'ha trovata Gianluca. Per la prossima macchina serve un elenco di tutto quello che abbiamo cambiato nel sistema, scritto quando lo cambiamo.
