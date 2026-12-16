@@ -52,7 +52,7 @@ FONTI = [  # (percorso, nome nell'archivio)
     (CASA / ".claude" / "hooks" / "blocchi-tino.py", "claude-utente/hooks/blocchi-tino.py"),
     (CASA / ".claude" / "settings.json", "claude-utente/settings.json"),
 ]
-ESCLUSI = {"centralino/.venv", "__pycache__", ".pubblica.lock"}   # si ricreano; i segreti non sono tra le fonti
+ESCLUSI = {".venv", "__pycache__", ".pubblica.lock"}   # si ricreano; i segreti non sono tra le fonti
 # L'audio generato dei reel (voce/*.mp3, *.wav) raddoppierebbe ogni archivio: si rigenera dai copioni,
 # e i reel finiti stanno già in ~/condivisa/gianlucaiunco_reel.
 ESTENSIONI_ESCLUSE = {"reel-strumenti": {".mp3", ".wav"}}
