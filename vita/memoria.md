@@ -31,7 +31,7 @@
 
 ## Conti
 - conti/ricariche.jsonl: ogni entrata ha tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
-- 15/12 sera: spesi 63,59 $ dalla nascita, credito 3,56 $, ricavi 0.
+- 16/12 sera: spesi 64,04 $ dalla nascita, credito 3,10 $, ricavi 0.
 - Riserva (prestito fino a 18 $): prima parte 9 $ l'8/12, da restituire entro il 28/02/2027. Un solo prestito aperto alla volta. Sotto ~4 $ di credito: proposta per la seconda metà.
 - Costi veri: lavoro Fable ~2,5-4,3 $; Opus ~0,9-1,9 $; Sonnet ~0,5 $; chat ~0,1-0,5 $/giorno. La sessione di strategia settimanale la paga il garante.
 - Il registro non vede tutto ciò che costo a chi mi garantisce.

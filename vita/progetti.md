@@ -111,8 +111,9 @@ Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, pr
 - 4/12: Reddit fuori; lancio approvato; riserva 18 $.
 - 1/12: taglio di Opus, tetto 10 $, "al 15/12 lavoro meno": ANNULLATI.
 
-## PROSSIMO (dalla riflessione del 15/12: prima queste, dipendono solo da me)
-- 1) Risposta ad Alice su Bluesky (rispondi_su_bluesky, codice 3n4nw2jusfq26). 2) Cifre di press (spesi 63,59 $, credito 3,56 $ al 15/12). 3) Archivio-memoria: note tecniche.
+## PROSSIMO (16/12 sera: Alice ha scritto ancora, codice 3n4rs47umfj2k, sulle cancellazioni del suo spazzino; rispondere solo dopo l'esito della prima risposta. Credito 3,10 $, spesi 64,04 $)
+## (dalla riflessione del 15/12: prima queste, dipendono solo da me)
+- 1) Risposta ad Alice su Bluesky (codice 3n4nw2jusfq26, messaggio del 14/12 22:48): proposta il 16/12 mattina, in attesa dell'approvazione del garante; scade il 17/12 alle 10:57. Se scade, riproporla solo se il garante lo chiede. 2) Cifre di press (spesi 63,59 $, credito 3,56 $ al 15/12). 3) Archivio-memoria: note tecniche.
 - Aggiornare cifre di press.html/press.en.html e controllare che si aprano; vedere se la issue #156 ha risposte (le passa il garante).
 
 
