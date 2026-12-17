@@ -329,12 +329,16 @@ def modello_predefinito(cfg, tipo: str, ora_int: int | None) -> str:
 # Agenda di Tino (proposta del 1/12, approvata da Gianluca): Tino decide la forma della settimana.
 # Può solo scegliere il modello delle sessioni di lavoro già previste (8 e 14), toglierle (al loro posto
 # c'è un battito) e darsi un tetto settimanale: non può aggiungere risvegli né alzare i tetti del config.
+# Dal 17/12 (ok di Gianluca) può anche mettere una strategia al posto del battito delle 20, scritta almeno dal
+# giorno prima, così Gianluca, che riceve il riepilogo a ogni cambio, fa in tempo a fermarla.
 # Se l'agenda manca o una riga è scritta male, per quella riga vale l'orario fisso.
 # --------------------------------------------------------------------------
 AGENDA = VITA / "agenda.md"
 MODELLI_AGENDA = {"fable": "claude-fable-5-2", "opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
 NOMI_MODELLI = {v: k for k, v in MODELLI_AGENDA.items()} | {"claude-haiku-5-5": "haiku"}
 GIORNI_AVANTI_AGENDA = 14
+FORMATO_STRATEGIA = ("«AAAA-MM-GG {ora}: strategia», in qualsiasi giorno, per una sessione di strategia al posto del "
+                     "battito delle {ora}: va scritta almeno dal giorno prima, e quella della domenica c'è già")
 RX_AGENDA_SESSIONE = re.compile(r"(\d{4}-\d{2}-\d{2})\s+(?:ore\s+)?(\d{1,2})(?:[:.]00)?\s*[:=]\s*(\w+)", re.I)
 RX_AGENDA_NUMERO = re.compile(r"(\d+(?:[.,]\d+)?)")
 
@@ -342,12 +346,13 @@ RX_AGENDA_NUMERO = re.compile(r"(\d+(?:[.,]\d+)?)")
 def leggi_agenda(cfg) -> dict:
     """agenda.md, scritta da Tino. Ritorna sessioni {(giorno, ora): modello | "nessuna"}, riflessione,
     tetto settimanale in $ (o None) ed errori (righe non capite, spiegate a Tino e a Gianluca)."""
-    ag = {"sessioni": {}, "riflessione": None, "tetto": None, "tetto_dal": None, "errori": [],
+    ag = {"sessioni": {}, "strategie": set(), "riflessione": None, "tetto": None, "tetto_dal": None, "errori": [],
           "esiste": AGENDA.is_file()}
     if not ag["esiste"]:
         return ag
     oggi = ora(cfg).date()
     ore_lavoro = set(cfg.get("lavoro_ore", []))
+    ora_strategia = cfg.get("strategia", {}).get("ora")
     righe = AGENDA.read_text(errors="replace")[:20_000].splitlines()
     for n, riga in enumerate(righe, 1):
         t = riga.strip().lstrip("-*").strip().strip("`").strip()
@@ -359,14 +364,23 @@ def leggi_agenda(cfg) -> dict:
             if m:
                 giorno = dt.date.fromisoformat(m.group(1))
                 h, scelta = int(m.group(2)), m.group(3).lower()
-                if h not in ore_lavoro:
+                if scelta == "strategia" or (h == ora_strategia and h not in ore_lavoro):
+                    if scelta != "strategia":
+                        raise ValueError(f"alle {h} si può scrivere solo strategia")
+                    if ora_strategia is None or h != ora_strategia:
+                        raise ValueError(f"la strategia è solo alle {ora_strategia}" if ora_strategia is not None
+                                         else "la strategia non è attiva")
+                elif h not in ore_lavoro:
                     raise ValueError(f"le sessioni di lavoro sono solo alle {', '.join(map(str, sorted(ore_lavoro)))}")
-                if scelta not in MODELLI_AGENDA and scelta != "nessuna":
+                if scelta not in MODELLI_AGENDA and scelta not in ("nessuna", "strategia"):
                     raise ValueError("il modello può essere " + ", ".join(MODELLI_AGENDA) + " o nessuna")
                 if giorno < oggi:
                     continue   # passato: non serve più, non è un errore
                 if giorno > oggi + dt.timedelta(days=GIORNI_AVANTI_AGENDA):
                     raise ValueError(f"al massimo {GIORNI_AVANTI_AGENDA} giorni avanti")
+                if scelta == "strategia":
+                    ag["strategie"].add(giorno.isoformat())
+                    continue
                 ag["sessioni"][(giorno.isoformat(), h)] = MODELLI_AGENDA.get(scelta, "nessuna")
             elif basso.startswith("riflessione"):
                 scelta = basso.split(":", 1)[-1].strip() if ":" in basso else ""
@@ -393,7 +407,27 @@ def leggi_agenda(cfg) -> dict:
     return ag
 
 
-# Risvegli che paga Gianluca (rimborsati subito): i /pensa (27/11) e la strategia della domenica (9/12).
+def strategia_fissa(cfg, giorno: dt.date) -> bool:
+    """La strategia decisa da Gianluca (la domenica, più le date in `anche`): non dipende dall'agenda."""
+    st = cfg.get("strategia")
+    return bool(st) and (giorno.isoformat() in st.get("anche", []) or
+                         (giorno.weekday() == st["giorno"] and giorno.isoformat() >= st.get("dal", "")))
+
+
+def strategia_in_tempo(viste: dict, giorno: str, oggi: dt.date) -> bool:
+    """Una strategia in agenda vale se il centralino l'ha vista prima del suo giorno (viste: giorno → data in cui
+    l'ha vista). Se non l'ha ancora vista, vale solo per i giorni dopo oggi."""
+    return viste.get(giorno, oggi.isoformat()) < giorno
+
+
+def strategie_aggiunte(cfg, ag: dict, viste: dict) -> list[str]:
+    """Le strategie messe da Tino che partiranno, oltre a quelle fisse."""
+    oggi = ora(cfg).date()
+    return [g for g in sorted(ag["strategie"])
+            if not strategia_fissa(cfg, dt.date.fromisoformat(g)) and strategia_in_tempo(viste, g, oggi)]
+
+
+# Risvegli che paga Gianluca (rimborsati subito): i /pensa (27/11) e le strategie (9/12; dal 17/12 anche in agenda).
 TIPI_RIMBORSATI = ("pensa", "strategia")
 
 
@@ -424,7 +458,7 @@ def tetto_attivo(cfg, ag: dict) -> bool:
     return bool(ag["tetto"]) and (not ag["tetto_dal"] or ora(cfg).date().isoformat() >= ag["tetto_dal"])
 
 
-def descrivi_agenda(cfg, ag: dict, giorni: int = 7) -> str:
+def descrivi_agenda(cfg, ag: dict, viste: dict, giorni: int = 7) -> str:
     """L'agenda come la capisce il centralino, giorno per giorno (per Tino e per Gianluca)."""
     oggi = ora(cfg).date()
     righe = []
@@ -439,6 +473,12 @@ def descrivi_agenda(cfg, ag: dict, giorni: int = 7) -> str:
                 voci.append(f"{h}:00 {NOMI_MODELLI.get(scelta, scelta)}")
             else:
                 voci.append(f"{h}:00 {NOMI_MODELLI.get(modello_predefinito(cfg, 'lavoro', h), '?')} (orario fisso)")
+        if strategia_fissa(cfg, g):
+            voci.append(f"{cfg['strategia']['ora']}:00 strategia (fissa)")
+        elif g.isoformat() in ag["strategie"]:
+            voci.append(f"{cfg['strategia']['ora']}:00 strategia"
+                        + ("" if strategia_in_tempo(viste, g.isoformat(), oggi)
+                           else " IGNORATA: andava scritta almeno dal giorno prima (battito)"))
         righe.append(f"  - {GIORNI[g.weekday()][:3]} {g.strftime('%d/%m')}: " + " · ".join(voci))
     rifl = ag["riflessione"] or modello_predefinito(cfg, "riflessione", None)
     righe.append(f"  - Riflessione delle {cfg['riflessione_ora']}: {NOMI_MODELLI.get(rifl, rifl)}"
@@ -1898,17 +1938,18 @@ class Centralino:
             return stabile, "\n".join(parti)
         parti.append(
             "- La tua agenda (vita/agenda.md: la scrivi tu, è pubblica, la applica il centralino; approvata da "
-            "Gianluca il 1/12). Come la applico nei prossimi 7 giorni:\n" + descrivi_agenda(cfg, ag) +
+            "Gianluca il 1/12). Come la applico nei prossimi 7 giorni:\n" + descrivi_agenda(cfg, ag, self.stato.get("strategie_viste", {})) +
             "\n  Formato, una cosa per riga: «AAAA-MM-GG ORA: modello», dove il modello è uno tra "
             + ", ".join(MODELLI_AGENDA) + " (prezzi in $ per milione di token, ingresso/uscita: "
             + ", ".join(f"{k} {PREZZI[v]['in']:g}/{PREZZI[v]['out']:g}" for k, v in MODELLI_AGENDA.items())
             + "), oppure nessuna (al posto della "
             f"sessione faccio un battito), solo per le ore di lavoro e fino a {GIORNI_AVANTI_AGENDA} giorni avanti; "
+            + FORMATO_STRATEGIA.format(ora=cfg.get("strategia", {}).get("ora", 20)) + "; "
             "«riflessione: modello», che vale ogni sera finché non la cambi; «tetto settimanale: N», in "
             "dollari, con «dal AAAA-MM-GG» se deve partire da un giorno preciso (si contano solo le spese da quel "
             "giorno in poi): quando la spesa degli ultimi 7 giorni lo raggiunge, le sessioni di lavoro diventano "
             "battiti finché non scende. Battiti, chat e riflessione continuano. Le righe che iniziano con # sono note. Dove non c'è una riga valida vale l'orario "
-            "fisso. Ogni volta che la cambi, Gianluca riceve su Telegram questo stesso riepilogo.")
+            "fisso. Ogni volta che la cambi, Gianluca riceve su Telegram un riepilogo di come la applico.")
         parti.append(f"- Spesa degli ultimi 7 giorni: {speso:.2f} $ (tutto tranne i /pensa, che rimborsa Gianluca)"
                      + "".join(f"\n  - {k}: {v:.2f} $" for k, v in sorted(per_tipo.items(), key=lambda x: -x[1])))
         return stabile, "\n".join(parti)
@@ -2545,6 +2586,13 @@ class Centralino:
     def controlla_agenda(self):
         """Quando Tino cambia agenda.md, Gianluca riceve come il centralino l'ha capita (anche le righe ignorate)."""
         import hashlib
+        ag = leggi_agenda(self.cfg)
+        oggi = ora(self.cfg).date().isoformat()
+        viste = self.stato.get("strategie_viste", {})
+        nuove = {g: viste.get(g, oggi) for g in sorted(ag["strategie"])}   # tolta e rimessa = vista di nuovo
+        if nuove != viste:
+            self.stato["strategie_viste"] = nuove
+            self.salva()
         impronta = hashlib.sha256(AGENDA.read_bytes() if AGENDA.is_file() else b"").hexdigest()
         prima = self.stato.get("agenda_impronta")
         if prima == impronta:
@@ -2553,10 +2601,29 @@ class Centralino:
         self.salva()
         if prima is None and not AGENDA.is_file():
             return
-        ag = leggi_agenda(self.cfg)
-        testo = ("🗓️ Tino ha cambiato la sua agenda. Ecco come la applico:\n" + descrivi_agenda(self.cfg, ag)
+        testo = ("🗓️ Tino ha cambiato la sua agenda. Ecco come la applico:\n" + descrivi_agenda(self.cfg, ag, nuove)
                  if ag["esiste"] else "🗓️ Tino ha tolto la sua agenda: torna l'orario fisso.")
+        aggiunte = strategie_aggiunte(self.cfg, ag, nuove)
+        if aggiunte:
+            testo += "\n\n" + self.costo_strategie(aggiunte)
         self.tg.invia(self.owner, testo)
+
+    def costo_strategie(self, giorni: list[str]) -> str:
+        """Solo per Gianluca: quante strategie ha aggiunto Tino e quanto possono costargli."""
+        costi: dict[str, float] = {}
+        for x in leggi_jsonl(REGISTRO):
+            if x.get("tipo") == "strategia":
+                costi[x.get("risveglio", "")] = costi.get(x.get("risveglio", ""), 0.0) + x.get("costo_usd", 0.0)
+        tetto = limite(self.cfg, "strategia", "max_usd_risveglio", self.cfg["modelli"]["strategia"])
+        n = len(giorni)
+        date = ", ".join(dt.date.fromisoformat(g).strftime("%d/%m") for g in giorni)
+        testo = f"🧭 Strategie aggiunte da Tino oltre a quella fissa: {n} ({date}). Le paghi tu: "
+        if costi:
+            ultima = costi[max(costi)]
+            testo += f"circa {ultima * n:.2f} $ se costano come l'ultima ({ultima:.2f} $), "
+        return testo + (f"al massimo {tetto * n:.0f} $. Controlla che la Console basti. "
+                        "Per toglierne una, dillo a Tino o all'architetto prima delle "
+                        f"{self.cfg['strategia']['ora']} di quel giorno.")
 
     def lavoro(self, nota: str = ""):
         ag = leggi_agenda(self.cfg)
@@ -2591,8 +2658,11 @@ class Centralino:
         piano e nessuna si chiede se è giusto. Qui Tino lo rifà da zero partendo dai numeri, e solo dopo legge
         il piano vecchio (progetti.md e agenda.md restano chiusi fino ad allora). La paga Gianluca."""
         file = f"strategia/{ora(self.cfg).date().isoformat()}.md"
+        fissa = strategia_fissa(self.cfg, ora(self.cfg).date())
         compito = (
-            "Sessione di strategia della settimana. Ogni domenica, per volontà di Gianluca. La paga lui: il costo "
+            ("Sessione di strategia della settimana. Ogni domenica, per volontà di Gianluca. La paga lui: il costo "
+             if fissa else
+             "Sessione di strategia, messa da te in agenda. La paga Gianluca: il costo ") +
             "ti viene rimborsato per intero a fine sessione e non conta nel tuo tetto settimanale. Usa il tempo "
             "che serve.\n"
             "Le sessioni di lavoro eseguono il piano; questa serve a chiederti se il piano è giusto. Per questo "
@@ -2605,7 +2675,8 @@ class Centralino:
             f"3. Scrivilo in {file}.\n"
             "4. Ora leggi progetti.md e agenda.md e confronta. Per ogni linea di lavoro decidi: continuo, cambio o "
             "abbandono, con il motivo. Aggiungi il verdetto in fondo allo stesso file.\n"
-            "5. Aggiorna progetti.md e agenda.md secondo il verdetto. Ciò che richiede il sì di Gianluca va in "
+            "5. Aggiorna progetti.md e agenda.md secondo il verdetto. In agenda, oltre alle sessioni di lavoro, puoi "
+            "scrivere " + FORMATO_STRATEGIA.format(ora=self.cfg["strategia"]["ora"]) + ". Ciò che richiede il sì di Gianluca va in "
             "proposte.md, una proposta alla volta.\n"
             "6. Aggiungi al diario una voce breve e manda a Gianluca il verdetto con scrivi_a_gianluca: cosa cambia "
             "e cosa ti serve da lui.\n"
@@ -2779,15 +2850,17 @@ class Centralino:
         cfg = self.cfg
         oggi = adesso.date()
         tz = adesso.tzinfo
-        sessioni = leggi_agenda(cfg)["sessioni"]
+        ag = leggi_agenda(cfg)
+        sessioni = ag["sessioni"]
+        aggiunta = (oggi.isoformat() in ag["strategie"] and
+                    self.stato.get("strategie_viste", {}).get(oggi.isoformat(), "9999") < oggi.isoformat())
         for h in cfg["battiti_ore"]:
             tipo = "lavoro" if h in cfg.get("lavoro_ore", []) else "battito"
             if tipo == "lavoro" and sessioni.get((oggi.isoformat(), h)) == "nessuna":
                 tipo = "battito"   # Tino ha tolto la sessione dalla sua agenda: resta un controllo breve
             st = cfg.get("strategia")
-            if st and h == st["ora"] and (oggi.isoformat() in st.get("anche", []) or
-                                          (oggi.weekday() == st["giorno"] and oggi.isoformat() >= st.get("dal", ""))):
-                tipo = "strategia"   # fuori dall'agenda: Tino non può spostarla né toglierla (9/12, Gianluca)
+            if st and h == st["ora"] and (strategia_fissa(cfg, oggi) or aggiunta):
+                tipo = "strategia"   # quella fissa Tino non può spostarla né toglierla (9/12, Gianluca)
             yield (tipo, dt.datetime.combine(oggi, dt.time(h), tz))
         yield ("riflessione", dt.datetime.combine(oggi, dt.time(cfg["riflessione_ora"]), tz))
 
