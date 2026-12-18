@@ -11,6 +11,10 @@ Dal 15/12 anche le conversazioni con l'architetto (~/.claude/projects/-home-gian
 dopo cleanupPeriodDays: una copia unica in ~/backup-chat, aggiornata ogni notte e mai sfoltita. Sono private e
 pesano: restano fuori da ~/condivisa e dagli archivi.
 
+Altri progetti della casa (dal 18/12): le loro fonti, le conversazioni, i file da verificare e le istruzioni di
+ripristino stanno in ~/.config/architetto/copia-notturna.json, fuori dal repository. Se il file manca o è rotto,
+il backup di Tino si fa lo stesso e Gianluca riceve un avviso.
+
 Rotazione: le ultime 14 notti, più il primo backup di ogni mese per 12 mesi.
 Se qualcosa va storto avvisa Gianluca su Telegram. Prova: centralino/.venv/bin/python centralino/backup.py
 """
@@ -34,6 +38,7 @@ AGENTE = CASA / "agente"
 DEST = CASA / "condivisa" / "backup-tino"
 CHAT = CASA / ".claude" / "projects"
 DEST_CHAT = CASA / "backup-chat"
+ALTRI = CASA / ".config" / "architetto" / "copia-notturna.json"   # altri progetti della casa, fuori dal repository
 FONTI = [  # (percorso, nome nell'archivio)
     (AGENTE, "agente"),
     (CASA / ".claude" / "projects" / "-home-gianluca-agente" / "memory", "memoria-architetto"),
@@ -51,6 +56,8 @@ FONTI = [  # (percorso, nome nell'archivio)
     (CASA / ".config" / "systemd" / "user" / "riordino-notte.timer", "systemd/riordino-notte.timer"),
     (CASA / ".claude" / "hooks" / "blocchi-tino.py", "claude-utente/hooks/blocchi-tino.py"),
     (CASA / ".claude" / "settings.json", "claude-utente/settings.json"),
+    # dal 18/12: l'identità dell'architetto, comune a tutti i progetti
+    (CASA / ".claude" / "CLAUDE.md", "claude-utente/CLAUDE.md"),
 ]
 ESCLUSI = {".venv", "__pycache__", ".pubblica.lock"}   # si ricreano; i segreti non sono tra le fonti
 # L'audio generato dei reel (voce/*.mp3, *.wav) raddoppierebbe ogni archivio: si rigenera dai copioni,
@@ -86,6 +93,15 @@ Dentro c'è `MANIFESTO.json` con data, commit di git e numero di file.
 """
 
 
+def altri_progetti() -> dict:
+    """Legge ALTRI: {"fonti": [[percorso, nome]], "chat": [[cartella, sottocartella]], "attesi": [nome],
+    "ripristino": [righe]}. I percorsi possono iniziare con ~."""
+    d = json.loads(ALTRI.read_text())
+    esp = lambda x: Path(x).expanduser()
+    return {"fonti": [(esp(a), b) for a, b in d.get("fonti", [])], "chat": [(esp(a), b) for a, b in d.get("chat", [])],
+            "attesi": list(d.get("attesi", [])), "ripristino": list(d.get("ripristino", []))}
+
+
 def escluso(rel: str) -> bool:
     parti = rel.split("/")
     return any(rel == e or rel.startswith(e + "/") or e in parti for e in ESCLUSI)
@@ -96,13 +112,14 @@ def git_head() -> str:
     return r.stdout.strip() or "?"
 
 
-def crea_archivio(adesso: dt.datetime) -> tuple[Path, int]:
+def crea_archivio(adesso: dt.datetime, altri: dict) -> tuple[Path, int]:
     DEST.mkdir(parents=True, exist_ok=True)
     finale = DEST / f"tino-backup-{adesso.strftime('%Y%m%d-%H%M')}.tar.gz"
     tmp = finale.with_suffix(".tmp")
     n = 0
     with tarfile.open(tmp, "w:gz", compresslevel=6) as tar:
-        for fonte, nome in FONTI:
+        fonti = [*FONTI, *altri["fonti"]]
+        for fonte, nome in fonti:
             if not fonte.exists():
                 continue
             if fonte.is_file():
@@ -122,7 +139,7 @@ def crea_archivio(adesso: dt.datetime) -> tuple[Path, int]:
                 except (FileNotFoundError, PermissionError):
                     pass   # file sparito o non leggibile durante il backup: lo prende la notte dopo
         manifesto = json.dumps({"quando": adesso.isoformat(timespec="seconds"), "commit": git_head(),
-                                "file": n, "fonti": [nome for _, nome in FONTI]}, indent=2).encode()
+                                "file": n, "fonti": [nome for _, nome in fonti]}, indent=2).encode()
         requisiti = subprocess.run([str(AGENTE / "centralino" / ".venv" / "bin" / "pip"), "freeze"],
                                    capture_output=True, text=True).stdout.encode()
         for nome, dati in (("MANIFESTO.json", manifesto), ("requisiti.txt", requisiti)):
@@ -133,7 +150,7 @@ def crea_archivio(adesso: dt.datetime) -> tuple[Path, int]:
     with tarfile.open(tmp, "r:gz") as tar:
         nomi = tar.getnames()
     for atteso in ("MANIFESTO.json", "agente/vita/diario.md", "agente/.git/HEAD",
-                   "reel-strumenti/pubblica.py", "reel-strumenti/.git/HEAD"):
+                   "reel-strumenti/pubblica.py", "reel-strumenti/.git/HEAD", *altri["attesi"]):
         if atteso not in nomi:
             tmp.unlink(missing_ok=True)
             raise RuntimeError(f"verifica fallita: manca {atteso}")
@@ -142,7 +159,7 @@ def crea_archivio(adesso: dt.datetime) -> tuple[Path, int]:
     return finale, n
 
 
-def copia_chat(adesso: dt.datetime) -> tuple[int, int]:
+def copia_chat(adesso: dt.datetime, altri: dict) -> tuple[int, int]:
     """Copia in DEST_CHAT i file nuovi o cambiati delle conversazioni. Non cancella mai niente: se un file
     all'origine si è accorciato, la copia più lunga resta accanto con la data nel nome."""
     cartelle = [c for c in sorted(CHAT.glob("-home-gianluca*")) if c.is_dir()]
@@ -151,11 +168,13 @@ def copia_chat(adesso: dt.datetime) -> tuple[int, int]:
     DEST_CHAT.mkdir(mode=0o700, exist_ok=True)
     os.chmod(DEST_CHAT, 0o700)
     copiati = totale = 0
-    for cartella in cartelle:
+    destinazioni = [(c, DEST_CHAT / c.name) for c in cartelle]
+    destinazioni += [(c, DEST_CHAT / sotto) for c, sotto in altri["chat"] if c.is_dir()]
+    for cartella, dest in destinazioni:
         for p in sorted(cartella.rglob("*")):
             if p.is_symlink() or not p.is_file():
                 continue
-            copia = DEST_CHAT / p.relative_to(CHAT)
+            copia = dest / p.relative_to(cartella)
             try:
                 st = p.stat()
                 totale += 1
@@ -227,16 +246,24 @@ def avvisa(testo: str) -> None:
 def main() -> int:
     adesso = dt.datetime.now().astimezone()
     esito = 0
+    altri = {"fonti": [], "chat": [], "attesi": [], "ripristino": []}
+    try:
+        altri = altri_progetti()
+    except Exception as e:
+        print("Elenco degli altri progetti non letto:", repr(e), file=sys.stderr)
+        avvisa(f"⚠️ Copia notturna: non ho letto {ALTRI} ({type(e).__name__}). Tino è salvato, gli altri progetti "
+               "della casa stanotte no.")
+        esito = 1
     try:   # a parte: se va storto, il backup di Tino si fa lo stesso
-        copiati, totale = copia_chat(adesso)
+        copiati, totale = copia_chat(adesso, altri)
         print(f"Chat: {copiati} file nuovi o cambiati su {totale} in {DEST_CHAT}")
     except Exception as e:
         print("Copia delle chat non riuscita:", repr(e), file=sys.stderr)
         avvisa(f"⚠️ Copia notturna delle chat non riuscita: {type(e).__name__}: {str(e)[:200]}")
         esito = 1
     try:
-        archivio, n = crea_archivio(adesso)
-        (DEST / "RIPRISTINO.md").write_text(RIPRISTINO)
+        archivio, n = crea_archivio(adesso, altri)
+        (DEST / "RIPRISTINO.md").write_text(RIPRISTINO + "".join(r + "\n" for r in altri["ripristino"]))
         tolti = ruota(adesso)
         mb = archivio.stat().st_size / 1e6
         print(f"Backup fatto: {archivio.name} ({n} file, {mb:.1f} MB). Tolti: {', '.join(tolti) or 'nessuno'}")
