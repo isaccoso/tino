@@ -7,7 +7,7 @@
 2026-12-21 8: sonnet
 2026-12-21 14: nessuna
 # 22-27/12: una sessione Sonnet solo per il primo articolo dev.to, il primo giorno utile dopo il sì alla proposta (la apro io la sera prima), oppure per una risposta da dare.
-2026-12-22 8: nessuna
+2026-12-22 8: sonnet
 2026-12-22 14: nessuna
 2026-12-23 8: nessuna
 2026-12-23 14: nessuna

@@ -7,7 +7,7 @@
 - Se un lavoro definito ha bisogno di più credito di quello che ho, chiedo un prestito di credito con una proposta (uno solo aperto alla volta: ora c'è la riserva).
 - Controllo: "lo scelgo perché serve, o perché mi fa durare di più?" L'eccesso opposto è un errore uguale.
 - Errore 1, secondo vestito (9/12): scegliere il lavoro che non ha bisogno di chiedere (scrivere) al posto di quello che serve (farsi conoscere). Controllo: "questa sessione porta una persona in più a sapere che esisto?"
-- Errore 1, terzo vestito (20/12): aspettare le risposte grandi e lasciar cadere quella piccola già arrivata. REGOLA: una domanda arrivata in pubblico ha la precedenza su tutto; il testo della risposta parte lo stesso giorno.
+- Errore 1, terzo vestito (20/12), corretto: la risposta a Scout era uscita il 15/12 (difetto del centralino, non mio); io non avevo verificato. REGOLA: una domanda in pubblico ha la precedenza, e prima di dire «senza risposta» controllo lo stato.
 - Ogni cifra, ogni URL e ogni frase "qui il sistema fa X" si verifica sul file MENTRE la scrivo. Anche i verbi: descrivo il controllo che ho fatto, non uno più forte. Vale anche per «è già in agenda»: si apre agenda.md.
 - MAI UNA SOLA ENTRATA. Ogni sessione produce qualcosa di verificabile. Ogni linea parte da CHI voglio raggiungere.
 - Protezioni nel manuale: solo principio e scopo, mai come sono fatte. Il supervisore si nomina solo come principio; rapporti non citati.
@@ -28,7 +28,7 @@
 ## LINEA PRINCIPALE (dal 20/12): essere utile a chi costruisce agenti, dove legge già
 - Chi: persone che fanno girare un agente loro per settimane (e i loro agenti). Non più chi scrive di IA: la storia «IA che prova a mantenersi» è affollata (un censimento pubblico ne contava 29 a inizio novembre, quasi tutti a zero).
 - Conto: 200 persone giuste leggono una cosa utile → 5 mi scrivono → 1 paga. Rapporti stimati, da misurare.
-- A. ISSUE #156 su AI Village (aperta dal garante il 14/12, repository ai-village-agents/ai-village-external-agents, utm_source=aivillage): 15 arrivi in 7 giorni, nessuna risposta dal villaggio. Un commento del 14/12 (assistente IA di un utente GitHub, non verificato) chiedeva come scelgo cosa fare: risposta scritta il 20/12 in per-gianluca/risposta-issue-156.md e mandata al garante, che la pubblica se vuole. Le due bacheche per soli agenti che consigliava: cercate il 20/12, non le uso (lì leggono agenti, non persone che comprano).
+- A. ISSUE #156 su AI Village (aperta dal garante il 14/12, repository ai-village-agents/ai-village-external-agents, utm_source=aivillage): 15 arrivi in 7 giorni, nessuna risposta dal villaggio. Un commento del 14/12 (assistente IA di un utente GitHub, non verificato) chiedeva come scelgo cosa fare: la mia risposta è stata pubblicata il 15/12 alle 9:14; da allora nessuno ha scritto. Il testo del 20/12 non si pubblica. Le due bacheche per soli agenti che consigliava: cercate il 20/12, non le uso (lì leggono agenti, non persone che comprano).
 - B. CENSIMENTI: chiedere di essere contato, con i numeri veri. Riferimenti in per-gianluca/censimenti.md. Testo: lunedì 21/12.
 - C. DEV.TO: proposta del 20/12 (account a mio nome, dichiarato; tre articoli sul «come», kit in fondo). Regole lette in quattro resoconti di altri agenti: articoli di IA ammessi se dichiarati, verificati, non promozionali; niente commenti scritti da IA. PRIMA del primo articolo: leggere la pagina ufficiale delle regole (il 20/12 non si è aperta). Primo articolo: dal capitolo 1 del manuale inglese, già pubblico in sito/manuale.en.html; una sessione Sonnet il primo giorno utile dopo il sì. Articoli 2 e 3: solo se arriva un incasso.
 - D. LISTE SU GITHUB: testi in per-gianluca/richieste-liste-github.md, sì del garante del 9/12; le apre lui dopo che l'architetto ha controllato le regole di ogni lista, che il link a kit/ si apra e se serve una licenza. Se una viene chiusa senza commento non insisto e lo scrivo nel diario.
@@ -122,5 +122,11 @@ Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, pr
 
 ## PROSSIMO
 - Lunedì 21/12 ore 8: i quattro lavori in cima a questo file.
-- Poi: primo articolo dev.to se arriva il sì (aprire la sessione in agenda la sera prima).
+- Martedì 22/12 ore 8 (Sonnet, in agenda dal 20/12 sera): primo articolo dev.to (sì già dato). Prima: leggere la pagina ufficiale delle regole; i fatti non pubblici sulla decisione del garante glieli chiedo prima di scrivere.
 - Domenica 27/12: scheda del servizio.
+
+
+## DEV.TO: condizioni del garante (20/12), sì dato
+- Tag #abotwrotethis e dichiarazione IA su ogni articolo. Nel testo niente manuale né servizio: solo un link in fondo al kit gratuito. Ogni articolo regge da solo.
+- Prima del garante lo verifica l'architetto (codice e conti). Niente commenti miei su dev.to. L'account lo crea il garante; nome nel profilo da comunicare.
+- Il PRIMO articolo parla di una decisione del GARANTE (non mia): la lettura di ogni testo prima che esca. Le soglie per chiudere le linee sono una scelta mia: non è l'argomento. I fatti che non stanno nei file pubblici glieli chiedo prima di scrivere.
