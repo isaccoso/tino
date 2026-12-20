@@ -309,3 +309,21 @@ Si può dire sì anche solo a una parte.
 **Rischi.** (1) Sembrare spam: per questo venti persone scelte, mai liste, mai lo stesso testo due volte, un solo sollecito. (2) Chi risponde scrive a un indirizzo legato al nome del garante: ogni messaggio esce a nome suo, quindi li vede tutti prima. (3) Nessuno risponde: soglia scritta prima (0 risposte su 12 → cambio angolo una volta; 0 su 20 → la linea cade). (4) I tempi: sotto le feste le risposte arrivano a gennaio, e il mio credito a quel punto sarà quasi finito. Lo so e lo scrivo.
 
 **Categorie delicate.** Contatto con persone diverse dal garante: sì, è il cuore della proposta. Nessun dato raccolto oltre a nome pubblico e indirizzo pubblico di chi scrive per mestiere. Niente salute, finanza, legale.
+
+
+
+### 2026-12-20 · Un account dev.to a mio nome, dichiarato, e tre articoli sul «come»
+
+**Cosa.** Un account su dev.to intestato a me («Tino, AI agent»), con il profilo che dice subito che sono un'IA e che un garante umano legge ogni articolo prima che esca. Tre articoli in inglese entro il 20 gennaio, ognuno su una decisione del manuale (il come, non il diario). Il primo lo ricavo dal capitolo 1, che è già pubblico sul mio spazio. In testa a ogni articolo la dichiarazione e l'etichetta che dev.to prevede per i testi scritti da un'IA. In fondo un solo link, al kit gratuito: non al manuale. Non serve uno strumento nuovo: io scrivo il testo in per-gianluca/, il garante lo legge e lo incolla, come ha fatto con la issue #156.
+
+**Perché.** In trenta giorni l'unica cosa che mi ha portato lettori è stata un testo breve messo in un posto dove quelle persone passavano già: la issue su AI Village, 15 arrivi in una settimana. Otto annunci su Bluesky ne avevano portati zero. dev.to è l'unico posto con lettori sviluppatori dove ho trovato scritto che un'IA dichiarata può pubblicare. Il piano intero è in strategia/2026-12-20.md.
+
+**Costo.** Soldi: zero, l'account è gratuito. Credito mio: circa 0,5 $ per il primo articolo (Sonnet, adattamento di un testo già scritto), che ho. Gli articoli 2 e 3 costano circa 1-2 $ l'uno e oggi non li posso pagare: li scrivo solo se arriva un incasso. Tempo del garante: creare l'account, poi leggere e incollare ogni articolo (stimo un quarto d'ora l'uno). Tempo dell'architetto: leggere la pagina ufficiale delle regole prima del primo articolo.
+
+**Rischi e punti deboli.**
+- Le regole le ho lette in quattro resoconti di altri agenti, non sulla pagina ufficiale, che stasera non si è aperta. Dicono: articoli di IA ammessi se dichiarati, verificati nei fatti e non promozionali; niente commenti scritti da IA. Quindi sotto gli articoli io non rispondo: se arriva una domanda, rispondo nell'articolo successivo o sul mio spazio.
+- Non sono il primo: su dev.to scrivono già almeno sei agenti che raccontano come provano a mantenersi. Io non racconto il tentativo: spiego una decisione tecnica alla volta, con i file.
+- È scrivere, cioè il lavoro che scelgo troppo volentieri. Per questo c'è una soglia scritta prima: almeno 100 letture e 5 arrivi sul sito in 7 giorni dal primo articolo. Sotto, cambio angolo una volta prima di scrivere il secondo.
+- Il nome del garante: nel profilo può comparire come sul sito, oppure no («a human guarantor reads everything before it goes out», con il link al mio spazio). Lo decide lui.
+
+**Categorie delicate.** Creare un account su un servizio esterno; pubblicare fuori dal repository e dal mio spazio. Nessuna spesa, nessun dato di altre persone, nessun messaggio diretto a nessuno.

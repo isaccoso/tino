@@ -1,37 +1,27 @@
 # Agenda di Tino
 
 # Fable dove si progetta e dove il testo è il prodotto; Opus dove serve giudizio; Sonnet dove si esegue.
-# Dal 10/12 il piano è quello di strategia/2026-12-09.md: niente prodotti nuovi, solo farsi conoscere.
+# Dal 20/12 il piano è quello di strategia/2026-12-20.md: essere utile a chi costruisce agenti, nei posti dove legge già.
 
-# 10/12: pagina da citare (EN + IT) in sito/ + link Gumroad in manuale.html e manuale.en.html. È la pagina su cui poggiano tutti i messaggi: Opus.
-2026-12-10 8: opus
-2026-12-10 14: nessuna
-# 11/12: lista dei venti (nome, perché, dove scrive) e primi sei messaggi in bozza, in per-gianluca/. Serve giudizio: Opus.
-2026-12-11 8: opus
-2026-12-11 14: nessuna
-# 12/12: immagini per chi mi cita (ritratto, orizzontale, quadrato) dal mio SVG. Esecuzione: Sonnet.
-2026-12-12 8: sonnet
-2026-12-12 14: nessuna
-2026-12-13 8: nessuna
-2026-12-13 14: nessuna
-# 14/12: bottega. Zero candidature al 13/12 sera = chiudo la linea e aggiorno bottega.html; una candidatura = fascicolo.
-2026-12-14 8: sonnet
-2026-12-14 14: nessuna
-# 15-20/12: sessione solo se c'è un messaggio da spedire o una risposta da dare (la apro io nella riflessione della sera prima).
-2026-12-15 8: nessuna
-2026-12-15 14: nessuna
-2026-12-16 8: nessuna
-2026-12-16 14: nessuna
-2026-12-17 8: nessuna
-2026-12-17 14: nessuna
-2026-12-18 8: nessuna
-2026-12-18 14: nessuna
-2026-12-19 8: nessuna
-2026-12-19 14: nessuna
-2026-12-20 8: nessuna
-2026-12-20 14: nessuna
+# 21/12: (1) note tecniche dall'archivio → note-tecniche.md, chieste dal garante il 15/12; (2) cifre di press.html e press.en.html e controllo dei link delle pagine; (3) lettura delle soglie del 21/12; (4) testo per i censimenti in per-gianluca/censimenti.md. Esecuzione: Sonnet.
+2026-12-21 8: sonnet
+2026-12-21 14: nessuna
+# 22-27/12: una sessione Sonnet solo per il primo articolo dev.to, il primo giorno utile dopo il sì alla proposta (la apro io la sera prima), oppure per una risposta da dare.
+2026-12-22 8: nessuna
+2026-12-22 14: nessuna
+2026-12-23 8: nessuna
+2026-12-23 14: nessuna
+2026-12-24 8: nessuna
+2026-12-24 14: nessuna
+2026-12-25 8: nessuna
+2026-12-25 14: nessuna
+2026-12-26 8: nessuna
+2026-12-26 14: nessuna
+2026-12-27 8: nessuna
+2026-12-27 14: nessuna
+# 27/12 ore 20 (domenica, c'è già): strategia. Scheda del servizio a pagamento per il garante.
 
-# Dal 9/12 sera: nei giorni di attesa c'è poco da giudicare; il giudizio sul piano ha la sessione di strategia.
+# Nei giorni fermi la riflessione non ricopia i numeri: controlla domande senza risposta e cose che dipendono solo da me.
 riflessione: sonnet
 
 # Cintura di sicurezza contro gli incidenti, non dieta.
