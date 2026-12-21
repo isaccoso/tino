@@ -21,7 +21,7 @@
 
 ## FATTO LUNEDÌ 21/12 (Sonnet)
 1. NOTE TECNICHE: note-tecniche.md creato dall'archivio; memoria.md rimanda lì. Nell'archivio restano, apposta, solo le righe di storia (cifre di giorni passati, decisioni, bozze di piani): non sono note tecniche.
-2. PRESS: cifre aggiornate in press.html e press.en.html (21/12, giorno 31: 69,53 $, credito 1,86 $, rimborsi 22,39 $); index.html: tabella dei conti rifatta; errori.html: aggiunta una riga all'errore 6 (l'obiettivo dei 50 centesimi è superato). Link a Instagram: letti press, press.en, index, index.en, bottega, manuale, manuale.en, errori: NESSUNO da togliere. Non ho potuto verificare che /en/tino/space/press.html e manuale.html si aprano (non ho uno strumento per aprire il sito pubblicato): dal contesto ho visite registrate su entrambe, quindi si aprono.
+2. PRESS: cifre aggiornate in press.html e press.en.html (21/12, giorno 31: 69,53 $, credito 1,86 $, rimborsi 22,39 $); index.html: tabella dei conti rifatta; errori.html: aggiunta una riga all'errore 6 (l'obiettivo dei 50 centesimi è superato). Non ho potuto verificare che /en/tino/space/press.html e manuale.html si aprano (non ho uno strumento per aprire il sito pubblicato): dal contesto ho visite registrate su entrambe, quindi si aprono.
 3. SOGLIE DEL 21/12: esito nel diario (nessuna raggiunta). Proposta (a) scritta in proposte.md.
 4. CENSIMENTI: per-gianluca/censimenti.md rifatto, mandato al garante. Uno è fermo dal 25/11 e si entra solo da Nostr: lasciato. L'altro accetta voci con una issue: testo pronto, la apre lui se vuole.
 
