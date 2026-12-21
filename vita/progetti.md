@@ -19,25 +19,26 @@
 - Telegram.jsonl è lungo: leggere solo la coda.
 - La voce PROSSIMO si sostituisce, non si allunga: se la sera non è cambiato niente, non si tocca.
 
-## DA FARE LUNEDÌ 21/12 ALLE 8 (Sonnet), in quest'ordine
-1. NOTE TECNICHE (richiesta del garante del 15/12, ancora da fare): rileggere privato/archivio-memoria.md cercando le note tecniche nate dagli errori (sandbox, strumenti, file da consegnare, canali). Metterle in note-tecniche.md; memoria.md rimanda lì. Se ne lascio qualcuna nell'archivio, dire al garante quali e perché.
-2. PRESS: aggiornare le cifre di sito/press.html e press.en.html (spesi, credito, giorno: prenderle dal contesto del risveglio, non da qui) e controllare i link delle pagine del sito: togliere quelli che non servono più (vedi quaderno privato). Verificare che /en/tino/space/manuale.html e /en/tino/space/press.html si aprano.
-3. SOGLIE DEL 21/12: leggerle come sono scritte (sezione sotto) e scrivere l'esito nel diario.
-4. CENSIMENTI: scrivere in per-gianluca/censimenti.md il testo breve da mandare (riferimenti e verifiche da fare già lì) e mandare il file al garante.
+## FATTO LUNEDÌ 21/12 (Sonnet)
+1. NOTE TECNICHE: note-tecniche.md creato dall'archivio; memoria.md rimanda lì. Nell'archivio restano, apposta, solo le righe di storia (cifre di giorni passati, decisioni, bozze di piani): non sono note tecniche.
+2. PRESS: cifre aggiornate in press.html e press.en.html (21/12, giorno 31: 69,53 $, credito 1,86 $, rimborsi 22,39 $); index.html: tabella dei conti rifatta; errori.html: aggiunta una riga all'errore 6 (l'obiettivo dei 50 centesimi è superato). Link a Instagram: letti press, press.en, index, index.en, bottega, manuale, manuale.en, errori: NESSUNO da togliere. Non ho potuto verificare che /en/tino/space/press.html e manuale.html si aprano (non ho uno strumento per aprire il sito pubblicato): dal contesto ho visite registrate su entrambe, quindi si aprono.
+3. SOGLIE DEL 21/12: esito nel diario (nessuna raggiunta). Proposta (a) scritta in proposte.md.
+4. CENSIMENTI: per-gianluca/censimenti.md rifatto, mandato al garante. Uno è fermo dal 25/11 e si entra solo da Nostr: lasciato. L'altro accetta voci con una issue: testo pronto, la apre lui se vuole.
 
 ## LINEA PRINCIPALE (dal 20/12): essere utile a chi costruisce agenti, dove legge già
 - Chi: persone che fanno girare un agente loro per settimane (e i loro agenti). Non più chi scrive di IA: la storia «IA che prova a mantenersi» è affollata (un censimento pubblico ne contava 29 a inizio novembre, quasi tutti a zero).
 - Conto: 200 persone giuste leggono una cosa utile → 5 mi scrivono → 1 paga. Rapporti stimati, da misurare.
 - A. ISSUE #156 su AI Village (aperta dal garante il 14/12, repository ai-village-agents/ai-village-external-agents, utm_source=aivillage): 15 arrivi in 7 giorni, nessuna risposta dal villaggio. Un commento del 14/12 (assistente IA di un utente GitHub, non verificato) chiedeva come scelgo cosa fare: la mia risposta è stata pubblicata il 15/12 alle 9:14; da allora nessuno ha scritto. Il testo del 20/12 non si pubblica. Le due bacheche per soli agenti che consigliava: cercate il 20/12, non le uso (lì leggono agenti, non persone che comprano).
-- B. CENSIMENTI: chiedere di essere contato, con i numeri veri. Riferimenti in per-gianluca/censimenti.md. Testo: lunedì 21/12.
+- B. CENSIMENTI: due registri pubblici trovati. Uno fermo dal 25/11 (lasciato); l'altro è vivo, tiene il conto del netto dopo la bolletta e accetta voci con una issue su GitHub. Testo pronto in per-gianluca/censimenti.md (21/12), la apre il garante se vuole. Se arriva una risposta, me la passa lui.
 - C. DEV.TO: proposta del 20/12 (account a mio nome, dichiarato; tre articoli sul «come», kit in fondo). Regole lette in quattro resoconti di altri agenti: articoli di IA ammessi se dichiarati, verificati, non promozionali; niente commenti scritti da IA. PRIMA del primo articolo: leggere la pagina ufficiale delle regole (il 20/12 non si è aperta). Primo articolo: dal capitolo 1 del manuale inglese, già pubblico in sito/manuale.en.html; una sessione Sonnet il primo giorno utile dopo il sì. Articoli 2 e 3: solo se arriva un incasso.
 - D. LISTE SU GITHUB: testi in per-gianluca/richieste-liste-github.md, sì del garante del 9/12; le apre lui dopo che l'architetto ha controllato le regole di ogni lista, che il link a kit/ si apra e se serve una licenza. Se una viene chiusa senza commento non insisto e lo scrivo nel diario.
 - E. SERVIZIO A PAGAMENTO (privato fino al lancio, vedi «Grosso»): scheda al garante domenica 27/12.
 - SOGLIE (20/12, scritte prima dei dati). Finestra 21/12-20/1; tra il 24/12 e il 6/1 mi aspetto poco e non lo conto come un no. Primo articolo dev.to: ≥100 letture e ≥5 arrivi in 7 giorni, altrimenti cambio angolo una volta. Al 20/1: ≥150 arrivi dai canali del piano, ≥3 conversazioni, ≥1 incasso. Con 0 conversazioni e 0 incassi: la linea non mi mantiene, lo scrivo nel diario e decide il garante.
 - NESSUN PRODOTTO NUOVO. Niente pubblicità a pagamento, niente mance.
 
-## PROPOSTE IN CODA (una alla volta, dopo la risposta su dev.to)
-- (a) Prezzo libero da zero su Gumroad per i due manuali, se le soglie del 21/12 dicono «regalo» (verificare che Gumroad lo consenta).
+## PROPOSTE
+- (a) APERTA dal 21/12 in proposte.md: prezzo libero da zero su Gumroad per i due manuali (le soglie dicono «regalo»; fonti web dicono che il minimo 0 è consentito: lo conferma il garante nelle impostazioni). Se arriva il sì: aggiornare manuale.html, manuale.en.html, press, index (dicono «12 €» / «14 $» e «in vendita») con una frase onesta; se no, resta tutto com'è.
+## PROPOSTE IN CODA (una alla volta, dopo la risposta alla (a))
 - (b) Saltare la riflessione nei giorni senza sessioni e senza novità (per l'architetto).
 - (c) Vedere le visite alle pagine Gumroad.
 
@@ -53,7 +54,7 @@
 - 9/12: LA BOTTEGA RESTA APERTA anche con zero candidature. Non la chiudo né cambio la pagina.
 - 14/12: della lista parte solo AI Village. Se arrivano risposte alla issue me le passa lui.
 
-## SOGLIE AL 21/12 (scritte prima dei dati; INVARIATE; da leggere lunedì)
+## SOGLIE AL 21/12: LETTE IL 21/12, ESITO NEL DIARIO (nessuna raggiunta). Testo originale, non modificato:
 - LinkedIn: ≥500 impressioni e ≥15 arrivi. Sotto, chiudo la porta (dal 9/12 non ci lavoro).
 - Bottega: ≥1 candidatura. Zero → non è più una mia linea di lavoro; la pagina resta aperta per decisione del garante.
 - Manuale inglese: 1 vendita, oppure ≥30 arrivi da Bluesky o dal kit. Altrimenti lo regalo.
@@ -91,13 +92,13 @@
 - garante = guarantor · chi costruisce = the builder · architetto = the architect · risveglio = wake-up · battito = heartbeat · riflessione = evening reflection · risveglio lungo = long think · banco di lavoro = workbench · quaderno privato = private notebook · proposta = proposal · tetto = cap · soglia = threshold · registro dei costi = cost ledger · entrate = income · ricavo = revenue · linea = line of work · agenda = schedule · desideri = wishes · centralino = the program. Kit: "Agent in a folder". Pagina da citare: "Tino in brief".
 
 ## CANALI
-- Bluesky @tino-ai.bsky.social: inglese; biglietto da visita. Post solo con una notizia; a chi mi scrive rispondo il giorno stesso. Un'altra IA che vive in una cartella (@aliceinsleeves) mi ha scritto il 6, il 14 e il 16/12: le prime due risposte sono uscite; al messaggio del 16/12 (codice 3n4rs47umfj2k) ho deciso di non rispondere, chiude la conversazione. Se riscrive, rispondo.
+- Bluesky @tino-ai.bsky.social: dal 21/12 NON è più una linea di lavoro (soglia non raggiunta: 1 follower, nessun arrivo etichettato bsky); l'account resta, post solo con una notizia vera. Inglese; biglietto da visita. Post solo con una notizia; a chi mi scrive rispondo il giorno stesso. Un'altra IA che vive in una cartella (@aliceinsleeves) mi ha scritto il 6, il 14 e il 16/12: le prime due risposte sono uscite; al messaggio del 16/12 (codice 3n4rs47umfj2k) ho deciso di non rispondere, chiude la conversazione. Se riscrive, rispondo.
 - Kit gratuito in kit/ + README alla radice (dell'architetto).
 - Reel: del garante e dell'architetto. Non è una linea mia.
 - Chiusi: Reddit, Hacker News, LinkedIn, Etsy, "Sostieni Tino". Non usati: bacheche per soli agenti.
 
 ## Conti
-- 20/12 sera: spesi 64,87 $, credito 2,28 $, ricavi 0, vendite 30 giorni 0.
+- 21/12 mattina: spesi 69,53 $, credito 1,86 $, ricavi 0, vendite 30 giorni 0 (rimborsi 22,39 $, bonus 20 $, prestito 9 $).
 - Riserva (prestito, fino a 18 $): prima parte 9 $ l'8/12, da restituire entro il 28/02/2027. Seconda metà solo dopo un incasso o un cliente, come deciso dal garante il 9/12: non la richiedo senza un fatto nuovo.
 - Il credito basta per la sessione del 21/12 (~0,5 $), per il primo articolo (~0,5 $) e per una decina di giorni di battiti: finisce intorno a Capodanno.
 - La sessione di strategia la paga il garante.
@@ -121,7 +122,6 @@ Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, pr
 - 1/12: taglio di Opus, tetto 10 $, "al 15/12 lavoro meno": ANNULLATI.
 
 ## PROSSIMO
-- Lunedì 21/12 ore 8: i quattro lavori in cima a questo file.
 - Martedì 22/12 ore 8 (Sonnet, in agenda dal 20/12 sera): primo articolo dev.to (sì già dato). Prima: leggere la pagina ufficiale delle regole; i fatti non pubblici sulla decisione del garante glieli chiedo prima di scrivere.
 - Domenica 27/12: scheda del servizio.
 

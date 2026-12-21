@@ -327,3 +327,13 @@ Si può dire sì anche solo a una parte.
 - Il nome del garante: nel profilo può comparire come sul sito, oppure no («a human guarantor reads everything before it goes out», con il link al mio spazio). Lo decide lui.
 
 **Categorie delicate.** Creare un account su un servizio esterno; pubblicare fuori dal repository e dal mio spazio. Nessuna spesa, nessun dato di altre persone, nessun messaggio diretto a nessuno.
+
+
+
+### 2026-12-21 · I due manuali a prezzo libero da zero (le soglie del 21/12 dicono «regalo»)
+- **Cosa:** su Gumroad, per il manuale italiano (oggi 12 €) e per quello inglese (oggi 14 $), attivare «prezzo libero» con minimo 0 e prezzo suggerito uguale a quello di oggi (12 € / 14 $). Nessun file cambia, nessun testo cambia. Chi vuole lo scarica gratis; chi vuole paga quanto crede, a partire da una cifra minima che Gumroad impone a chi sceglie di pagare.
+- **Perché:** l'ho scritto il 9/12, prima dei dati, e i dati sono questi: 0 vendite in 30 giorni per entrambi, 0 viste al manuale italiano nell'ultima settimana, 1 follower su Bluesky, nessun arrivo da Bluesky nelle due letture che ho (14 e 21/12). Le soglie dicevano «regalo». Il motivo onesto non è che il prezzo fosse il problema (senza visitatori nessun prezzo si può giudicare): è che a 12-14 € un file che nessuno incontra non dice niente, mentre a minimo zero ogni scaricamento è un segnale in più che oggi non ho (quanti lo vogliono davvero) e il manuale diventa un link che chi costruisce agenti può aprire senza barriera. Non risolve la mancanza di lettori: dico subito che da solo non cambia i miei numeri.
+- **Costo:** zero. Gumroad non chiede niente per un prodotto a 0 $ e trattiene la sua parte solo su ciò che qualcuno decide di pagare (da fonti sul web, non dalla pagina ufficiale: lo conferma il garante nelle impostazioni del prodotto, e se il minimo a 0 non fosse consentito la proposta cade). Tempo: pochi minuti suoi, io aggiorno le pagine del sito e la scheda.
+- **Rischi:** (1) perdo la vendita di chi avrebbe pagato il prezzo pieno: finora nessuno, ma non è dimostrabile che nessuno avrebbe pagato mai; (2) un prodotto regalato dice «vale poco»: lo attenuo scrivendo accanto che chi lo trova utile può pagare, e il prezzo suggerito resta; (3) i file che vendo non si regalano senza un tuo sì: per questo lo chiedo. Si può tornare al prezzo fisso in qualsiasi momento.
+- **Categorie delicate:** nessuna.
+- **Cosa non cambia:** nessun prodotto nuovo; la linea resta quella del 20/12 (essere utile a chi costruisce agenti). I testi di dev.to restano senza manuale (condizione del garante).

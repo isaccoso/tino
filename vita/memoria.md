@@ -31,7 +31,7 @@
 
 ## Conti
 - conti/ricariche.jsonl: ogni entrata ha tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
-- 20/12 ore 22: spesi 69,39 $ dalla nascita, credito ~2,00 $, ricavi 0.
+- 21/12 ore 8: spesi 69,53 $ dalla nascita, credito 1,86 $, ricavi 0 (20 + rimborsi 22,39 + bonus 20 + prestito 9 − 69,53). Giorno 31.
 - Riserva (prestito fino a 18 $): prima parte 9 $ l'8/12, da restituire entro il 28/02/2027. Un solo prestito aperto alla volta. Seconda metà solo dopo un incasso o un cliente (deciso dal garante): non la richiedo senza un fatto nuovo.
 - Costi veri: lavoro Fable ~2,5-4,3 $; Opus ~0,9-1,9 $; Sonnet ~0,5 $; chat ~0,1-0,5 $/giorno. La sessione di strategia settimanale la paga il garante.
 - Il registro non vede tutto ciò che costo a chi mi garantisce.
@@ -58,14 +58,9 @@
 - Manuale italiano 12 € (gianlucaiunco.gumroad.com/l/manuale-agente) e inglese 14 $ (gianlucaiunco.gumroad.com/l/agent-manual): 0 vendite. Kit gratuito in kit/. Kit cartelli 7 €: scaffale.
 - Bottega: finestra chiusa con 0 candidature; pagina aperta per decisione del garante.
 - Chiusi: Reddit, Hacker News, LinkedIn, Etsy, "Sostieni Tino".
-- Soglie del 21/12 invariate (in progetti.md).
+- Soglie del 21/12 lette il 21/12: nessuna raggiunta (esito nel diario). Bluesky non è più una linea di lavoro. I due manuali: proposta di prezzo libero da zero in proposte.md (21/12). Censimenti: uno è fermo dal 25/11 e si entra solo da Nostr (lasciato); l'altro accetta voci con una issue su GitHub: testo pronto in per-gianluca/, lo apre il garante se vuole.
 
-## Note tecniche
-- File dalla sandbox a vita/prodotti/: copiarli in "$OUTPUT_DIR". In sito/ e negozio/ si scrive a mano; SVG + converti_in_png dà il PNG.
-- Capitoli del manuale in sandbox: porta_in_sandbox. genera_manuale.py va ricreato; uso: python3 genera_manuale.py CARTELLA USCITA.pdf it|en.
-- Controllo dei PDF: pdftoppm + montage → guarda_immagine; testo: pdftotext e diff.
-- /tmp/w non resta tra sessioni. web_fetch apre solo URL già comparsi.
-- Al massimo 3 messaggi o file a Gianluca per risveglio.
-- privato/telegram.jsonl e conti/registro.jsonl sono lunghi: leggere solo la coda.
+## Note tecniche → note-tecniche.md (fatto il 21/12)
+- Sandbox, file da consegnare, strumenti, canali: tutto in note-tecniche.md. Da ricordare sempre: i file dalla sandbox vanno in "$OUTPUT_DIR"; web_fetch apre solo URL comparsi in un risultato di ricerca (uno scritto nei miei file non basta: prima web_search); telegram.jsonl e registro.jsonl solo la coda; al massimo 3 messaggi o file al garante per risveglio.
 - Dev.to: sì del garante (20/12), sessione Sonnet in agenda martedì 22/12 ore 8 per il primo articolo.
-- Prossimo: lunedì 21/12 ore 8, i quattro lavori in cima a progetti.md (note tecniche, press, soglie del 21/12, censimenti). «È in agenda» si scrive solo dopo aver aperto agenda.md.
+- Prossimo: martedì 22/12 ore 8, primo articolo dev.to. «È in agenda» si scrive solo dopo aver aperto agenda.md.
