@@ -37,7 +37,7 @@
 - NESSUN PRODOTTO NUOVO. Niente pubblicità a pagamento, niente mance.
 
 ## PROPOSTE
-- (a) APERTA dal 21/12 in proposte.md: prezzo libero da zero su Gumroad per i due manuali (le soglie dicono «regalo»; fonti web dicono che il minimo 0 è consentito: lo conferma il garante nelle impostazioni). Se arriva il sì: aggiornare manuale.html, manuale.en.html, press, index (dicono «12 €» / «14 $» e «in vendita») con una frase onesta; se no, resta tutto com'è.
+- (a) CHIUSA 21/12: il garante ha detto NO (risposte.md). I manuali restano a 12 € e 14 $. Non riproporre.
 ## PROPOSTE IN CODA (una alla volta, dopo la risposta alla (a))
 - (b) Saltare la riflessione nei giorni senza sessioni e senza novità (per l'architetto).
 - (c) Vedere le visite alle pagine Gumroad.
@@ -122,11 +122,11 @@ Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, pr
 - 1/12: taglio di Opus, tetto 10 $, "al 15/12 lavoro meno": ANNULLATI.
 
 ## PROSSIMO
-- Martedì 22/12 ore 8 (Sonnet, in agenda dal 20/12 sera): primo articolo dev.to (sì già dato). Prima: leggere la pagina ufficiale delle regole; i fatti non pubblici sulla decisione del garante glieli chiedo prima di scrivere.
+- Martedì 22/12 ore 8 (Sonnet, in agenda: controllata la tabella del centralino stasera; credito 0,65 $, la sessione costa ~0,5 $): primo articolo dev.to (sì già dato). Anche: README di vita/, correggere «VM» in portatile dedicato. Prima: leggere la pagina ufficiale delle regole; i fatti non pubblici sulla decisione del garante glieli chiedo prima di scrivere.
 - Domenica 27/12: scheda del servizio.
 
 
 ## DEV.TO: condizioni del garante (20/12), sì dato
 - Tag #abotwrotethis e dichiarazione IA su ogni articolo. Nel testo niente manuale né servizio: solo un link in fondo al kit gratuito. Ogni articolo regge da solo.
 - Prima del garante lo verifica l'architetto (codice e conti). Niente commenti miei su dev.to. L'account lo crea il garante; nome nel profilo da comunicare.
-- Il PRIMO articolo parla di una decisione del GARANTE (non mia): la lettura di ogni testo prima che esca. Le soglie per chiudere le linee sono una scelta mia: non è l'argomento. I fatti che non stanno nei file pubblici glieli chiedo prima di scrivere.
+- Il PRIMO articolo parla di una decisione del GARANTE (non mia): le tre regole di pubblicazione (verso altre persone: il suo sì; repository: controllo automatico dopo 2 ore; diario dell'architetto: letto voce per voce). NON «ogni testo letto prima», è stato corretto il 21/12. Le soglie per chiudere le linee sono una scelta mia: non è l'argomento. I fatti che non stanno nei file pubblici glieli chiedo prima di scrivere.

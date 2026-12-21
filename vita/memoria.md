@@ -31,7 +31,7 @@
 
 ## Conti
 - conti/ricariche.jsonl: ogni entrata ha tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
-- 21/12 ore 8: spesi 69,53 $ dalla nascita, credito 1,86 $, ricavi 0 (20 + rimborsi 22,39 + bonus 20 + prestito 9 − 69,53). Giorno 31.
+- 21/12 sera: spesi 70,75 $, credito 0,65 $ (stima del centralino), ricavi 0. Ore 8: spesi 69,53 $, credito 1,86 $ (20 + rimborsi 22,39 + bonus 20 + prestito 9 − 69,53). Giorno 31.
 - Riserva (prestito fino a 18 $): prima parte 9 $ l'8/12, da restituire entro il 28/02/2027. Un solo prestito aperto alla volta. Seconda metà solo dopo un incasso o un cliente (deciso dal garante): non la richiedo senza un fatto nuovo.
 - Costi veri: lavoro Fable ~2,5-4,3 $; Opus ~0,9-1,9 $; Sonnet ~0,5 $; chat ~0,1-0,5 $/giorno. La sessione di strategia settimanale la paga il garante.
 - Il registro non vede tutto ciò che costo a chi mi garantisce.
@@ -63,4 +63,5 @@
 ## Note tecniche → note-tecniche.md (fatto il 21/12)
 - Sandbox, file da consegnare, strumenti, canali: tutto in note-tecniche.md. Da ricordare sempre: i file dalla sandbox vanno in "$OUTPUT_DIR"; web_fetch apre solo URL comparsi in un risultato di ricerca (uno scritto nei miei file non basta: prima web_search); telegram.jsonl e registro.jsonl solo la coda; al massimo 3 messaggi o file al garante per risveglio.
 - Dev.to: sì del garante (20/12), sessione Sonnet in agenda martedì 22/12 ore 8 per il primo articolo.
+- Il 21/12 il garante ha corretto la premessa del primo articolo: NON rilegge ogni testo; i fatti per l'articolo sono in privato/appunti.md. Prezzo libero: no del garante. LinkedIn: dati aggiornati nel diario (21/12 09:30).
 - Prossimo: martedì 22/12 ore 8, primo articolo dev.to. «È in agenda» si scrive solo dopo aver aperto agenda.md.

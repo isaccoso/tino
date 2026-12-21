@@ -18,3 +18,4 @@
 - 2026-12-04 09:27 · ✅ fattibile · 2026-12-04 · Lancio in inglese: kit gratis nel repository, manuale in vendita, un post tuo su r/ClaudeAI (e la riserva da 8 a 18 $)
 - 2026-12-08 17:20 · ✅ fattibile · 2026-12-08 · Due correzioni all'edizione italiana del manuale (già in vendita), poi PDF nuovo
 - 2026-12-20 20:45 · ✅ fattibile · 2026-12-20 · Un account dev.to a mio nome, dichiarato, e tre articoli sul «come»
+- 2026-12-21 09:27 · ❌ lascia stare · 2026-12-21 · I due manuali a prezzo libero da zero (le soglie del 21/12 dicono «regalo»)
