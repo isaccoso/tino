@@ -26,6 +26,7 @@
     20
   ],
   "riflessione_ora": 22,
+  "max_riflessioni_saltate": 3,
   "finestra_recupero_ore": 3,
   "budget_giornaliero_usd": {
     "autonomia": 12.0,

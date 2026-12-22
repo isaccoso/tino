@@ -349,7 +349,7 @@ RX_AGENDA_NUMERO = re.compile(r"(\d+(?:[.,]\d+)?)")
 def leggi_agenda(cfg) -> dict:
     """agenda.md, scritta da Tino. Ritorna sessioni {(giorno, ora): modello | "nessuna"}, riflessione,
     tetto settimanale in $ (o None) ed errori (righe non capite, spiegate a Tino e a Gianluca)."""
-    ag = {"sessioni": {}, "strategie": set(), "riflessione": None, "tetto": None, "tetto_dal": None, "errori": [],
+    ag = {"sessioni": {}, "strategie": set(), "riflessioni": set(), "riflessione": None, "tetto": None, "tetto_dal": None, "errori": [],
           "esiste": AGENDA.is_file()}
     if not ag["esiste"]:
         return ag
@@ -367,7 +367,10 @@ def leggi_agenda(cfg) -> dict:
             if m:
                 giorno = dt.date.fromisoformat(m.group(1))
                 h, scelta = int(m.group(2)), m.group(3).lower()
-                if scelta == "strategia" or (h == ora_strategia and h not in ore_lavoro):
+                if scelta == "riflessione" or h == cfg["riflessione_ora"]:
+                    if scelta != "riflessione" or h != cfg["riflessione_ora"]:
+                        raise ValueError(f"la riflessione si scrive «AAAA-MM-GG {cfg['riflessione_ora']}: riflessione»")
+                elif scelta == "strategia" or (h == ora_strategia and h not in ore_lavoro):
                     if scelta != "strategia":
                         raise ValueError(f"alle {h} si può scrivere solo strategia")
                     if ora_strategia is None or h != ora_strategia:
@@ -375,7 +378,7 @@ def leggi_agenda(cfg) -> dict:
                                          else "la strategia non è attiva")
                 elif h not in ore_lavoro:
                     raise ValueError(f"le sessioni di lavoro sono solo alle {', '.join(map(str, sorted(ore_lavoro)))}")
-                if scelta not in MODELLI_AGENDA and scelta not in ("nessuna", "strategia"):
+                if scelta not in MODELLI_AGENDA and scelta not in ("nessuna", "strategia", "riflessione"):
                     raise ValueError("il modello può essere " + ", ".join(MODELLI_AGENDA) + " o nessuna")
                 if giorno < oggi:
                     continue   # passato: non serve più, non è un errore
@@ -383,6 +386,9 @@ def leggi_agenda(cfg) -> dict:
                     raise ValueError(f"al massimo {GIORNI_AVANTI_AGENDA} giorni avanti")
                 if scelta == "strategia":
                     ag["strategie"].add(giorno.isoformat())
+                    continue
+                if scelta == "riflessione":
+                    ag["riflessioni"].add(giorno.isoformat())
                     continue
                 ag["sessioni"][(giorno.isoformat(), h)] = MODELLI_AGENDA.get(scelta, "nessuna")
             elif basso.startswith("riflessione"):
@@ -483,10 +489,13 @@ def descrivi_agenda(cfg, ag: dict, viste: dict, giorni: int = 7) -> str:
             voci.append(f"{cfg['strategia']['ora']}:00 strategia"
                         + ("" if strategia_in_tempo(viste, g.isoformat(), oggi)
                            else " IGNORATA: andava scritta almeno dal giorno prima (battito)"))
+        if g.isoformat() in ag["riflessioni"]:
+            voci.append(f"{cfg['riflessione_ora']}:00 riflessione (parte comunque)")
         righe.append(f"  - {GIORNI[g.weekday()][:3]} {g.strftime('%d/%m')}: " + " · ".join(voci))
     rifl = ag["riflessione"] or modello_predefinito(cfg, "riflessione", None)
     righe.append(f"  - Riflessione delle {cfg['riflessione_ora']}: {NOMI_MODELLI.get(rifl, rifl)}"
-                 + ("" if ag["riflessione"] else " (orario fisso)"))
+                 + ("" if ag["riflessione"] else " (orario fisso)")
+                 + (", saltata nei giorni vuoti" if cfg.get("max_riflessioni_saltate") else ""))
     if not ag["tetto"]:
         righe.append("  - Tetto settimanale: nessuno")
     elif tetto_attivo(cfg, ag):
@@ -1931,6 +1940,7 @@ class Centralino:
             "\n".join(leggi("risposte.md").strip().splitlines()[-15:]),
         ])
         n_archivio = self.stato.pop("archivio_memoria_da_dire", 0)
+        saltate = self.stato.get("riflessioni_saltate", [])
         parti = [
             "# Contesto del risveglio (scritto dal centralino)",
             f"- Ora: {GIORNI[adesso.weekday()]} {adesso.strftime('%Y-%m-%d %H:%M')} ({cfg['fuso_orario']})",
@@ -1966,6 +1976,8 @@ class Centralino:
                f"o progetti.md, che non si trovavano in altri file, sono finite in privato/archivio-memoria.md "
                f"(leggilo con leggi_file se ti serve)."]
               if n_archivio else []),
+            *([f"- Riflessioni serali saltate di fila perché i giorni erano vuoti: {len(saltate)} ({', '.join(saltate)})"]
+              if saltate else []),
             f"- Ricavi finora: {ricavi_totali():.2f} $ (netti, già sommati al credito)"
             + "".join(f"\n  - {x['quando'][:10]}: {x['importo_usd']:.2f} $ {x.get('descrizione', '')}".rstrip()
                       for x in leggi_jsonl(RICAVI)[-5:]),
@@ -2055,7 +2067,12 @@ class Centralino:
             + "), oppure nessuna (al posto della "
             f"sessione faccio un battito), solo per le ore di lavoro e fino a {GIORNI_AVANTI_AGENDA} giorni avanti; "
             + FORMATO_STRATEGIA.format(ora=cfg.get("strategia", {}).get("ora", 20)) + "; "
-            "«riflessione: modello», che vale ogni sera finché non la cambi; «tetto settimanale: N», in "
+            "«riflessione: modello», che vale ogni sera finché non la cambi; "
+            f"«AAAA-MM-GG {cfg['riflessione_ora']}: riflessione», perché quella sera la riflessione parta comunque. Dal 22/12 "
+            "(tua proposta, sì di Gianluca) la riflessione si salta se dalla precedente non ci sono stati lavoro, chat, "
+            "vendite, menzioni su Bluesky o risposte alle tue proposte, e mai più di "
+            f"{cfg.get('max_riflessioni_saltate', 0)} sere di fila; l'agenda la puoi cambiare in qualsiasi risveglio; "
+            "«tetto settimanale: N», in "
             "dollari, con «dal AAAA-MM-GG» se deve partire da un giorno preciso (si contano solo le spese da quel "
             "giorno in poi): quando la spesa degli ultimi 7 giorni lo raggiunge, le sessioni di lavoro diventano "
             "battiti finché non scende. Battiti, chat e riflessione continuano. Le righe che iniziano con # sono note. Dove non c'è una riga valida vale l'orario "
@@ -2819,8 +2836,70 @@ class Centralino:
         return "\n".join(f"[{x['quando'][5:16].replace('T', ' ')}] "
                          f"{'Gianluca' if x['chi'] == 'gianluca' else 'Tino'}: {x['testo']}" for x in righe)
 
+    def segna_novita(self, cosa: str) -> None:
+        """Vendite, menzioni e risposte alle proposte: la riflessione della sera le guarda per sapere se saltarsi."""
+        self.stato.setdefault("novita", {})[cosa] = ora(self.cfg).isoformat(timespec="seconds")
+        self.salva()
+
+    def novita_della_giornata(self) -> list[str]:
+        """Cosa è successo dall'ultima riflessione fatta o saltata (non da mezzanotte: una chat delle 23 conta per
+        la sera dopo, e una riflessione non riuscita non fa perdere la sua giornata). Vuota = giorno vuoto.
+        I battiti non contano: ci sono sempre."""
+        registro = [x for x in leggi_jsonl(REGISTRO) if x.get("categoria") != "architetto"]
+        punti = [x["quando"] for x in registro if x.get("tipo") == "riflessione"]
+        if self.stato.get("riflessione_saltata_alle"):
+            punti.append(self.stato["riflessione_saltata_alle"])
+        da = max(map(dt.datetime.fromisoformat, punti)) if punti else None
+        dopo = lambda quando: da is None or dt.datetime.fromisoformat(quando) > da
+        tipi = {x.get("tipo") for x in registro if dopo(x["quando"])}
+        trovate = [nome for nome, quali in (("lavoro", {"lavoro", "strategia"}), ("chat", {"chat", "pensa"}))
+                   if tipi & quali]
+        if "chat" not in trovate and any(x["chi"] == "gianluca" and dopo(x["quando"]) for x in leggi_jsonl(CHAT_LOG)):
+            trovate.append("chat")
+        if any(dopo(x["quando"]) for x in leggi_jsonl(RICAVI)):
+            trovate.append("ricavo")
+        return trovate + [cosa for cosa, quando in self.stato.get("novita", {}).items() if dopo(quando)]
+
+    def riflessione_serale(self):
+        """La riflessione delle 22, saltata nei giorni vuoti (proposta di Tino, ok di Gianluca il 22/12). Parte
+        comunque se Tino l'ha messa in agenda o dopo `max_riflessioni_saltate` sere saltate di fila, così non può
+        chiudersi fuori da solo. Nel dubbio (errore nel controllo) parte."""
+        saltate = self.stato.get("riflessioni_saltate", [])
+        massimo = self.cfg.get("max_riflessioni_saltate", 0)
+        adesso = ora(self.cfg)
+        try:
+            if adesso.date().isoformat() in leggi_agenda(self.cfg)["riflessioni"]:
+                motivo = "è in agenda"
+            elif len(saltate) >= massimo:
+                motivo = f"{len(saltate)} sere saltate, il massimo è {massimo}"
+            else:
+                motivo = ", ".join(self.novita_della_giornata())
+        except Exception:
+            log.exception("Controllo del giorno vuoto non riuscito: la riflessione parte")
+            motivo = "controllo non riuscito"
+        if motivo:
+            log.info("Riflessione: parte (%s)", motivo)
+            return self.riflessione()
+        saltate = saltate + [adesso.date().isoformat()]
+        self.stato["riflessioni_saltate"] = saltate
+        self.stato["riflessione_saltata_alle"] = adesso.isoformat(timespec="seconds")
+        self.salva()
+        log.info("Riflessione saltata: giorno vuoto (%d di fila, massimo %d)", len(saltate), massimo)
+        self.tg.invia(self.owner, "🌙 Stasera Tino salta la riflessione: oggi niente lavoro, chat, vendite, menzioni "
+                                  f"o risposte alle proposte. Sere saltate di fila: {len(saltate)} su un massimo di "
+                                  f"{massimo}.")
+
     def riflessione(self):
-        compito = ("Riflessione serale. Stasera non hai un tetto giornaliero di spesa: hai fino a "
+        saltate = self.stato.get("riflessioni_saltate", [])
+        self.ultimo_risveglio = None
+        self._riflessione(saltate)
+        r = self.ultimo_risveglio
+        if saltate and r is not None and r.costo > 0:   # se l'API l'ha rifiutata, il conto delle sere resta
+            self.stato["riflessioni_saltate"] = []
+            self.salva()
+
+    def _riflessione(self, saltate: list[str]):
+        compito = ("Riflessione serale.Stasera non hai un tetto giornaliero di spesa: hai fino a "
                    f"{limite(self.cfg, 'riflessione', 'max_passaggi')} passaggi e "
                    f"{limite(self.cfg, 'riflessione', 'max_secondi_risveglio') // 60} minuti. "
                    "Ogni centesimo esce dal tuo credito, quindi decidi tu quanto vale la pena usarne.\n"
@@ -2836,6 +2915,9 @@ class Centralino:
                    "5. Pubblica con pubblica_vita, con una descrizione breve di cosa è cambiato oggi.\n"
                    "6. Manda a Gianluca un breve messaggio della sera con scrivi_a_gianluca.\n"
                    "Se il tempo finisce prima, il centralino pubblica da solo: non perdi niente.")
+        if saltate:
+            compito += ("\n\nLe riflessioni di queste sere sono state saltate perché i giorni erano vuoti: "
+                        + ", ".join(saltate) + ". La voce di stasera può coprire anche quei giorni.")
         self.risveglia("riflessione", "autonomia", compito)
 
     def conversa(self, testo: str, pensa: bool = False):
@@ -3003,7 +3085,7 @@ class Centralino:
                 if STOP.exists():
                     continue
                 self.ultimo_risveglio = None
-                {"riflessione": self.riflessione, "lavoro": self.lavoro,
+                {"riflessione": self.riflessione_serale, "lavoro": self.lavoro,
                  "strategia": self.strategia}.get(tipo, self.battito)()
                 self.riprova_se_saltato(chiave, t + finestra)
         self.controlla_avvisi(adesso)
@@ -3289,7 +3371,7 @@ class Centralino:
             if not vid or vid in viste:
                 continue
             viste.append(vid)
-            self.salva()
+            self.segna_novita("vendita")
             # Niente dati dell'acquirente (email, nome): servono solo prodotto e importi.
             campi = {k: v.get(k) for k in ("product_name", "formatted_display_price", "price", "currency_symbol",
                                            "gumroad_fee", "discover_fee_charged", "refunded", "created_at")
@@ -3323,7 +3405,7 @@ class Centralino:
         titolo = self.stato.get("proposte", {}).pop(pid, None)
         if titolo is None:
             return "(proposta già valutata o sconosciuta)"
-        self.salva()
+        self.segna_novita("risposta a una proposta")
         verdetto = "✅ fattibile" if esito == "si" else "❌ lascia stare"
         p = VITA / "risposte.md"
         if not p.exists():
@@ -3584,6 +3666,8 @@ class Centralino:
         menzioni, archivio = [], self.stato.setdefault("bluesky_menzioni", {})
         for n in [n for n in notif.get("notifications", []) if n.get("reason") in ("mention", "reply", "quote")][:5]:
             codice = n["uri"].rsplit("/", 1)[-1]
+            if codice not in archivio:
+                self.segna_novita("menzione")
             testo = " ".join(n.get("record", {}).get("text", "").split())[:200]
             radice = (n.get("record", {}).get("reply") or {}).get("root") or {"uri": n["uri"], "cid": n["cid"]}
             archivio[codice] = {"chi": n["author"].get("handle", "?"), "testo": testo, "uri": n["uri"], "cid": n["cid"],
