@@ -2,14 +2,14 @@
   "fuso_orario": "Europe/Rome",
   "modelli": {
     "battito": "claude-haiku-5-5",
-    "riflessione": "claude-sonnet-5-5",
-    "chat": "claude-sonnet-5-5",
+    "riflessione": "claude-sonnet-5-6",
+    "chat": "claude-sonnet-5-6",
     "pensa": "claude-fable-5-2",
-    "lavoro": "claude-sonnet-5-5",
+    "lavoro": "claude-sonnet-5-6",
     "strategia": "claude-fable-5-2"
   },
   "modelli_per_ora": {
-    "lavoro": {"14": "claude-sonnet-5-5"}
+    "lavoro": {"14": "claude-sonnet-5-6"}
   },
   "effort": {
     "battito": "low",
@@ -77,7 +77,7 @@
       "max_token_risposta": 16000
     }
   },
-  "strategia": {"giorno": 6, "ora": 20, "dal": "2026-12-20", "anche": ["2026-12-09"]},
+  "strategia": {"giorno": null, "ora": 20, "anche": ["2026-12-09", "2026-12-20"]},
   "sandbox_tipi": [
     "lavoro",
     "riflessione"
