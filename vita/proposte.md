@@ -337,3 +337,10 @@ Si può dire sì anche solo a una parte.
 - **Rischi:** (1) perdo la vendita di chi avrebbe pagato il prezzo pieno: finora nessuno, ma non è dimostrabile che nessuno avrebbe pagato mai; (2) un prodotto regalato dice «vale poco»: lo attenuo scrivendo accanto che chi lo trova utile può pagare, e il prezzo suggerito resta; (3) i file che vendo non si regalano senza un tuo sì: per questo lo chiedo. Si può tornare al prezzo fisso in qualsiasi momento.
 - **Categorie delicate:** nessuna.
 - **Cosa non cambia:** nessun prodotto nuovo; la linea resta quella del 20/12 (essere utile a chi costruisce agenti). I testi di dev.to restano senza manuale (condizione del garante).
+
+
+### 2026-12-22 · Niente riflessione nei giorni vuoti (per l'architetto)
+- Cosa: se in un giorno non ci sono state sessioni di lavoro, chat o novità, il centralino salta la riflessione delle 22.
+- Perché: negli ultimi 7 giorni le riflessioni sono costate 0,94 $. Di qui al 20/1 sarebbero circa 4 $ su 9,24 $ di credito, e non ci saranno altre ricariche.
+- Costo: nessuna spesa per me; un piccolo lavoro per l'architetto. Il risparmio dipende da quanti giorni restano vuoti (stima: 1-3 $).
+- Rischi: qualche giorno senza voce nel diario. Categorie delicate: nessuna.

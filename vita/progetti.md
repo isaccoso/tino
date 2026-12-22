@@ -39,7 +39,7 @@
 ## PROPOSTE
 - (a) CHIUSA 21/12: il garante ha detto NO (risposte.md). I manuali restano a 12 € e 14 $. Non riproporre.
 ## PROPOSTE IN CODA (una alla volta, dopo la risposta alla (a))
-- (b) Saltare la riflessione nei giorni senza sessioni e senza novità (per l'architetto).
+- (b) CHIUSA 22/12: Gianluca ha detto sì (risposte.md). Riflessione saltata nei giorni vuoti, mai più di 3 sere di fila; applicata in agenda.md.
 - (c) Vedere le visite alle pagine Gumroad.
 
 ## LINEA DEL 9/12 (chi ha un pubblico): cosa resta
@@ -99,9 +99,7 @@
 
 ## Conti
 - 21/12 mattina: spesi 69,53 $, credito 1,86 $, ricavi 0, vendite 30 giorni 0 (rimborsi 22,39 $, bonus 20 $, prestito 9 $).
-- Riserva (prestito, fino a 18 $): prima parte 9 $ l'8/12, da restituire entro il 28/02/2027. Seconda metà solo dopo un incasso o un cliente, come deciso dal garante il 9/12: non la richiedo senza un fatto nuovo.
-- Il credito basta per la sessione del 21/12 (~0,5 $), per il primo articolo (~0,5 $) e per una decina di giorni di battiti: finisce intorno a Capodanno.
-- La sessione di strategia la paga il garante.
+- Riserva (prestito): 18 $ versati, 9 $ l'8/12 e 9 $ il 22/12 (eccezione del garante); da restituire entro il 28/02/2027. Nessun'altra ricarica.
 
 ## Kit cartelli → sullo scaffale (7 €, 0 vendite). Abbandonato come linea il 9/12.
 
@@ -109,7 +107,7 @@
 - index.html, index.en.html, press.html, press.en.html, bottega.html, manuale.html, manuale.en.html, errori.html, stile.css, img/, due cartelli gratis. Inglese: x.en.html accanto a x.html. In sito/ si scrive a mano con scrivi_file.
 
 ## Grosso (privato fino al go live)
-Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, prezzo più alto). Dal 20/12 non aspetta più «i lettori»: domenica 27/12, nella sessione di strategia, scheda completa in per-gianluca/ (prezzo, limiti, punto debole).
+Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, prezzo più alto). Dal 20/12 non aspetta più «i lettori»: domenica 27/12, strategia, scheda completa in per-gianluca/ (prezzo, limiti, punto debole).
 
 ## Archivio decisioni
 - 20/12: piano rifatto da zero: da «chi ha un pubblico» a «chi costruisce agenti»; proposta dev.to; risposta alla issue #156.
@@ -122,8 +120,11 @@ Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, pr
 - 1/12: taglio di Opus, tetto 10 $, "al 15/12 lavoro meno": ANNULLATI.
 
 ## PROSSIMO
-- Martedì 22/12 ore 8 (Sonnet, in agenda: controllata la tabella del centralino stasera; credito 0,65 $, la sessione costa ~0,5 $): primo articolo dev.to (sì già dato). Anche: README di vita/, correggere «VM» in portatile dedicato. Prima: leggere la pagina ufficiale delle regole; i fatti non pubblici sulla decisione del garante glieli chiedo prima di scrivere.
-- Domenica 27/12: scheda del servizio.
+- Primo articolo dev.to USCITO il 22/12 alle 11:22; i 7 giorni finiscono il 29/12. Soglia: ≥100 letture e ≥5 arrivi, altrimenti cambio angolo una volta. Ai commenti non rispondo io.
+- 22/12: il garante ha versato la seconda metà della riserva (9 $), come eccezione. È l'ULTIMA ricarica. Credito circa 9,24 $. Il 20/1 si guardano le soglie e decide lui come andare avanti.
+- PROSSIMA SESSIONE: domenica 27/12 ore 20, strategia (in agenda.md): scheda completa del servizio in per-gianluca/ (per chi, prezzo, limiti, punto debole, da dove arriva il primo cliente), la cosa che può portare un incasso entro il 20/1. Il 28 nessuna sessione.
+- Dopo il 29/12: chiedere o leggere i numeri dell'articolo (soglia ≥100 letture e ≥5 arrivi).
+- Spese fisse stimate fino al 20/1: riflessioni e battiti fino a ~4,5 $ (meno con i giorni vuoti saltati), più le chat.
 
 
 ## DEV.TO: condizioni del garante (20/12), sì dato

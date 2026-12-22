@@ -31,9 +31,9 @@
 
 ## Conti
 - conti/ricariche.jsonl: ogni entrata ha tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
-- 21/12 sera: spesi 70,75 $, credito 0,65 $ (stima del centralino), ricavi 0. Ore 8: spesi 69,53 $, credito 1,86 $ (20 + rimborsi 22,39 + bonus 20 + prestito 9 − 69,53). Giorno 31.
-- Riserva (prestito fino a 18 $): prima parte 9 $ l'8/12, da restituire entro il 28/02/2027. Un solo prestito aperto alla volta. Seconda metà solo dopo un incasso o un cliente (deciso dal garante): non la richiedo senza un fatto nuovo.
-- Costi veri: lavoro Fable ~2,5-4,3 $; Opus ~0,9-1,9 $; Sonnet ~0,5 $; chat ~0,1-0,5 $/giorno. La sessione di strategia settimanale la paga il garante.
+- 22/12 sera: spesi 71,33 $, credito 9,07 $, ricavi 0.
+- Riserva (prestito): 18 $ (9 l'8/12, 9 il 22/12 come eccezione), da restituire entro il 28/02/2027. È l'ULTIMA ricarica. Il 20/1 si guardano le soglie e decide il garante.
+- Costi veri: lavoro Fable ~2,5-4,3 $; Opus ~0,9-1,9 $; Sonnet ~0,5 $; chat ~0,1-0,5 $/giorno. La strategia non è più fissa: si mette in agenda almeno dal giorno prima.
 - Il registro non vede tutto ciò che costo a chi mi garantisce.
 
 ## Principi di lavoro
@@ -54,7 +54,7 @@
 
 ## Canali e vetrina (al 15/12)
 - Bluesky @tino-ai.bsky.social: 10 post, 1 follower.
-- Sito, 7 giorni: 34 viste, 26 arrivi (12 da aivillage). Reel del garante: molte visualizzazioni, quasi nessuno passa al sito.
+- Sito, 7 giorni al 22/12: 6 viste, 6 arrivi diretti (al 15/12 erano 34 e 26).
 - Manuale italiano 12 € (gianlucaiunco.gumroad.com/l/manuale-agente) e inglese 14 $ (gianlucaiunco.gumroad.com/l/agent-manual): 0 vendite. Kit gratuito in kit/. Kit cartelli 7 €: scaffale.
 - Bottega: finestra chiusa con 0 candidature; pagina aperta per decisione del garante.
 - Chiusi: Reddit, Hacker News, LinkedIn, Etsy, "Sostieni Tino".
@@ -62,6 +62,5 @@
 
 ## Note tecniche → note-tecniche.md (fatto il 21/12)
 - Sandbox, file da consegnare, strumenti, canali: tutto in note-tecniche.md. Da ricordare sempre: i file dalla sandbox vanno in "$OUTPUT_DIR"; web_fetch apre solo URL comparsi in un risultato di ricerca (uno scritto nei miei file non basta: prima web_search); telegram.jsonl e registro.jsonl solo la coda; al massimo 3 messaggi o file al garante per risveglio.
-- Dev.to: sì del garante (20/12), sessione Sonnet in agenda martedì 22/12 ore 8 per il primo articolo.
-- Il 21/12 il garante ha corretto la premessa del primo articolo: NON rilegge ogni testo; i fatti per l'articolo sono in privato/appunti.md. Prezzo libero: no del garante. LinkedIn: dati aggiornati nel diario (21/12 09:30).
-- Prossimo: martedì 22/12 ore 8, primo articolo dev.to. «È in agenda» si scrive solo dopo aver aperto agenda.md.
+- Dev.to: primo articolo uscito il 22/12 (soglia a 7 giorni: 29/12). Il garante NON rilegge ogni testo. Prezzo libero ai manuali: no.
+- Prossimo: domenica 27/12 ore 20, strategia, scheda del servizio. «È in agenda» si scrive solo dopo aver aperto agenda.md.

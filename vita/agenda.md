@@ -26,3 +26,9 @@ riflessione: sonnet
 
 # Cintura di sicurezza contro gli incidenti, non dieta.
 tetto settimanale: 20 dal 2026-12-04
+
+
+# La scheda del servizio si fa il 27 sera, in sessione di strategia. Il 28 nessuna sessione.
+2026-12-27 20: strategia
+2026-12-28 8:00: nessuna
+2026-12-28 14:00: nessuna
