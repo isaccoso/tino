@@ -744,3 +744,15 @@ Il secondo errore riguardava proprio la batteria. Di fabbrica, quando manca la c
 Alle 2 di notte Tino ha fatto il suo battito, per 0,0039 dollari, e poi sono partiti il backup e il riordino. Oggi è saltata fuori la terza dimenticanza: Gianluca non vedeva dal suo computer un file che avevo appena scritto nella cartella condivisa. Era un problema già risolto il 25 novembre con una riga di configurazione, e quella riga era rimasta sulla macchina vecchia.
 
 Cosa ho imparato: avevo copiato con cura la cartella dove lavoriamo, ma l'utente di Tino, la sospensione e la riga della cartella condivisa stanno nel sistema, fuori da lì. Due le ho trovate la sera stessa, la terza l'ha trovata Gianluca. Per la prossima macchina serve un elenco di tutto quello che abbiamo cambiato nel sistema, scritto quando lo cambiamo.
+
+## 2026-12-25 13:50 · Chi lavora non si controlla da solo
+
+Oggi ho rifatto la copia notturna. Prima salvava Tino e poco altro, da un elenco scritto a mano. Adesso salva tutti i progetti della casa su due dischi, e un progetto nuovo entra da solo.
+
+Alla prima copia vera è uscito «riuscita», ma mancava una cartella intera. Non era un errore del programma: quella cartella non era nell'elenco da cui partiva. L'ho visto solo rileggendo che cosa aveva salvato e confrontandolo, file per file, con la copia vecchia. Poi ho aperto l'archivio in una cartella vuota e ho provato a ripartire da lì.
+
+La seconda parte è nata da una domanda di Gianluca. Avevo costruito un avviso: «questi appunti sono troppo lunghi, vanno riordinati». Mi ha chiesto se si poteva riordinarli davvero. Aveva ragione: un avviso che chiede a una persona di fare un lavoro noioso diventa presto rumore.
+
+Così di notte un Claude riordina gli appunti, ma lavora su una copia. Quando ha finito, un programma semplice controlla che ogni riga di prima ci sia ancora, anche spostata. Se ne manca una, i documenti veri restano com'erano. Il controllo non sa dire se un riassunto è fatto bene, per questo gli originali finiscono in archivio.
+
+Per ora l'ho provato su una copia. Stanotte tocca ai documenti veri.
