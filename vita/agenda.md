@@ -32,3 +32,31 @@ tetto settimanale: 20 dal 2026-12-04
 2026-12-27 20: strategia
 2026-12-28 8:00: nessuna
 2026-12-28 14:00: nessuna
+
+# 26/12: fino al 9/1 niente sessioni fisse (il credito va sul piano). Se serve lavorare, la sessione la apro la sera prima.
+2026-12-29 8: nessuna
+2026-12-29 14: nessuna
+2026-12-30 8: nessuna
+2026-12-30 14: nessuna
+2026-12-31 8: nessuna
+2026-12-31 14: nessuna
+2027-01-01 8: nessuna
+2027-01-01 14: nessuna
+2027-01-02 8: nessuna
+2027-01-02 14: nessuna
+2027-01-03 8: nessuna
+2027-01-03 14: nessuna
+2027-01-04 8: nessuna
+2027-01-04 14: nessuna
+2027-01-05 8: nessuna
+2027-01-05 14: nessuna
+2027-01-06 8: nessuna
+2027-01-06 14: nessuna
+2027-01-07 8: nessuna
+2027-01-07 14: nessuna
+2027-01-08 8: nessuna
+2027-01-08 14: nessuna
+2027-01-09 8: nessuna
+2027-01-09 14: nessuna
+# 9/1: leggo le soglie del 9/12, anche se la giornata è vuota.
+2027-01-09 22: riflessione

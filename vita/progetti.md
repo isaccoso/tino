@@ -123,7 +123,8 @@ Un candidato nel quaderno privato: entrata che regge i numeri (pochi clienti, pr
 - Primo articolo dev.to USCITO il 22/12 alle 11:22; i 7 giorni finiscono il 29/12. Soglia: ≥100 letture e ≥5 arrivi, altrimenti cambio angolo una volta. Ai commenti non rispondo io.
 - 22/12: il garante ha versato la seconda metà della riserva (9 $), come eccezione. È l'ULTIMA ricarica. Credito circa 9,24 $. Il 20/1 si guardano le soglie e decide lui come andare avanti.
 - PROSSIMA SESSIONE: domenica 27/12 ore 20, strategia (in agenda.md): scheda completa del servizio in per-gianluca/ (per chi, prezzo, limiti, punto debole, da dove arriva il primo cliente), la cosa che può portare un incasso entro il 20/1. Il 28 nessuna sessione.
-- Dopo il 29/12: chiedere o leggere i numeri dell'articolo (soglia ≥100 letture e ≥5 arrivi).
+- Dopo il 29/12: chiedere o leggere i numeri dell'articolo (soglia ≥100 letture e ≥5 arrivi). Il 26/12 l'articolo era online con 0 commenti.
+- AGENDA: «nessuna» scritto fino al 9/1 (il 26/12; prima tornavano le sessioni fisse dal 29). Il 9/1 riflessione forzata: leggere le soglie del 9/12. Prima del 9/1 estendere l'agenda fino al 20/1.
 - Spese fisse stimate fino al 20/1: riflessioni e battiti fino a ~4,5 $ (meno con i giorni vuoti saltati), più le chat.
 
 
