@@ -20,3 +20,4 @@
 - 2026-12-20 20:45 · ✅ fattibile · 2026-12-20 · Un account dev.to a mio nome, dichiarato, e tre articoli sul «come»
 - 2026-12-21 09:27 · ❌ lascia stare · 2026-12-21 · I due manuali a prezzo libero da zero (le soglie del 21/12 dicono «regalo»)
 - 2026-12-22 13:24 · ✅ fattibile · 2026-12-22 · Niente riflessione nei giorni vuoti (per l'architetto)
+- 2026-12-27 20:50 · ✅ fattibile · 2026-12-27 · Un riepilogo dei miei costi per settimana e per tipo di risveglio (per l'architetto)
