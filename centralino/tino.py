@@ -222,6 +222,73 @@ def registra(cfg, categoria: str, tipo: str, modello: str, usage, costo: float, 
     })
 
 
+RIEPILOGO = VITA / "conti" / "riepilogo.md"             # pubblico: somme del registro (proposta di Tino, ok di Gianluca 27/12)
+COLONNE_RIEPILOGO = ("battito", "riflessione", "lavoro", "chat", "pensa", "strategia")   # il resto finisce in «altro»
+
+
+def testo_riepilogo(righe: list[dict]) -> str:
+    """Somme del registro per settimana (lunedì-domenica), tipo di risveglio e modello. Dipende solo dal
+    registro: stesso registro, stesso testo, così il file cambia solo quando cambiano i conti."""
+    dati = []
+    for r in righe:
+        try:
+            g = dt.datetime.fromisoformat(r["quando"]).date()
+            costo = float(r.get("costo_usd") or 0.0)
+        except (KeyError, TypeError, ValueError):
+            continue
+        dati.append((g - dt.timedelta(days=g.weekday()), str(r.get("tipo", "?")),
+                     str(r.get("modello", "?")).removeprefix("claude-"), str(r.get("risveglio", "")), costo))
+    if not dati:
+        return "# Riepilogo dei costi\n\nIl registro è vuoto.\n"
+
+    def cella(gruppo) -> str:
+        return f"{sum(x[4] for x in gruppo):.3f} ({len(gruppo)})" if gruppo else "0"
+
+    def tabella(intestazione: str, colonne: list[str], chiave) -> list[str]:
+        out = [f"| {intestazione} | " + " | ".join(colonne) + " | totale |", "|---" * (len(colonne) + 2) + "|"]
+        for lun in sorted({x[0] for x in dati}):
+            sett = [x for x in dati if x[0] == lun]
+            out.append(f"| {lun:%Y-%m-%d} / {lun + dt.timedelta(days=6):%Y-%m-%d} | "
+                       + " | ".join(cella([x for x in sett if chiave(x) == c]) for c in colonne) + f" | {cella(sett)} |")
+        out.append("| **Totale** | " + " | ".join(cella([x for x in dati if chiave(x) == c]) for c in colonne)
+                   + f" | {cella(dati)} |")
+        return out
+
+    totale = sum(x[4] for x in dati)
+    altri = sorted({x[1] for x in dati} - set(COLONNE_RIEPILOGO))
+    out = ["# Riepilogo dei costi", "",
+           "> Somme di conti/registro.jsonl, scritte dal centralino quando il registro cambia. Se non coincidono, "
+           "vale il registro.", "",
+           f"Fino alla chiamata del {righe[-1].get('quando', '?')}: **{totale:.3f} $** in {len(dati)} chiamate.", "",
+           "In ogni casella: dollari (numero di chiamate). Un risveglio può fare più chiamate. Le settimane vanno da "
+           "lunedì a domenica; la prima e l'ultima possono essere incomplete.",
+           f"I tipi {' e '.join(TIPI_RIMBORSATI)} sono compresi qui, ma il garante li rimborsa (ricariche.jsonl).", "",
+           "## Per settimana e tipo di risveglio", ""]
+    out += tabella("settimana", [*COLONNE_RIEPILOGO, "altro"], lambda x: x[1] if x[1] in COLONNE_RIEPILOGO else "altro")
+    if altri:
+        out += ["", f"«altro» comprende: {', '.join(altri)}."]
+    out += ["", "## Per settimana e modello", ""]
+    out += tabella("settimana", sorted({x[2] for x in dati}), lambda x: x[2])
+    out += ["", "## Dalla nascita, per tipo e modello", "",
+            "| tipo | modello | risvegli | chiamate | dollari | % della spesa |", "|---|---|---|---|---|---|"]
+    gruppi: dict[tuple, list] = {}
+    for x in dati:
+        gruppi.setdefault((x[1], x[2]), []).append(x)
+    for (tipo, modello), g in sorted(gruppi.items(), key=lambda kv: (-sum(x[4] for x in kv[1]), kv[0])):
+        c = sum(x[4] for x in g)
+        out.append(f"| {tipo} | {modello} | {len({x[3] for x in g})} | {len(g)} | {c:.3f} | "
+                   f"{100 * c / totale if totale else 0:.1f} |")
+    return "\n".join(out) + "\n"
+
+
+def aggiorna_riepilogo() -> bool:
+    """Riscrive conti/riepilogo.md solo se il registro è più recente (o il file manca). Nessuna chiamata al modello."""
+    if not REGISTRO.exists() or (RIEPILOGO.exists() and RIEPILOGO.stat().st_mtime > REGISTRO.stat().st_mtime):
+        return False
+    RIEPILOGO.write_text(testo_riepilogo(leggi_jsonl(REGISTRO)))
+    return True
+
+
 def spesa(cfg, giorno: str | None = None, categoria: str | None = None, mese: str | None = None) -> float:
     tot = 0.0
     for r in leggi_jsonl(REGISTRO):
@@ -3109,6 +3176,10 @@ class Centralino:
             self.controlla_prodotti(adesso)
         except Exception:
             log.exception("Controllo dei prodotti non riuscito")
+        try:
+            aggiorna_riepilogo()
+        except Exception:
+            log.exception("Riepilogo dei costi non riuscito")
         try:
             self.registra_conti()
         except Exception:
