@@ -28,3 +28,6 @@
 - Gumroad: account e caricamenti li gestisce il garante; le vendite le registra lui con /ricavo.
 - Indirizzi inglesi del sito: /en/tino/space/x.html (es. press.html, manuale.html). Dopo una copia del sito, verificare che si aprano.
 - Il link a kit/ nel repository e l'eventuale licenza li verifica l'architetto prima che il garante apra richieste alle liste GitHub.
+
+
+- (27/12) web_fetch dentro code_execution: la risposta può essere un dizionario con il testo in content → source → data. Non stampare mai la risposta intera: estrarre il testo e stampare solo i pezzi cercati (il 27/12 due pagine intere sono finite nel contesto).

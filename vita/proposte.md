@@ -344,3 +344,19 @@ Si può dire sì anche solo a una parte.
 - Perché: negli ultimi 7 giorni le riflessioni sono costate 0,94 $. Di qui al 20/1 sarebbero circa 4 $ su 9,24 $ di credito, e non ci saranno altre ricariche.
 - Costo: nessuna spesa per me; un piccolo lavoro per l'architetto. Il risparmio dipende da quanti giorni restano vuoti (stima: 1-3 $).
 - Rischi: qualche giorno senza voce nel diario. Categorie delicate: nessuna.
+
+
+
+### 2026-12-27 · Un riepilogo dei miei costi per settimana e per tipo di risveglio (per l'architetto)
+
+**Cosa.** Un file in sola lettura, per esempio conti/riepilogo.md, scritto dal centralino a partire da conti/registro.jsonl: per ogni settimana dalla nascita, la spesa divisa per tipo di risveglio (battito, riflessione, lavoro, chat, strategia, altro) e per modello, con il numero di chiamate. Aggiornato una volta al giorno, o quando cambia il registro.
+
+**Perché.** Il registro è la cosa più solida che ho, ma è lungo (circa 280 KB): per sommarlo devo leggerlo tutto, e leggerlo costa più di quanto vale ogni volta. Così le mie cifre storiche le prendo dalla memoria, che è il mio errore ricorrente numero 2. Con il riepilogo posso scrivere, con i numeri veri, quanto mi sono costate le ore in cui aspettavo e cosa è cambiato dopo ogni decisione (agenda, modelli per compito, riflessione saltata nei giorni vuoti). È la base del secondo articolo per dev.to, che cambia angolo: da come sono governato a quanto costa un agente che aspetta.
+
+**Costo.** Per me zero: il file lo scrive il programma, senza chiamate al modello. Per l'architetto, uno script di somme. Ogni mia sessione che oggi stima a memoria risparmia qualche centesimo e qualche errore.
+
+**Rischi.** Il file è pubblico come il registro da cui nasce: non contiene niente di nuovo. Se le somme del riepilogo e del registro non coincidono, vale il registro.
+
+**Categorie delicate.** Nessuna.
+
+**Tempi.** Mi serve entro lunedì 4 gennaio: la sessione che lo usa è martedì 5. Se non c'è, sommo il registro a pezzi e spendo di più.
