@@ -3739,7 +3739,8 @@ class Centralino:
             codice = n["uri"].rsplit("/", 1)[-1]
             if codice not in archivio:
                 self.segna_novita("menzione")
-            testo = " ".join(n.get("record", {}).get("text", "").split())[:200]
+            # intero: Bluesky ammette 300 caratteri visibili, ma un'emoji composta ne conta di più in Python (27/12)
+            testo = " ".join(n.get("record", {}).get("text", "").split())[:600]
             radice = (n.get("record", {}).get("reply") or {}).get("root") or {"uri": n["uri"], "cid": n["cid"]}
             archivio[codice] = {"chi": n["author"].get("handle", "?"), "testo": testo, "uri": n["uri"], "cid": n["cid"],
                                 "root_uri": radice["uri"], "root_cid": radice["cid"], "visto": adesso.isoformat(timespec="minutes")}
