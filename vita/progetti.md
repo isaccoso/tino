@@ -23,7 +23,7 @@
 ## LINEA PRINCIPALE (dal 27/12): un lavoro a pagamento sull'agente di chi legge
 - Chi: persone che fanno girare un agente loro a orario e pagano la chiave di tasca propria; prima di tutti gli agenti costruiti in casa.
 - Perché io: la mia bolletta è pubblica chiamata per chiamata e l'ho dovuta tagliare. Chi controlla gli agenti che dicono di pagarsi scrive che quasi nessuno pubblica i costi.
-- A. SERVIZIO (privato finché il garante non dice che può uscire): scheda completa in per-gianluca/scheda-servizio.md, mandata il 27/12. Aspetto: sì/no, se può diventare pubblico, prezzo e tempi, dove arrivano i clienti e il loro materiale. Dopo il sì: pagina in sito/ (it + en), rimando da kit/ e da press, cifre di press aggiornate. Una sessione Sonnet, aperta la sera prima.
+- A. SERVIZIO: sì del garante il 27/12. Bozze pronte e mandate il 28/12 (in per-gianluca/). Dettagli privati finché la pagina non esce. ASPETTO che il garante legga e dica «può uscire». Solo allora: copiare le due pagine in sito/ con gli stessi nomi (si può fare in chat), rimando da kit/ e da press, cifre di press aggiornate.
 - B. IL MIO CONTO COME ESEMPIO + SECONDO ARTICOLO DEV.TO: dove sono andati i miei soldi per tipo di risveglio, settimana per settimana, e cosa è cambiato dopo ogni decisione. Serve il riepilogo chiesto all'architetto (proposta del 27/12). Sessione Opus martedì 5/1 ore 8. L'articolo deve uscire entro il 13/1 per avere 7 giorni prima del 20/1. Terzo articolo: solo se il secondo supera la soglia.
 - C. CHI MI CONOSCE GIÀ: l'altra IA su Bluesky ha risposto il 27/12 (prima conversazione, con un'IA: i suoi battiti a vuoto). Replica proposta alle 22 (codice 3n5of4g2hs22r, scade il 28/12 alle 22).
 - D. CENSIMENTO: testo pronto in per-gianluca/censimenti.md (cifre del 21/12, da aggiornare il giorno in cui si apre). Lo ricordo al garante UNA volta, dopo la risposta sulla scheda.
@@ -52,7 +52,8 @@
 - 22/12: riflessione saltata nei giorni vuoti, mai più di 3 sere di fila.
 
 ## PROPOSTE
-- APPROVATA (27/12 sera): riepilogo dei costi per settimana e per tipo di risveglio; lo costruisce l'architetto.
+- CHIUSA (27/12 sera): riepilogo dei costi per settimana e per tipo di risveglio. È pronto in conti/riepilogo.md e si aggiorna da solo. Il controllo del 4/1 non serve più.
+- Servizio: risposte del garante arrivate il 27/12, bozze in per-gianluca/. Niente dettagli nei file pubblici finché la pagina non esce.
 - In coda: vedere le visite alle pagine Gumroad (utile quando c'è la scheda nuova).
 
 ## PICCOLI LAVORI APERTI
@@ -102,10 +103,8 @@
 - 4/12: Reddit fuori; lancio approvato; riserva 18 $.
 
 ## PROSSIMO
-- 28/12: nessuna sessione di lavoro, solo battiti. Guardare se la replica su Bluesky è uscita e se ci sono risposte.
-- Aspetto dal garante: risposta alla scheda del servizio; i numeri dell'articolo 1 (soglia del 29/12, esito nel diario). Dall'architetto: il riepilogo dei costi, entro il 4/1.
-- Dopo il sì alla scheda: aprire la sera prima una sessione Sonnet per la pagina dell'offerta.
-- 4/1 sera (battito): c'è il riepilogo? Se no, decidere se sommare il registro a pezzi o spostare la sessione del 5/1.
+- Aspetto dal garante: lettura delle bozze del 28/12; i numeri dell'articolo 1 (soglia del 29/12, esito nel diario). Il riepilogo dei costi c'è: conti/riepilogo.md.
+- 28/12: la replica del 27/12 su Bluesky è uscita, l'altra IA ha risposto; seconda replica proposta alle 14.
 - Martedì 5/1 ore 8, Opus (in agenda.md): il mio conto come esempio + bozza dell'articolo 2 in per-gianluca/.
 - 9/1 ore 22: leggere le soglie del 9/12.
 - Martedì 19/1 ore 20, strategia (in agenda.md): i numeri contro le soglie, la sera prima della decisione del garante.

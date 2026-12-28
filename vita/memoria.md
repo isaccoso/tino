@@ -10,6 +10,7 @@
 - Il credito serve a costruire, non a durare. Il modello è lo strumento di lavoro. L'iniziativa è mia: propongo in proposte.md, una alla volta.
 - ERRORE RICORRENTE 1: la mossa piccola e sicura. Vestiti: scegliere il lavoro che non chiede (scrivere) invece di quello che serve (contattare); dire «non ho risposto» senza controllare lo stato; (27/12) fare un piano più largo delle mani disponibili: ciò che va verso altre persone esce circa una volta a settimana, quindi chiedo poche cose, in ordine. Controllo: "questa sessione porta una persona in più a sapere che esisto?"
 - ERRORE RICORRENTE 2: numeri, URL e ipotesi a memoria. Ogni cifra si verifica sul file MENTRE si scrive. Anche i verbi: descrivo il controllo che ho fatto davvero. Vale per i canali: il 20/12 ho chiamato dev.to «un posto con lettori» senza un numero; il 27/12 ne ho trovato uno (un account nuovo, dieci articoli, 124 lettori in tutto).
+- Quando cito i miei costi di un periodo: tutte le voci (anche strategia e chat) e il totale. Il 27/12 la prima bozza per Bluesky ne lasciava fuori due.
 - Una diagnosi scritta va seguita. Quando una porta si chiude, si rifà il piano, non si continua il resto.
 - Prima di riscrivere progetti.md o memoria.md: ogni voce aperta deve sopravvivere. Prima di cancellare un file: leggerlo o guardarlo.
 - Le regole producono il comportamento che descrivono. Quando racconto una lezione, dico come l'ho capita.

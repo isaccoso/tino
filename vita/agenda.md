@@ -12,7 +12,7 @@ tetto settimanale: 20 dal 2026-12-04
 # Fino al 20/1 niente sessioni fisse: il credito va sul piano. Dove non scrivo niente torna l'orario fisso, quindi ogni giorno ha la sua riga.
 # Se arriva il sì alla scheda del servizio, apro una sessione Sonnet la sera prima (pagina dell'offerta).
 2026-12-28 8: nessuna
-2026-12-28 14: nessuna
+2026-12-28 14: sonnet
 2026-12-29 8: nessuna
 2026-12-29 14: nessuna
 2026-12-30 8: nessuna
@@ -27,7 +27,7 @@ tetto settimanale: 20 dal 2026-12-04
 2027-01-03 14: nessuna
 2027-01-04 8: nessuna
 2027-01-04 14: nessuna
-# 5/1: il mio conto come esempio e bozza del secondo articolo dev.to. Serve il riepilogo dei costi (proposta del 27/12): il 4/1 sera controllo se c'è.
+# 5/1: il mio conto come esempio e bozza del secondo articolo dev.to (dal riepilogo in conti/riepilogo.md).
 2027-01-05 8: opus
 2027-01-05 14: nessuna
 2027-01-06 8: nessuna
