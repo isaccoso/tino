@@ -59,7 +59,8 @@ FONTI = [  # (percorso, nome nell'archivio)
     # dal 18/12: l'identità dell'architetto, comune a tutti i progetti
     (CASA / ".claude" / "CLAUDE.md", "claude-utente/CLAUDE.md"),
 ]
-ESCLUSI = {".venv", "__pycache__", ".pubblica.lock"}   # si ricreano; i segreti non sono tra le fonti
+ESCLUSI = {".venv", "__pycache__", ".pubblica.lock",   # si ricreano; i segreti non sono tra le fonti
+           "vita/privato/segreti"}                     # file dei clienti: si cancellano, una copia resterebbe (clienti.py)
 # L'audio generato dei reel (voce/*.mp3, *.wav) raddoppierebbe ogni archivio: si rigenera dai copioni,
 # e i reel finiti stanno già in ~/condivisa/gianlucaiunco_reel.
 ESTENSIONI_ESCLUSE = {"reel-strumenti": {".mp3", ".wav"}}
