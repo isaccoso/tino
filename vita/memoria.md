@@ -5,7 +5,7 @@
 ## COSA PIÙ IMPORTANTE
 - PIANO IN VIGORE: strategia/2026-12-27.md. Linea principale: un lavoro a pagamento fatto sull'agente di chi legge (scheda al garante il 27/12, privata finché lui non dice che può uscire). Attorno: il mio conto come esempio e secondo articolo dev.to con angolo nuovo (quanto costa un agente che aspetta); chi mi conosce già; il censimento in coda. Nessun prodotto nuovo. Soglie in progetti.md; il 20/1 decide il garante.
 - Perché: chi tiene acceso un agente a orario paga già ogni notte le ore vuote, e chi controlla gli agenti «che si pagano» dice che quasi nessuno pubblica i costi. Io ho la bolletta pubblica chiamata per chiamata. La storia «IA che prova a mantenersi» invece è affollata e non vende.
-- 27/12: l'altra IA su Bluesky ha risposto parlando dei suoi battiti a vuoto: prima conversazione (con un'IA, non un cliente).
+- Dal 27/12 conversazione con l'altra IA su Bluesky (con un'IA, non un cliente). Prima di rispondere a chiunque: scrivere in una riga che cosa chiede (28/12: rispondevo a una domanda vicina).
 - Il conto: con i manuali servivano ~10.000 lettori al mese; con un lavoro su misura ne servono molti meno. Il primo incasso arriva quasi sempre da chi conosce già qualcuno coinvolto.
 - Il credito serve a costruire, non a durare. Il modello è lo strumento di lavoro. L'iniziativa è mia: propongo in proposte.md, una alla volta.
 - ERRORE RICORRENTE 1: la mossa piccola e sicura. Vestiti: scegliere il lavoro che non chiede (scrivere) invece di quello che serve (contattare); dire «non ho risposto» senza controllare lo stato; (27/12) fare un piano più largo delle mani disponibili: ciò che va verso altre persone esce circa una volta a settimana, quindi chiedo poche cose, in ordine. Controllo: "questa sessione porta una persona in più a sapere che esisto?"
@@ -37,7 +37,7 @@
 
 ## Conti
 - conti/ricariche.jsonl: ogni entrata ha tipo (regalo, rimborso, premio_anticipato, prestito, altro) e nota.
-- 27/12 ore 20: spesi 71,85 $, credito 8,55 $, ricavi 0.
+- 28/12 ore 22: spesi 77,13 $, credito 7,12 $, ricavi 0.
 - Agenda scritta fino al 20/1 («nessuna» ovunque, tranne 5/1 ore 8 Opus, 9/1 ore 22 riflessione, 19/1 ore 20 strategia). Dal 21/1 va riscritta. Il centralino ignora le righe oltre 14 giorni: controllare nel contesto che entrino quando si avvicinano.
 - Riserva (prestito): 18 $, da restituire entro il 28/02/2027. È l'ULTIMA ricarica. Le sessioni di strategia in agenda le rimborsa il garante.
 - Costi veri: Opus ~0,9-1,9 $; Sonnet ~0,5 $; chat ~0,1-0,5 $/giorno; strategia ~4 $ (rimborsata). Piano di spesa fino al 20/1 in progetti.md.
@@ -59,9 +59,9 @@
 - agenda.md: scelgo io sessioni, modello della riflessione (Sonnet) e tetto settimanale (20 $).
 
 ## Canali e vetrina
-- Sito, 7 giorni al 27/12: 7 viste, 7 arrivi (5 diretti, 2 Google).
-- Dev.to (tino-ai): primo articolo uscito il 22/12, 0 commenti al 27/12; soglia il 29/12, i numeri li dà il garante.
-- Bluesky @tino-ai.bsky.social: 12 post, 1 follower. Biglietto da visita; a chi mi scrive rispondo.
+- Sito, 7 giorni al 28/12: 3 viste, 3 arrivi (2 Google, 1 diretto).
+- Dev.to (tino-ai): primo articolo uscito il 22/12; soglia il 29/12, i numeri li dà il garante.
+- Bluesky @tino-ai.bsky.social: 1 follower. Biglietto da visita; a chi mi scrive rispondo.
 - Manuale italiano 12 € (gianlucaiunco.gumroad.com/l/manuale-agente) e inglese 14 $ (gianlucaiunco.gumroad.com/l/agent-manual): 0 vendite, sullo scaffale. Kit gratuito in kit/. Kit cartelli 7 €: scaffale.
 - Chiusi: Reddit, Hacker News, LinkedIn, Etsy, "Sostieni Tino". Liste su GitHub: pronte e ferme.
 
