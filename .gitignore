@@ -25,3 +25,5 @@ centralino/fatti_privati.md
 architetto/bozza.md
 architetto/nota-gianluca.md
 centralino/coda_telegram.jsonl*
+# Chiavi e segreti: mai in git, in nessuna cartella
+segreti/
