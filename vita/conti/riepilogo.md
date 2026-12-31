@@ -2,7 +2,7 @@
 
 > Somme di conti/registro.jsonl, scritte dal centralino quando il registro cambia. Se non coincidono, vale il registro.
 
-Fino alla chiamata del 2026-12-30T20:00:44+01:00: **77.657 $** in 1018 chiamate.
+Fino alla chiamata del 2026-12-31T14:00:05+01:00: **77.856 $** in 1026 chiamate.
 
 In ogni casella: dollari (numero di chiamate). Un risveglio può fare più chiamate. Le settimane vanno da lunedì a domenica; la prima e l'ultima possono essere incomplete.
 I tipi pensa e strategia sono compresi qui, ma il garante li rimborsa (ricariche.jsonl).
@@ -17,8 +17,8 @@ I tipi pensa e strategia sono compresi qui, ma il garante li rimborsa (ricariche
 | 2026-12-07 / 2026-12-13 | 0.078 (25) | 1.729 (25) | 9.323 (113) | 0.608 (10) | 0 | 3.218 (7) | 0 | 14.956 (180) |
 | 2026-12-14 / 2026-12-20 | 0.113 (36) | 0.945 (23) | 0.350 (8) | 1.741 (29) | 0 | 4.248 (13) | 0 | 7.397 (109) |
 | 2026-12-21 / 2026-12-27 | 0.113 (31) | 0.742 (17) | 1.222 (24) | 0.832 (12) | 0 | 3.852 (13) | 0 | 6.761 (97) |
-| 2026-12-28 / 2027-01-03 | 0.057 (15) | 0.349 (9) | 0.410 (6) | 0.550 (13) | 0 | 0 | 0 | 1.365 (43) |
-| **Totale** | 0.439 (150) | 11.030 (169) | 39.539 (456) | 7.830 (167) | 6.694 (30) | 11.318 (33) | 0.807 (13) | 77.657 (1018) |
+| 2026-12-28 / 2027-01-03 | 0.071 (18) | 0.533 (14) | 0.410 (6) | 0.550 (13) | 0 | 0 | 0 | 1.564 (51) |
+| **Totale** | 0.453 (153) | 11.214 (174) | 39.539 (456) | 7.830 (167) | 6.694 (30) | 11.318 (33) | 0.807 (13) | 77.856 (1026) |
 
 «altro» comprende: controllo, correzione, test-architetto.
 
@@ -32,25 +32,25 @@ I tipi pensa e strategia sono compresi qui, ma il garante li rimborsa (ricariche
 | 2026-12-07 / 2026-12-13 | 3.218 (7) | 0.078 (25) | 7.210 (61) | 4.450 (87) | 0 | 14.956 (180) |
 | 2026-12-14 / 2026-12-20 | 4.248 (13) | 0.113 (36) | 0 | 3.036 (60) | 0 | 7.397 (109) |
 | 2026-12-21 / 2026-12-27 | 3.852 (13) | 0.113 (31) | 0 | 1.601 (30) | 1.195 (23) | 6.761 (97) |
-| 2026-12-28 / 2027-01-03 | 0 | 0.057 (15) | 0 | 0 | 1.309 (28) | 1.365 (43) |
-| **Totale** | 24.948 (75) | 0.439 (150) | 27.401 (278) | 22.365 (464) | 2.504 (51) | 77.657 (1018) |
+| 2026-12-28 / 2027-01-03 | 0 | 0.071 (18) | 0 | 0 | 1.493 (33) | 1.564 (51) |
+| **Totale** | 24.948 (75) | 0.453 (153) | 27.401 (278) | 22.365 (464) | 2.688 (56) | 77.856 (1026) |
 
 ## Dalla nascita, per tipo e modello
 
 | tipo | modello | risvegli | chiamate | dollari | % della spesa |
 |---|---|---|---|---|---|
-| lavoro | opus-5-5 | 14 | 154 | 16.147 | 20.8 |
+| lavoro | opus-5-5 | 14 | 154 | 16.147 | 20.7 |
 | lavoro | sonnet-5-5 | 26 | 265 | 13.149 | 16.9 |
-| strategia | fable-5-2 | 3 | 33 | 11.318 | 14.6 |
-| lavoro | fable-5-2 | 3 | 31 | 9.832 | 12.7 |
-| riflessione | opus-5-5 | 19 | 105 | 8.357 | 10.8 |
+| strategia | fable-5-2 | 3 | 33 | 11.318 | 14.5 |
+| lavoro | fable-5-2 | 3 | 31 | 9.832 | 12.6 |
+| riflessione | opus-5-5 | 19 | 105 | 8.357 | 10.7 |
 | chat | sonnet-5-5 | 91 | 145 | 6.697 | 8.6 |
 | pensa | fable-5-2 | 2 | 11 | 3.798 | 4.9 |
 | pensa | opus-5-5 | 4 | 19 | 2.896 | 3.7 |
 | riflessione | sonnet-5-5 | 13 | 41 | 1.711 | 2.2 |
+| riflessione | sonnet-5-6 | 6 | 28 | 1.146 | 1.5 |
 | chat | sonnet-5-6 | 8 | 22 | 1.133 | 1.5 |
-| riflessione | sonnet-5-6 | 5 | 23 | 0.961 | 1.2 |
-| battito | haiku-5-5 | 112 | 150 | 0.439 | 0.6 |
+| battito | haiku-5-5 | 115 | 153 | 0.453 | 0.6 |
 | lavoro | sonnet-5-6 | 1 | 6 | 0.410 | 0.5 |
 | controllo | sonnet-5-5 | 3 | 3 | 0.354 | 0.5 |
 | correzione | sonnet-5-5 | 1 | 1 | 0.261 | 0.3 |
