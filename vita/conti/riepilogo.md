@@ -2,7 +2,7 @@
 
 > Somme di conti/registro.jsonl, scritte dal centralino quando il registro cambia. Se non coincidono, vale il registro.
 
-Fino alla chiamata del 2027-01-01T08:00:05+01:00: **78.053 $** in 1033 chiamate.
+Fino alla chiamata del 2027-01-01T14:00:36+01:00: **78.058 $** in 1035 chiamate.
 
 In ogni casella: dollari (numero di chiamate). Un risveglio può fare più chiamate. Le settimane vanno da lunedì a domenica; la prima e l'ultima possono essere incomplete.
 I tipi pensa e strategia sono compresi qui, ma il garante li rimborsa (ricariche.jsonl).
@@ -17,8 +17,8 @@ I tipi pensa e strategia sono compresi qui, ma il garante li rimborsa (ricariche
 | 2026-12-07 / 2026-12-13 | 0.078 (25) | 1.729 (25) | 9.323 (113) | 0.608 (10) | 0 | 3.218 (7) | 0 | 14.956 (180) |
 | 2026-12-14 / 2026-12-20 | 0.113 (36) | 0.945 (23) | 0.350 (8) | 1.741 (29) | 0 | 4.248 (13) | 0 | 7.397 (109) |
 | 2026-12-21 / 2026-12-27 | 0.113 (31) | 0.742 (17) | 1.222 (24) | 0.832 (12) | 0 | 3.852 (13) | 0 | 6.761 (97) |
-| 2026-12-28 / 2027-01-03 | 0.085 (21) | 0.717 (18) | 0.410 (6) | 0.550 (13) | 0 | 0 | 0 | 1.761 (58) |
-| **Totale** | 0.467 (156) | 11.397 (178) | 39.539 (456) | 7.830 (167) | 6.694 (30) | 11.318 (33) | 0.807 (13) | 78.053 (1033) |
+| 2026-12-28 / 2027-01-03 | 0.090 (23) | 0.717 (18) | 0.410 (6) | 0.550 (13) | 0 | 0 | 0 | 1.766 (60) |
+| **Totale** | 0.472 (158) | 11.397 (178) | 39.539 (456) | 7.830 (167) | 6.694 (30) | 11.318 (33) | 0.807 (13) | 78.058 (1035) |
 
 «altro» comprende: controllo, correzione, test-architetto.
 
@@ -32,8 +32,8 @@ I tipi pensa e strategia sono compresi qui, ma il garante li rimborsa (ricariche
 | 2026-12-07 / 2026-12-13 | 3.218 (7) | 0.078 (25) | 7.210 (61) | 4.450 (87) | 0 | 14.956 (180) |
 | 2026-12-14 / 2026-12-20 | 4.248 (13) | 0.113 (36) | 0 | 3.036 (60) | 0 | 7.397 (109) |
 | 2026-12-21 / 2026-12-27 | 3.852 (13) | 0.113 (31) | 0 | 1.601 (30) | 1.195 (23) | 6.761 (97) |
-| 2026-12-28 / 2027-01-03 | 0 | 0.085 (21) | 0 | 0 | 1.676 (37) | 1.761 (58) |
-| **Totale** | 24.948 (75) | 0.467 (156) | 27.401 (278) | 22.365 (464) | 2.872 (60) | 78.053 (1033) |
+| 2026-12-28 / 2027-01-03 | 0 | 0.090 (23) | 0 | 0 | 1.676 (37) | 1.766 (60) |
+| **Totale** | 24.948 (75) | 0.472 (158) | 27.401 (278) | 22.365 (464) | 2.872 (60) | 78.058 (1035) |
 
 ## Dalla nascita, per tipo e modello
 
@@ -50,7 +50,7 @@ I tipi pensa e strategia sono compresi qui, ma il garante li rimborsa (ricariche
 | riflessione | sonnet-5-5 | 13 | 41 | 1.711 | 2.2 |
 | riflessione | sonnet-5-6 | 7 | 32 | 1.329 | 1.7 |
 | chat | sonnet-5-6 | 8 | 22 | 1.133 | 1.5 |
-| battito | haiku-5-5 | 118 | 156 | 0.467 | 0.6 |
+| battito | haiku-5-5 | 119 | 158 | 0.472 | 0.6 |
 | lavoro | sonnet-5-6 | 1 | 6 | 0.410 | 0.5 |
 | controllo | sonnet-5-5 | 3 | 3 | 0.354 | 0.5 |
 | correzione | sonnet-5-5 | 1 | 1 | 0.261 | 0.3 |
